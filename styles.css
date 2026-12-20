@@ -98,6 +98,8 @@ html[data-theme="dark"] {
 html {
   scroll-behavior: smooth;
   overflow-x: hidden;
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
   width: 100%;
 }
 
@@ -149,14 +151,14 @@ pre {
 
 .header-inner {
   width: min(100%, var(--page-max));
-  min-height: 62px;
+  height: 64px;
   margin: 0 auto;
-  padding: 12px var(--page-pad-x);
+  padding: 0 var(--page-pad-x);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 
 .brand {
@@ -164,6 +166,7 @@ pre {
   align-items: center;
   gap: 10px;
   min-width: 0;
+  flex-shrink: 1;
 }
 
 .brand-spark {
@@ -180,20 +183,23 @@ pre {
 }
 
 .brand-name {
-  font-size: clamp(14.5px, 1.8vw, 16.5px);
+  font-size: clamp(14px, 1.6vw, 16.5px);
   font-weight: 700;
   letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .header-controls {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   flex-shrink: 0;
 }
 
 .progress-summary {
-  width: clamp(130px, 22vw, 185px);
+  width: clamp(110px, 16vw, 165px);
 }
 
 .progress-text {
@@ -277,11 +283,11 @@ pre {
   box-shadow: 0 4px 14px rgba(94, 114, 235, 0.18);
 }
 
-/* 4. 미니멀 온보딩 히어로 & 슬림 점 진행 인디케이터 (홈·차시별 화면 동일 규격) */
+/* 4. 미니멀 온보딩 히어로 & 슬림 점 진행 인디케이터 (모든 브라우저 동일 상단 여백 고정) */
 .store-hero {
   width: min(100%, var(--page-max));
   margin: 0 auto;
-  padding: clamp(32px, 5vw, 48px) var(--page-pad-x) 14px;
+  padding: 40px var(--page-pad-x) 14px;
 }
 
 .hero-headline-wrap {
@@ -1458,13 +1464,19 @@ body.view-step .step-pager {
   }
 
   .header-inner {
-    flex-direction: column;
-    align-items: flex-start;
+    height: auto;
+    min-height: 64px;
+    padding: 10px var(--page-pad-x);
+    flex-wrap: wrap;
   }
 
   .header-controls {
     width: 100%;
     justify-content: space-between;
+  }
+
+  .store-hero {
+    padding: 28px var(--page-pad-x) 12px;
   }
 
   .progress-summary {

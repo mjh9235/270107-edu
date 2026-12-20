@@ -1,0 +1,49 @@
+# 워크플로우 이름 (GitHub Actions 탭에 표시됩니다)
+name: Deploy static site to GitHub Pages
+
+# 언제 실행할지 정합니다
+on:
+  # main 브랜치에 코드가 푸시될 때마다 자동 실행
+  push:
+    branches: ["main"]
+  # GitHub Actions 탭에서 수동으로도 실행 버튼 활성화
+  workflow_dispatch:
+
+# GitHub Pages 배포에 필요한 최소 권한만 부여합니다 (보안 원칙)
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 동시에 여러 번 푸시될 때 이전 배포와 충돌하지 않게 순서대로 처리
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # 배포 대상 환경 이름
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    # GitHub이 무료로 제공하는 우분투 컴퓨터에서 실행
+    runs-on: ubuntu-latest
+    steps:
+      # 1단계: 저장소 코드 가져오기
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2단계: GitHub Pages 배포 환경 준비
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      # 3단계: 프로젝트 최상위 폴더(.)의 정적 파일을 배포 묶음으로 업로드
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      # 4단계: 실제 GitHub Pages 주소로 공개 배포
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

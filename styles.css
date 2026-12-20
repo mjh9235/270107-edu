@@ -280,14 +280,14 @@ pre {
 }
 
 .hero-headline-wrap {
-  max-width: 760px;
+  width: 100%;
 }
 
 .hero-display {
   margin: 0;
-  font-size: clamp(26px, 3.8vw, 42px);
+  font-size: clamp(15px, 3.4vw, 38px);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.24;
   letter-spacing: -0.03em;
 }
 
@@ -295,6 +295,7 @@ pre {
   display: block;
   margin-top: 4px;
   color: var(--text-muted);
+  white-space: nowrap;
 }
 
 .hero-subtitle {

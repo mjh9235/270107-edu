@@ -45,11 +45,11 @@
     </div>
   </section>
 
-  <!-- 1~3차시 선택 카드 그리드 (1·2차시는 비활성, 3차시 클릭 시 첫 스텝부터 시작) -->
+  <!-- 1~3차시 선택 카드 그리드 (1·3차시 클릭 가능, 2차시는 비활성) -->
   <main class="page-container portal-container">
     <div class="portal-grid" aria-label="연수 차시 선택">
-      <!-- 1차시 카드 (비활성 · 클릭 불가) -->
-      <div class="session-card session-card-disabled" aria-disabled="true">
+      <!-- 1차시 카드 (클릭 시 1차시 페이지로 이동) -->
+      <a href="session1.html" class="session-card session-card-clickable">
         <div class="session-card-top">
           <span class="session-pill">1차시</span>
           <div class="session-icon-box" aria-hidden="true">
@@ -72,7 +72,7 @@
           <span>연수 자료 보기</span>
           <span class="session-arrow">→</span>
         </div>
-      </div>
+      </a>
 
       <!-- 2차시 카드 (비활성 · 클릭 불가) -->
       <div class="session-card session-card-disabled" aria-disabled="true">

@@ -65,10 +65,6 @@ const OS_CONTENT = {
     step2Cmd1: "winget install --id Git.Git -e --source winget",
     step2Cmd1Note: "→ 설치가 끝난 뒤 PowerShell 창을 한 번 닫았다가 다시 열어 주세요.",
     step2Cmd2Label: "PowerShell · ② 내 작성자 정보 등록 (커밋 기록용)",
-    step2Cmd3Label: "PowerShell · ③ GitHub CLI(gh) 설치",
-    step2Cmd3: "winget install --id GitHub.cli -e --source winget",
-    step2Cmd3Note: "→ 설치 후 PowerShell을 한 번 닫았다 다시 여세요.",
-    step2Cmd4Label: "PowerShell · ④ 브라우저로 GitHub 로그인",
     tabDirectBtn: "PowerShell에 직접 입력",
     step4DirectDesc: "직접 해보고 싶다면 PowerShell에 아래 명령어를 순서대로 입력하세요.",
     step4DirectLabel: "PowerShell · 첫 연결 및 푸시",
@@ -108,10 +104,6 @@ const OS_CONTENT = {
     step2Cmd1: "xcode-select --install",
     step2Cmd1Note: "→ 팝업이 뜨면 “설치”를 눌러 주세요. 이미 설치되어 있다면 안내 메시지가 나옵니다.",
     step2Cmd2Label: "macOS 터미널 · ② 내 작성자 정보 등록 (커밋 기록용)",
-    step2Cmd3Label: "macOS 터미널 · ③ GitHub CLI(gh) 공식 설치 파일 열기",
-    step2Cmd3: "open https://cli.github.com",
-    step2Cmd3Note: "→ 열리는 페이지에서 Download for macOS를 눌러 일반 프로그램처럼 설치(.pkg 더블클릭)한 뒤 터미널을 다시 열어 주세요.",
-    step2Cmd4Label: "macOS 터미널 · ④ 브라우저로 GitHub 로그인",
     tabDirectBtn: "터미널에 직접 입력",
     step4DirectDesc: "직접 해보고 싶다면 macOS 터미널에 아래 명령어를 순서대로 입력하세요.",
     step4DirectLabel: "macOS 터미널 · 첫 연결 및 푸시",
@@ -312,10 +304,6 @@ const elements = {
   cmdGitInstall: document.getElementById("cmd-git-install"),
   step2Cmd1Note: document.getElementById("step2Cmd1Note"),
   step2Cmd2Label: document.getElementById("step2Cmd2Label"),
-  step2Cmd3Label: document.getElementById("step2Cmd3Label"),
-  cmdGhInstall: document.getElementById("cmd-gh-install"),
-  step2Cmd3Note: document.getElementById("step2Cmd3Note"),
-  step2Cmd4Label: document.getElementById("step2Cmd4Label"),
   tabDirectBtn: document.getElementById("tabDirectBtn"),
   step4DirectDesc: document.getElementById("step4DirectDesc"),
   step4DirectLabel: document.getElementById("step4DirectLabel"),
@@ -454,10 +442,6 @@ function applyOS(os, { save = true, notify = false } = {}) {
   elements.cmdGitInstall.textContent = content.step2Cmd1;
   elements.step2Cmd1Note.textContent = content.step2Cmd1Note;
   elements.step2Cmd2Label.textContent = content.step2Cmd2Label;
-  elements.step2Cmd3Label.textContent = content.step2Cmd3Label;
-  elements.cmdGhInstall.textContent = content.step2Cmd3;
-  elements.step2Cmd3Note.textContent = content.step2Cmd3Note;
-  elements.step2Cmd4Label.textContent = content.step2Cmd4Label;
 
   // STEP 4 / STEP 6 / FAQ 업데이트
   elements.tabDirectBtn.textContent = content.tabDirectBtn;
@@ -532,7 +516,7 @@ function renderDynamicContent() {
 
   elements.promptFirstPush.textContent =
     `이 프로젝트에 .gitignore가 잘 설정되어 있는지(.env, API 키, Firebase 서비스 계정 키, node_modules 제외) 확인하고, ` +
-    `Git을 초기화해서 아래 GitHub 저장소에 연결한 뒤 첫 커밋과 푸시를 해줘.\n` +
+    `Git을 초기화해서 아래 GitHub 저장소에 연결한 뒤 첫 커밋까지 해줘. (푸시는 내가 GitHub Desktop에서 할게)\n` +
     `저장소 주소: ${repoGitUrl}`;
 
   elements.cmdFirstPush.textContent =

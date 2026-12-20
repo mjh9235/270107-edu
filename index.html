@@ -32,14 +32,14 @@
         <button type="button" class="os-choice-card" data-choose-os="windows">
           <span class="os-choice-icon" aria-hidden="true">🪟</span>
           <strong>Windows</strong>
-          <span>PowerShell · winget · 메모장</span>
+          <span>PowerShell · GitHub Desktop · 메모장</span>
           <span class="os-choice-cta">Windows로 시작하기 →</span>
         </button>
 
         <button type="button" class="os-choice-card" data-choose-os="macos">
           <span class="os-choice-icon" aria-hidden="true">🍎</span>
           <strong>macOS</strong>
-          <span>터미널 · 공식 설치파일 · 텍스트 편집기</span>
+          <span>터미널 · GitHub Desktop · 텍스트 편집기</span>
           <span class="os-choice-cta">macOS로 시작하기 →</span>
         </button>
       </div>
@@ -308,12 +308,12 @@
       </div>
     </section>
 
-    <!-- 2단계: Git & GitHub CLI 설치 및 로그인 -->
+    <!-- 2단계: Git & GitHub Desktop 설치 및 로그인 -->
     <section class="step-card" id="step-2" data-step="2">
       <div class="step-header">
         <div class="step-title-group">
           <span class="step-badge">STEP 2</span>
-          <h2>Git 및 GitHub CLI(gh) 설치하고 로그인하기</h2>
+          <h2>Git 및 GitHub Desktop 설치하고 로그인하기</h2>
         </div>
         <label class="check-toggle">
           <input type="checkbox" class="step-checkbox" data-step-check="2" />
@@ -322,8 +322,8 @@
       </div>
 
       <p class="step-desc">
-        딱 한 번만 이 인증을 해두면, 복잡한 비밀번호나 토큰을 외우지 않아도
-        Antigravity가 내 대신 GitHub에 코드를 올릴 수 있습니다.
+        <strong>GitHub Desktop</strong>을 설치해 한 번만 로그인해 두면,
+        복잡한 명령어나 토큰을 외우지 않아도 버튼 클릭 한 번으로 안전하게 코드를 올릴 수 있습니다.
       </p>
 
       <div class="code-card">
@@ -346,28 +346,19 @@
 
       <div class="code-card">
         <div class="code-card-head">
-          <span class="code-lang" id="step2Cmd3Label">PowerShell · ③ GitHub CLI(gh) 설치</span>
-          <button type="button" class="btn btn-copy" data-copy-target="cmd-gh-install">복사</button>
+          <span class="code-lang">③ GitHub Desktop 설치 및 브라우저 로그인</span>
         </div>
-        <pre><code id="cmd-gh-install"></code></pre>
-        <p class="code-note" id="step2Cmd3Note"></p>
-      </div>
-
-      <div class="code-card">
-        <div class="code-card-head">
-          <span class="code-lang" id="step2Cmd4Label">PowerShell · ④ 브라우저로 GitHub 로그인</span>
-          <button type="button" class="btn btn-copy" data-copy-target="cmd-gh-login">복사</button>
-        </div>
-        <pre><code id="cmd-gh-login">gh auth login</code></pre>
         <div class="callout-tip">
-          <strong>질문이 나오면 이렇게 선택하세요 (화살표키 + Enter)</strong>
-          <ul>
-            <li>What account do you want to log into? → <strong>GitHub.com</strong></li>
-            <li>What is your preferred protocol? → <strong>HTTPS</strong></li>
-            <li>Authenticate Git with your GitHub credentials? → <strong>Yes</strong></li>
-            <li>How would you like to authenticate? → <strong>Login with a web browser</strong></li>
-          </ul>
-          화면에 뜨는 8자리 코드를 복사해 열린 브라우저 창에 입력하면 로그인 완료!
+          <strong>아래 순서대로 클릭만 하면 로그인 완료!</strong>
+          <ol class="instruction-list" style="margin: 10px 0 6px;">
+            <li>
+              <a href="https://desktop.github.com" target="_blank" rel="noopener noreferrer" class="text-link">desktop.github.com</a>에 접속해
+              <strong>Download</strong> 버튼을 눌러 설치합니다.
+            </li>
+            <li>설치된 <strong>GitHub Desktop</strong> 앱을 실행하고 <strong>Sign in to GitHub.com</strong>을 클릭합니다.</li>
+            <li>브라우저가 열리면 GitHub 계정으로 로그인한 뒤 <strong>Authorize desktop</strong>을 누릅니다.</li>
+            <li>이름과 이메일이 맞는지 확인하고 <strong>Finish</strong>를 누르면 모든 연결 준비가 끝납니다!</li>
+          </ol>
         </div>
       </div>
     </section>
@@ -453,12 +444,12 @@
 
       <div class="tab-group">
         <div class="tabs" role="tablist">
-          <button type="button" class="tab-btn active" data-tab-target="tab-ai-push">Antigravity에 맡기기 (추천)</button>
+          <button type="button" class="tab-btn active" data-tab-target="tab-ai-push">Antigravity + GitHub Desktop (추천)</button>
           <button type="button" class="tab-btn" data-tab-target="tab-ps-push" id="tabDirectBtn">PowerShell에 직접 입력</button>
         </div>
 
         <div class="tab-panel active" id="tab-ai-push">
-          <p class="step-desc-sm">Antigravity 채팅창에 아래 문장을 그대로 복사해서 보내세요.</p>
+          <p class="step-desc-sm">① Antigravity 채팅창에 아래 문장을 그대로 복사해서 보내세요.</p>
           <div class="code-card">
             <div class="code-card-head">
               <span class="code-lang">Antigravity 복사용 프롬프트</span>
@@ -466,6 +457,10 @@
             </div>
             <pre><code id="prompt-first-push"></code></pre>
           </div>
+          <ol class="instruction-list" style="margin-top: 14px;">
+            <li>② <strong>GitHub Desktop</strong>을 열고 상단 메뉴 <strong>File → Add local repository...</strong>에서 내 프로젝트 폴더를 선택합니다.</li>
+            <li>③ 오른쪽 위의 파란색 <strong><code>Push origin</code></strong> 버튼을 한 번 클릭하면 GitHub에 첫 업로드 완료!</li>
+          </ol>
         </div>
 
         <div class="tab-panel" id="tab-ps-push">
@@ -565,7 +560,7 @@
       </div>
 
       <ol class="instruction-list">
-        <li>Antigravity가 파일을 수정하고 커밋·푸시 완료 메시지를 보여줍니다.</li>
+        <li>Antigravity가 파일을 수정하고 커밋을 완료하면, <strong>GitHub Desktop</strong>에서 <strong><code>Push origin</code></strong> 버튼을 클릭합니다.</li>
         <li>GitHub 저장소 <strong>Actions</strong> 탭에서 초록색 체크(✅)가 뜰 때까지 약 1~2분 기다립니다.</li>
         <li>내 웹사이트 주소를 새로고침(<code id="step6RefreshKey">Ctrl + F5</code>)해서 반짝이(✨)가 보이면 <strong>완벽 성공입니다!</strong></li>
       </ol>
@@ -587,7 +582,7 @@
 
       <div class="faq-list">
         <details class="faq-item">
-          <summary><span id="faqShellTitle">PowerShell</span>에서 <code>git</code> 또는 <code>gh</code> 명령어를 찾을 수 없다고 떠요.</summary>
+          <summary><span id="faqShellTitle">PowerShell</span>에서 <code>git</code> 명령어를 찾을 수 없다고 떠요.</summary>
           <p id="faqShellBody">
             설치 직후에는 현재 열려 있는 PowerShell 창이 새 프로그램을 아직 인식하지 못합니다.
             <strong>PowerShell 창을 완전히 닫았다가 다시 열어</strong> 시도해 보세요.
@@ -606,8 +601,8 @@
         <details class="faq-item">
           <summary>푸시(Push)할 때 권한 오류나 로그인 오류가 나요.</summary>
           <p>
-            로그인이 풀렸거나 다른 계정이 연결된 경우가 많습니다. 터미널에서
-            <code>gh auth status</code>로 현재 계정을 확인하고, 문제가 있으면 <code>gh auth login</code>을 다시 진행하세요.
+            로그인이 풀렸거나 다른 계정이 연결된 경우가 많습니다. <strong>GitHub Desktop</strong> 상단 메뉴의
+            <strong>Settings(또는 Preferences) → Accounts</strong>에서 <strong>Sign out</strong> 후 다시 로그인해 보세요.
           </p>
         </details>
 

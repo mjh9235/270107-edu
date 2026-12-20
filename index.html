@@ -45,7 +45,7 @@
     </div>
   </section>
 
-  <!-- 1~3차시 선택 카드 그리드 (1·3차시 클릭 가능, 2차시는 비활성) -->
+  <!-- 1~3차시 선택 카드 그리드 (1~3차시 모두 클릭 가능) -->
   <main class="page-container portal-container">
     <div class="portal-grid" aria-label="연수 차시 선택">
       <!-- 1차시 카드 (클릭 시 1차시 페이지로 이동) -->
@@ -74,8 +74,8 @@
         </div>
       </a>
 
-      <!-- 2차시 카드 (비활성 · 클릭 불가) -->
-      <div class="session-card session-card-disabled" aria-disabled="true">
+      <!-- 2차시 카드 (클릭 시 2차시 페이지로 이동) -->
+      <a href="session2.html" class="session-card session-card-clickable">
         <div class="session-card-top">
           <span class="session-pill">2차시</span>
           <div class="session-icon-box" aria-hidden="true">
@@ -100,7 +100,7 @@
           <span>연수 자료 보기</span>
           <span class="session-arrow">→</span>
         </div>
-      </div>
+      </a>
 
       <!-- 3차시 카드 (기본 모양은 1·2차시와 동일, 호버/클릭 시 Gemini 하이라이트 + 첫 스텝부터 시작) -->
       <a href="session3.html?start=0" class="session-card session-card-clickable">

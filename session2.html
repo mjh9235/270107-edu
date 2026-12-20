@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <!-- 문자 인코딩: 한글이 깨지지 않도록 UTF-8로 설정합니다. -->
+  <meta charset="UTF-8" />
+  <!-- 반응형 화면: PC·태블릿·모바일 어디서나 깔끔하게 표시합니다. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2차시 · Google Vids와 함께 | AI 에이전트로 가는 가장 쉬운 비상구</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261220" />
+  <link rel="apple-touch-icon" href="favicon.svg?v=20261220" />
+
+  <!-- Google Fonts: Google Sans 및 한글 보완용 Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Google+Sans+Code:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=20261220-8" />
+</head>
+<body>
+  <!-- 상단 미니멀 글래스 헤더 (홈 화면과 동일한 좌측 브랜드 위치 유지) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand brand-link" title="전체 차시 홈으로 이동">
+        <span class="brand-spark" aria-hidden="true">✦</span>
+        <span class="brand-name">AI 에이전트로 가는 가장 쉬운 비상구 ✨</span>
+      </a>
+
+      <div class="header-controls">
+        <!-- 전체 차시 목록으로 돌아가는 버튼 -->
+        <a href="index.html" class="btn-back-home" title="전체 차시 목록으로 이동">← 전체 차시</a>
+
+        <!-- 라이트/다크 모드 전환 버튼 -->
+        <button type="button" class="icon-btn" id="portalThemeToggle" aria-label="화면 테마 전환" title="라이트/다크 모드 전환">
+          <span id="portalThemeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2차시 메인 히어로 타이틀 및 부제목 (다른 차시 페이지와 동일한 여백·위치 유지) -->
+  <section class="store-hero">
+    <div class="hero-headline-wrap">
+      <h1 class="hero-display">
+        <span class="gradient-text">Google Vids와 함께,</span>
+        <span class="muted-display">선생님의 교실을 바꾸는 가장 쉬운 시작</span>
+      </h1>
+      <p class="hero-subtitle">자료를 제작중입니다.</p>
+    </div>
+  </section>
+
+  <!-- 2차시 본문 영역 (추후 연수 자료가 들어갈 공간) -->
+  <main class="page-container"></main>
+
+  <!-- 페이지 하단 푸터 -->
+  <footer class="site-footer">
+    <p>© 2026 Ma-Juhyeong · 지사중학교 | AI 에이전트로 가는 가장 쉬운 비상구</p>
+  </footer>
+
+  <!-- 공통 테마(라이트/다크 모드) 동기화 스크립트 -->
+  <script>
+    (function initSession2Theme() {
+      const KEY = "vibe-guide-theme";
+      const btn = document.getElementById("portalThemeToggle");
+      const icon = document.getElementById("portalThemeIcon");
+
+      // 선택된 테마를 문서에 적용하고 브라우저 저장소(localStorage)에 기록합니다.
+      function apply(theme) {
+        const safe = theme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", safe);
+        if (icon) icon.textContent = safe === "dark" ? "☀️" : "🌙";
+        try { localStorage.setItem(KEY, JSON.stringify(safe)); } catch (e) {}
+      }
+
+      // 이전에 저장해 둔 테마가 있으면 불러옵니다.
+      let saved = "light";
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (raw) saved = JSON.parse(raw);
+      } catch (e) {}
+      apply(saved);
+
+      // 버튼 클릭 시 라이트 ↔ 다크 모드를 전환합니다.
+      if (btn) {
+        btn.addEventListener("click", () => {
+          const cur = document.documentElement.getAttribute("data-theme");
+          apply(cur === "dark" ? "light" : "dark");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

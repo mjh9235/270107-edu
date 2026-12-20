@@ -247,12 +247,12 @@
       </div>
     </section>
 
-    <!-- 1단계: 터미널/PowerShell 열기 & 전역 규칙 등록 -->
+    <!-- 1단계: 내 프로젝트 폴더 준비 & 규칙 파일(GEMINI.md) 생성 -->
     <section class="step-card" id="step-1" data-step="1">
       <div class="step-header">
         <div class="step-title-group">
           <span class="step-badge">STEP 1</span>
-          <h2 id="step1Heading">Windows PowerShell 열고 전역 규칙(GEMINI.md) 등록하기</h2>
+          <h2 id="step1Heading">내 프로젝트 폴더 준비하고 규칙 파일(GEMINI.md) 생성하기</h2>
         </div>
         <label class="check-toggle">
           <input type="checkbox" class="step-checkbox" data-step-check="1" />
@@ -261,27 +261,32 @@
       </div>
 
       <p class="step-desc">
-        전역 규칙을 한 번 등록해 두면 앞으로 어떤 프로젝트를 열어도
-        <strong>한국어 설명, 생략 없는 전체 코드, 보안 최우선, Firebase 규칙, GitHub 자동 푸시</strong>가 자동으로 지켜집니다.
+        오늘 실습할 프로젝트 폴더를 직접 만들고, 사이트 <strong>⚙️ 설정</strong>에서 경로를 지정한 뒤
+        그 폴더 안에 개발 규칙 파일(<code>GEMINI.md</code>)을 생성합니다.
       </p>
 
       <ol class="instruction-list">
+        <li>
+          <strong>내 컴퓨터에 프로젝트 폴더 직접 만들기</strong>: 바탕화면 등 원하는 위치에 오늘 실습할 폴더를 직접 만듭니다.
+          <em>(예: <code>my-first-website</code> — 영문과 하이픈 추천)</em>
+        </li>
+        <li>
+          <strong>설정에서 내 프로젝트 폴더 경로 선택하기</strong>:
+          아래 버튼을 눌러 <strong>📁 폴더 선택</strong>으로 방금 만든 폴더를 선택하면, 아래 명령어 경로가 내 폴더 주소로 자동 완성됩니다.
+          <div style="margin-top: 8px;">
+            <button type="button" class="btn btn-settings" id="step1OpenSettingsBtn">
+              <span aria-hidden="true">⚙️</span>
+              <span>설정 바로 열기</span>
+            </button>
+          </div>
+        </li>
         <li id="step1OpenInstruction"></li>
         <li id="step1PasteInstruction"></li>
       </ol>
 
       <div class="code-card">
         <div class="code-card-head">
-          <span class="code-lang" id="step1Cmd1Label">PowerShell · ① 설정 폴더 만들기</span>
-          <button type="button" class="btn btn-copy" data-copy-target="cmd-ps-mkdir">복사</button>
-        </div>
-        <pre><code id="cmd-ps-mkdir"></code></pre>
-        <p class="code-note" id="step1Cmd1Note"></p>
-      </div>
-
-      <div class="code-card">
-        <div class="code-card-head">
-          <span class="code-lang" id="step1Cmd2Label">PowerShell · ② 빈 규칙 파일 만들기 (기존 내용 보호)</span>
+          <span class="code-lang" id="step1Cmd2Label">PowerShell · ① 빈 규칙 파일 생성하기 (기존 내용 보호)</span>
           <button type="button" class="btn btn-copy" data-copy-target="cmd-ps-touch">복사</button>
         </div>
         <pre><code id="cmd-ps-touch"></code></pre>
@@ -290,7 +295,7 @@
 
       <div class="code-card">
         <div class="code-card-head">
-          <span class="code-lang" id="step1Cmd3Label">PowerShell · ③ 메모장으로 규칙 파일 열기</span>
+          <span class="code-lang" id="step1Cmd3Label">PowerShell · ② 메모장으로 규칙 파일 열기</span>
           <button type="button" class="btn btn-copy" data-copy-target="cmd-ps-open">복사</button>
         </div>
         <pre><code id="cmd-ps-open"></code></pre>
@@ -644,6 +649,6 @@
   </footer>
 
   <!-- 상호작용 스크립트 -->
-  <script src="app.js?v=20261220-6"></script>
+  <script src="app.js?v=20261220-7"></script>
 </body>
 </html>

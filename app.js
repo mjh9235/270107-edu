@@ -24,7 +24,7 @@ const STORAGE_KEYS = {
 const STEP_ORDER = ["0", "1", "2", "3", "4", "5", "6", "faq"];
 const STEP_CAPTIONS = {
   "0": "STEP 0 · 전체 흐름 한눈에 보기",
-  "1": "STEP 1 · 전역 규칙(GEMINI.md) 등록",
+  "1": "STEP 1 · 프로젝트 폴더 준비 및 규칙 파일 생성",
   "2": "STEP 2 · Git · GitHub 로그인",
   "3": "STEP 3 · GitHub 빈 저장소 만들기",
   "4": "STEP 4 · 보안 점검 및 첫 푸시",
@@ -48,19 +48,14 @@ const OS_CONTENT = {
     heroEyebrow: "Windows 10 / 11 · PowerShell · GitHub Pages",
     defaultFolder: "$HOME\\Desktop\\my-first-website",
     folderPlaceholder: "예: $HOME\\Desktop\\my-first-website",
-    step1Heading: "Windows PowerShell 열고 전역 규칙(GEMINI.md) 등록하기",
+    step1Heading: "내 프로젝트 폴더 준비하고 규칙 파일(GEMINI.md) 생성하기",
     step1Open: "PowerShell 열기: 키보드의 윈도우 키(⊞)를 누르고 PowerShell을 입력한 뒤 Windows PowerShell을 클릭합니다.",
     step1Paste: "아래 명령어를 한 줄씩 복사해 PowerShell 창에 붙여넣고(Ctrl + V 또는 우클릭) Enter를 누릅니다.",
-    step1Cmd1Label: "PowerShell · ① 설정 폴더 만들기",
-    step1Cmd1: 'New-Item -ItemType Directory -Force "$HOME\\.gemini\\config"',
-    step1Cmd1Note: "→ 화면에 폴더 경로가 표시되면 성공입니다.",
-    step1Cmd2Label: "PowerShell · ② 빈 규칙 파일 만들기 (기존 내용 보호)",
-    step1Cmd2: 'if (!(Test-Path "$HOME\\.gemini\\config\\GEMINI.md")) { New-Item -ItemType File "$HOME\\.gemini\\config\\GEMINI.md" }',
+    step1Cmd2Label: "PowerShell · ① 내 프로젝트 폴더에 빈 규칙 파일 생성하기 (기존 내용 보호)",
     step1Cmd2Note: "→ 이미 파일이 있다면 내용을 지우지 않고 그대로 유지합니다.",
-    step1Cmd3Label: "PowerShell · ③ 메모장으로 규칙 파일 열기",
-    step1Cmd3: 'notepad "$HOME\\.gemini\\config\\GEMINI.md"',
+    step1Cmd3Label: "PowerShell · ② 메모장으로 규칙 파일 열기",
     step1Cmd3Note: "→ 열린 메모장 맨 위 제목이 GEMINI.md인지 확인하세요.",
-    step1SaveNote: "→ 메모장에 붙여넣고 Ctrl + S로 저장한 뒤 창을 닫으세요. Antigravity를 껐다 다시 켜고 새 대화에서 “적용된 전역 규칙을 알려줘”라고 물어보면 확인 끝!",
+    step1SaveNote: "→ 메모장에 붙여넣고 Ctrl + S로 저장한 뒤 창을 닫으세요. (또는 위 다운로드 버튼으로 받은 파일을 내 프로젝트 폴더에 바로 넣어도 됩니다.) Antigravity에서 내 폴더를 열고 “지금 적용된 규칙을 알려줘”라고 물어보면 확인 끝!",
     step2Cmd1Label: "PowerShell · ① Git 설치 (이미 있으면 생략 가능)",
     step2Cmd1: "winget install --id Git.Git -e --source winget",
     step2Cmd1Note: "→ 설치가 끝난 뒤 PowerShell 창을 한 번 닫았다가 다시 열어 주세요.",
@@ -87,19 +82,14 @@ const OS_CONTENT = {
     heroEyebrow: "macOS · 터미널(Terminal) · GitHub Pages",
     defaultFolder: "~/Desktop/my-first-website",
     folderPlaceholder: "예: ~/Desktop/my-first-website",
-    step1Heading: "macOS 터미널 열고 전역 규칙(GEMINI.md) 등록하기",
+    step1Heading: "내 프로젝트 폴더 준비하고 규칙 파일(GEMINI.md) 생성하기",
     step1Open: "터미널 열기: 키보드에서 Cmd + Space를 누르고 “터미널”을 입력한 뒤 Enter를 누릅니다.",
     step1Paste: "아래 명령어를 한 줄씩 복사해 터미널 창에 붙여넣고(Cmd + V) Enter를 누릅니다.",
-    step1Cmd1Label: "macOS 터미널 · ① 설정 폴더 만들기",
-    step1Cmd1: "mkdir -p ~/.gemini/config",
-    step1Cmd1Note: "→ 아무 오류 없이 다음 줄로 넘어가면 성공입니다.",
-    step1Cmd2Label: "macOS 터미널 · ② 빈 규칙 파일 만들기 (기존 내용 보호)",
-    step1Cmd2: "touch ~/.gemini/config/GEMINI.md",
+    step1Cmd2Label: "macOS 터미널 · ① 내 프로젝트 폴더에 빈 규칙 파일 생성하기 (기존 내용 보호)",
     step1Cmd2Note: "→ 이미 파일이 있어도 기존 내용을 지우지 않으니 안심하세요.",
-    step1Cmd3Label: "macOS 터미널 · ③ 텍스트 편집기로 규칙 파일 열기",
-    step1Cmd3: "open -e ~/.gemini/config/GEMINI.md",
+    step1Cmd3Label: "macOS 터미널 · ② 텍스트 편집기로 규칙 파일 열기",
     step1Cmd3Note: "→ 열린 텍스트 편집기 맨 위 제목이 GEMINI.md인지 확인하세요.",
-    step1SaveNote: "→ 텍스트 편집기에 붙여넣고 Cmd + S로 저장한 뒤 창을 닫으세요. Antigravity를 껐다 다시 켜고 새 대화에서 “적용된 전역 규칙을 알려줘”라고 물어보면 확인 끝!",
+    step1SaveNote: "→ 텍스트 편집기에 붙여넣고 Cmd + S로 저장한 뒤 창을 닫으세요. (또는 위 다운로드 버튼으로 받은 파일을 내 프로젝트 폴더에 바로 넣어도 됩니다.) Antigravity에서 내 폴더를 열고 “지금 적용된 규칙을 알려줘”라고 물어보면 확인 끝!",
     step2Cmd1Label: "macOS 터미널 · ① Git 설치 (이미 있으면 생략 가능)",
     step2Cmd1: "xcode-select --install",
     step2Cmd1Note: "→ 팝업이 뜨면 “설치”를 눌러 주세요. 이미 설치되어 있다면 안내 메시지가 나옵니다.",
@@ -265,6 +255,7 @@ const elements = {
 
   // 통합 설정 드로어 및 점 인디케이터 캡션
   openSettingsBtn: document.getElementById("openSettingsBtn"),
+  step1OpenSettingsBtn: document.getElementById("step1OpenSettingsBtn"),
   closeSettingsBtn: document.getElementById("closeSettingsBtn"),
   settingsDrawer: document.getElementById("settingsDrawer"),
   settingsBackdrop: document.getElementById("settingsBackdrop"),
@@ -422,18 +413,13 @@ function applyOS(os, { save = true, notify = false } = {}) {
   }
   elements.inputFolder.placeholder = content.folderPlaceholder;
 
-  // STEP 1 업데이트
+  // STEP 1 업데이트 (실제 명령어 경로는 renderDynamicContent에서 선택한 폴더로 자동 생성)
   elements.step1Heading.textContent = content.step1Heading;
   elements.step1OpenInstruction.textContent = content.step1Open;
   elements.step1PasteInstruction.textContent = content.step1Paste;
-  elements.step1Cmd1Label.textContent = content.step1Cmd1Label;
-  elements.cmdPsMkdir.textContent = content.step1Cmd1;
-  elements.step1Cmd1Note.textContent = content.step1Cmd1Note;
   elements.step1Cmd2Label.textContent = content.step1Cmd2Label;
-  elements.cmdPsTouch.textContent = content.step1Cmd2;
   elements.step1Cmd2Note.textContent = content.step1Cmd2Note;
   elements.step1Cmd3Label.textContent = content.step1Cmd3Label;
-  elements.cmdPsOpen.textContent = content.step1Cmd3;
   elements.step1Cmd3Note.textContent = content.step1Cmd3Note;
   elements.step1SaveNote.textContent = content.step1SaveNote;
 
@@ -496,13 +482,39 @@ function getActiveConfig() {
 }
 
 /**
+ * 큰따옴표("...") 안에서 안전하게 동작하도록 폴더 경로를 정리합니다.
+ * - macOS에서는 큰따옴표 안의 "~/"가 확장되지 않으므로 "$HOME/"로 자동 변환합니다.
+ */
+function normalizeFolderForShell(folderPath, os) {
+  const trimmed = (folderPath || "").trim().replace(/[\\/]+$/, "");
+  if (os === "macos") {
+    return trimmed.replace(/^~(?=\/|$)/, "$HOME");
+  }
+  return trimmed;
+}
+
+/**
  * 입력된 내 정보에 맞춰 페이지 안의 모든 명령어·주소·프롬프트를 즉시 갱신합니다.
  */
 function renderDynamicContent() {
   const cfg = getActiveConfig();
+  const safeFolder = normalizeFolderForShell(cfg.folder, state.os);
+  const sep = state.os === "macos" ? "/" : "\\";
+  const geminiFilePath = `${safeFolder}${sep}GEMINI.md`;
+
   const repoPageUrl = `https://github.com/${cfg.username}/${cfg.repo}`;
   const repoGitUrl = `${repoPageUrl}.git`;
   const siteUrl = `https://${cfg.username}.github.io/${cfg.repo}/`;
+
+  // STEP 1: 내가 선택한 프로젝트 폴더 안에 GEMINI.md 생성 및 열기 명령어
+  if (state.os === "macos") {
+    elements.cmdPsTouch.textContent = `touch "${geminiFilePath}"`;
+    elements.cmdPsOpen.textContent = `open -e "${geminiFilePath}"`;
+  } else {
+    elements.cmdPsTouch.textContent =
+      `if (!(Test-Path "${geminiFilePath}")) { New-Item -ItemType File "${geminiFilePath}" }`;
+    elements.cmdPsOpen.textContent = `notepad "${geminiFilePath}"`;
+  }
 
   elements.previewUrl.textContent = siteUrl;
   elements.finalSiteUrl.textContent = siteUrl;
@@ -520,7 +532,7 @@ function renderDynamicContent() {
     `저장소 주소: ${repoGitUrl}`;
 
   elements.cmdFirstPush.textContent =
-    `cd "${cfg.folder}"\n` +
+    `cd "${safeFolder}"\n` +
     `git init\n` +
     `git branch -M main\n` +
     `git add .\n` +
@@ -864,8 +876,11 @@ function init() {
     });
   });
 
-  // 6) 통합 설정 드로어 열기 / 닫기 (버튼, 배경 클릭, ESC 키)
+  // 6) 통합 설정 드로어 열기 / 닫기 (헤더 버튼, STEP 1 바로가기 버튼, 배경 클릭, ESC 키)
   elements.openSettingsBtn.addEventListener("click", openSettingsDrawer);
+  if (elements.step1OpenSettingsBtn) {
+    elements.step1OpenSettingsBtn.addEventListener("click", openSettingsDrawer);
+  }
   elements.closeSettingsBtn.addEventListener("click", closeSettingsDrawer);
   elements.settingsBackdrop.addEventListener("click", closeSettingsDrawer);
   document.addEventListener("keydown", (event) => {

@@ -1567,17 +1567,7 @@ a.btn {
   transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
 }
 
-.session-card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-hover);
-  border-color: var(--border-strong);
-}
-
-.session-card-featured {
-  border: 1.5px solid rgba(94, 114, 235, 0.45);
-}
-
-.session-card-featured::before {
+.session-card::before {
   content: "";
   position: absolute;
   top: 0;
@@ -1585,6 +1575,61 @@ a.btn {
   right: 0;
   height: 5px;
   background: var(--gemini-gradient);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+/* 1·2차시 비활성 카드: 기본 모양은 동일하지만 클릭되지 않음 */
+.session-card-disabled {
+  cursor: default;
+  user-select: none;
+}
+
+/* 클릭 가능한 차시 카드: 호버·포커스·클릭 시 Gemini 그라데이션 하이라이트 */
+.session-card-clickable {
+  cursor: pointer;
+}
+
+.session-card-clickable:hover,
+.session-card-clickable:focus-visible,
+.session-card-clickable:active {
+  transform: translateY(-5px);
+  border-color: rgba(94, 114, 235, 0.55);
+  box-shadow: 0 14px 36px rgba(94, 114, 235, 0.18), 0 4px 16px rgba(0, 0, 0, 0.05);
+  outline: none;
+}
+
+.session-card-clickable:hover::before,
+.session-card-clickable:focus-visible::before,
+.session-card-clickable:active::before {
+  opacity: 1;
+}
+
+.session-card-clickable:hover .session-pill,
+.session-card-clickable:focus-visible .session-pill,
+.session-card-clickable:active .session-pill {
+  background: var(--gemini-gradient);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.session-card-clickable:hover .session-icon-box,
+.session-card-clickable:focus-visible .session-icon-box,
+.session-card-clickable:active .session-icon-box {
+  background: var(--gemini-soft-bg);
+  border-color: rgba(94, 114, 235, 0.32);
+}
+
+.session-card-clickable:hover .session-card-foot,
+.session-card-clickable:focus-visible .session-card-foot,
+.session-card-clickable:active .session-card-foot {
+  color: var(--gemini-indigo);
+}
+
+.session-card-clickable:hover .session-arrow,
+.session-card-clickable:focus-visible .session-arrow,
+.session-card-clickable:active .session-arrow {
+  transform: translateX(4px);
 }
 
 .session-card-top {

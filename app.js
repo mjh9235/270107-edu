@@ -838,10 +838,23 @@ function init() {
     });
   });
 
-  // 5) 보기 방식 및 현재 단계 복원
+  // 5) 보기 방식 및 현재 단계 복원 (메인 포털에서 ?start=0으로 들어오면 무조건 첫 스텝 STEP 0부터 시작)
+  const params = new URLSearchParams(window.location.search);
+  const forceStartZero = params.get("start") === "0";
   const savedViewMode = readStorage(STORAGE_KEYS.viewMode, "step");
   const savedStep = readStorage(STORAGE_KEYS.currentStep, "0");
-  state.currentStep = STEP_ORDER.includes(savedStep) ? savedStep : "0";
+
+  if (forceStartZero) {
+    state.currentStep = "0";
+    writeStorage(STORAGE_KEYS.currentStep, "0");
+    // URL에서 ?start=0 쿼리만 깔끔하게 정리
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState({}, "", window.location.pathname);
+    }
+    window.scrollTo(0, 0);
+  } else {
+    state.currentStep = STEP_ORDER.includes(savedStep) ? savedStep : "0";
+  }
   applyViewMode(savedViewMode, { save: false });
 
   // 상단 툴바 보기 방식 스위치 클릭 시 전환

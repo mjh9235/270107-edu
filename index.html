@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Google+Sans+Code:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261220-2" />
+  <link rel="stylesheet" href="styles.css?v=20261220-3" />
 </head>
 <body>
   <!-- 상단 미니멀 글래스 헤더 (아이콘·제목 클릭 시 홈으로 이동) -->
@@ -43,11 +43,11 @@
     </div>
   </section>
 
-  <!-- 1~3차시 선택 카드 그리드 -->
+  <!-- 1~3차시 선택 카드 그리드 (1·2차시는 비활성, 3차시 클릭 시 첫 스텝부터 시작) -->
   <main class="page-container portal-container">
     <div class="portal-grid" aria-label="연수 차시 선택">
-      <!-- 1차시 카드: Gemini 아이콘 -->
-      <a href="session1.html" class="session-card">
+      <!-- 1차시 카드 (비활성 · 클릭 불가) -->
+      <div class="session-card session-card-disabled" aria-disabled="true">
         <div class="session-card-top">
           <span class="session-pill">1차시</span>
           <div class="session-icon-box" aria-hidden="true">
@@ -70,10 +70,10 @@
           <span>연수 자료 보기</span>
           <span class="session-arrow">→</span>
         </div>
-      </a>
+      </div>
 
-      <!-- 2차시 카드: Google Vids 아이콘 -->
-      <a href="session2.html" class="session-card">
+      <!-- 2차시 카드 (비활성 · 클릭 불가) -->
+      <div class="session-card session-card-disabled" aria-disabled="true">
         <div class="session-card-top">
           <span class="session-pill">2차시</span>
           <div class="session-icon-box" aria-hidden="true">
@@ -98,13 +98,13 @@
           <span>연수 자료 보기</span>
           <span class="session-arrow">→</span>
         </div>
-      </a>
+      </div>
 
-      <!-- 3차시 카드: Antigravity 아이콘 (현재 제작 완료 강조) -->
-      <a href="session3.html" class="session-card session-card-featured">
+      <!-- 3차시 카드 (기본 모양은 1·2차시와 동일, 호버/클릭 시 Gemini 하이라이트 + 첫 스텝부터 시작) -->
+      <a href="session3.html?start=0" class="session-card session-card-clickable">
         <div class="session-card-top">
-          <span class="session-pill session-pill-gradient">3차시</span>
-          <div class="session-icon-box session-icon-box-accent" aria-hidden="true">
+          <span class="session-pill">3차시</span>
+          <div class="session-icon-box" aria-hidden="true">
             <svg width="28" height="28" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="agyIconGrad" x1="8" y1="40" x2="40" y2="8" gradientUnits="userSpaceOnUse">
@@ -121,8 +121,8 @@
           <p>규칙 등록부터 GitHub Desktop · GitHub Pages 자동 배포까지 초보 바이브코더 단계별 가이드</p>
         </div>
         <div class="session-card-foot">
-          <span class="gradient-text">연수 자료 열기</span>
-          <span class="session-cta-pill">시작하기 →</span>
+          <span>연수 자료 보기</span>
+          <span class="session-arrow">→</span>
         </div>
       </a>
     </div>
@@ -133,7 +133,7 @@
     <p>© 2026 Ma-Juhyeong · 지사중학교 | AI 에이전트로 가는 가장 쉬운 비상구</p>
   </footer>
 
-  <!-- 포털 공통 테마 동기화 스크립트 (3차시 페이지와 동일한 키 사용) -->
+  <!-- 포털 공통 테마 동기화 스크립트 -->
   <script>
     (function initPortalTheme() {
       const KEY = "vibe-guide-theme";

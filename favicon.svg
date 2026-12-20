@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <!-- 헤더 브랜드 아이콘(.brand-spark)과 동일한 Gemini 시그니처 그라데이션 -->
+    <linearGradient id="brandSparkGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4285F4" />
+      <stop offset="35%" stop-color="#5E72EB" />
+      <stop offset="70%" stop-color="#9B72CB" />
+      <stop offset="100%" stop-color="#D96570" />
+    </linearGradient>
+  </defs>
+  <!-- 둥근 원형 배경 -->
+  <circle cx="32" cy="32" r="30" fill="url(#brandSparkGrad)" />
+  <!-- 중앙 흰색 4각 별(✦) -->
+  <path
+    d="M32 14 C32 24.5 39.5 32 50 32 C39.5 32 32 39.5 32 50 C32 39.5 24.5 32 14 32 C24.5 32 32 24.5 32 14 Z"
+    fill="#FFFFFF"
+  />
+</svg>

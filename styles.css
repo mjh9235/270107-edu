@@ -97,7 +97,8 @@ html[data-theme="dark"] {
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  /* overflow-x: hidden 대신 clip을 사용해 스크롤 컨테이너 충돌 없이 가로 넘침만 방지합니다. */
+  overflow-x: clip;
   overflow-y: scroll;
   scrollbar-gutter: stable;
   width: 100%;
@@ -105,8 +106,10 @@ html {
 
 body {
   margin: 0;
+  /* 상단 고정 헤더(높이 65px)와 본문이 겹치지 않도록 위쪽 여백을 확보합니다. */
+  padding-top: 65px;
   width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
@@ -138,10 +141,13 @@ pre {
   color: transparent;
 }
 
-/* 3. 상단 반투명 글래스 헤더 (모든 화면 크기에서 높이 65px 완전 고정) */
+/* 3. 상단 반투명 글래스 헤더 (스크롤 시에도 화면 최상단에 높이 65px로 완전 고정) */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
   z-index: 50;
   height: 65px;
   background: var(--surface-glass);

@@ -690,8 +690,9 @@ pre {
 
 .flow-node p {
   margin: 0;
-  font-size: 13.5px;
+  font-size: clamp(11.5px, 1.2vw, 13px);
   color: var(--text-muted);
+  white-space: nowrap;
 }
 
 .flow-arrow {

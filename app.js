@@ -44,7 +44,7 @@ const DEFAULT_CONFIG = {
 // 4. Windows / macOS 별 안내 문구·명령어 사전
 const OS_CONTENT = {
   windows: {
-    brandSub: "Windows PowerShell · 방법 B",
+    brandSub: "Windows PowerShell",
     heroEyebrow: "Windows 10 / 11 · PowerShell · GitHub Pages",
     defaultFolder: "$HOME\\Desktop\\my-first-website",
     folderPlaceholder: "예: $HOME\\Desktop\\my-first-website",
@@ -78,7 +78,7 @@ const OS_CONTENT = {
     ]
   },
   macos: {
-    brandSub: "macOS 터미널 · 방법 B",
+    brandSub: "macOS 터미널",
     heroEyebrow: "macOS · 터미널(Terminal) · GitHub Pages",
     defaultFolder: "~/Desktop/my-first-website",
     folderPlaceholder: "예: ~/Desktop/my-first-website",
@@ -177,7 +177,7 @@ desktop.ini
 # 로그 파일
 *.log`;
 
-// 7. 방법 B: GitHub Pages 자동 배포 워크플로우(.github/workflows/deploy.yml) 내용
+// 7. GitHub Pages 자동 배포 워크플로우(.github/workflows/deploy.yml) 내용
 const DEPLOY_YML_TEXT = `# 워크플로우 이름 (GitHub Actions 탭에 표시됩니다)
 name: Deploy static site to GitHub Pages
 

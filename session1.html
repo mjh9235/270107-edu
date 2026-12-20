@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1차시 · Google Workspace 속 Gemini | AI 에이전트로 가는 가장 쉬운 비상구</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Google+Sans+Code:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=20261220-2" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="index.html" class="btn-back-home" title="전체 차시 목록으로 이동">← 전체 차시</a>
+        <a href="index.html" class="brand brand-link" title="전체 차시 홈으로 이동">
+          <span class="brand-spark" aria-hidden="true">✦</span>
+          <span class="brand-name">AI 에이전트로 가는 가장 쉬운 비상구 ✨</span>
+        </a>
+      </div>
+      <div class="header-controls">
+        <button type="button" class="icon-btn" id="portalThemeToggle" aria-label="화면 테마 전환" title="라이트/다크 모드 전환">
+          <span id="portalThemeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container portal-container">
+    <section class="step-card session-placeholder">
+      <span class="session-pill">1차시</span>
+      <div class="session-icon-box session-icon-box-lg" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="geminiIconGradPage" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#4285F4"/>
+              <stop offset="45%" stop-color="#6E6AE8"/>
+              <stop offset="78%" stop-color="#9B72CB"/>
+              <stop offset="100%" stop-color="#D96570"/>
+            </linearGradient>
+          </defs>
+          <path d="M24 3C24 15.5 32.5 24 45 24C32.5 24 24 32.5 24 45C24 32.5 15.5 24 3 24C15.5 24 24 15.5 24 3Z" fill="url(#geminiIconGradPage)"/>
+        </svg>
+      </div>
+      <h1>Google Workspace 속 Gemini</h1>
+      <p class="placeholder-desc">
+        1차시 연수 자료는 추후 업데이트될 예정입니다.<br />
+        Docs · Slides · Sheets · Gmail 속에서 Gemini를 활용하는 실전 실습이 이곳에 채워집니다.
+      </p>
+      <div class="placeholder-actions">
+        <a href="index.html" class="btn btn-ghost btn-pager">← 전체 차시로 돌아가기</a>
+        <a href="session3.html" class="btn btn-gradient btn-pager">3차시 자료 먼저 보기 →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Ma-Juhyeong · 지사중학교 | AI 에이전트로 가는 가장 쉬운 비상구</p>
+  </footer>
+
+  <script>
+    (function initPortalTheme() {
+      const KEY = "vibe-guide-theme";
+      const btn = document.getElementById("portalThemeToggle");
+      const icon = document.getElementById("portalThemeIcon");
+      function apply(theme) {
+        const safe = theme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", safe);
+        if (icon) icon.textContent = safe === "dark" ? "☀️" : "🌙";
+        try { localStorage.setItem(KEY, JSON.stringify(safe)); } catch (e) {}
+      }
+      let saved = "light";
+      try { const raw = localStorage.getItem(KEY); if (raw) saved = JSON.parse(raw); } catch (e) {}
+      apply(saved);
+      if (btn) btn.addEventListener("click", () => apply(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+    })();
+  </script>
+</body>
+</html>

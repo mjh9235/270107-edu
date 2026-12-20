@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Google+Sans+Code:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261220-3" />
+  <link rel="stylesheet" href="styles.css?v=20261220-4" />
 </head>
 <body>
   <!-- 처음 접속 시 뜨는 OS 선택 모달 (Windows / macOS) -->
@@ -127,16 +127,13 @@
     </div>
   </aside>
 
-  <!-- 상단 미니멀 글래스 헤더 (제목 + 진행률 + 설정 버튼 1개) -->
+  <!-- 상단 미니멀 글래스 헤더 (홈 화면과 동일한 좌측 브랜드 위치 유지) -->
   <header class="site-header">
     <div class="header-inner">
-      <div class="header-left">
-        <a href="index.html" class="btn-back-home" title="전체 차시 목록으로 이동">← 전체 차시</a>
-        <a href="index.html" class="brand brand-link" title="전체 차시 홈으로 이동">
-          <span class="brand-spark" aria-hidden="true">✦</span>
-          <span class="brand-name">AI 에이전트로 가는 가장 쉬운 비상구 ✨</span>
-        </a>
-      </div>
+      <a href="index.html" class="brand brand-link" title="전체 차시 홈으로 이동">
+        <span class="brand-spark" aria-hidden="true">✦</span>
+        <span class="brand-name">AI 에이전트로 가는 가장 쉬운 비상구 ✨</span>
+      </a>
 
       <div class="header-controls">
         <div class="progress-summary" aria-live="polite">
@@ -149,6 +146,8 @@
             <div class="progress-fill" id="progressFill"></div>
           </div>
         </div>
+
+        <a href="index.html" class="btn-back-home" title="전체 차시 목록으로 이동">← 전체 차시</a>
 
         <button type="button" class="btn btn-settings" id="openSettingsBtn" aria-haspopup="dialog" aria-controls="settingsDrawer">
           <span aria-hidden="true">⚙️</span>
@@ -645,6 +644,6 @@
   </footer>
 
   <!-- 상호작용 스크립트 -->
-  <script src="app.js?v=20261220-3"></script>
+  <script src="app.js?v=20261220-4"></script>
 </body>
 </html>

@@ -49,34 +49,33 @@
       <div class="drawer-section">
         <span class="drawer-label">내 1차시 웹앱 정보 연동</span>
         <p class="security-note">🔒 내 브라우저에만 임시 저장됩니다. 비밀번호·API 키·학생 정보는 절대 입력하지 마세요.</p>
+
         <div class="drawer-fields">
-          <div class="field">
-            <label for="inputUsername">깃허브 아이디</label>
-            <input id="inputUsername" type="text" placeholder="예: teacher-kim" autocomplete="off" />
-          </div>
-          <div class="field">
-            <label for="inputRepo">1차시 저장소 이름</label>
-            <input id="inputRepo" type="text" placeholder="예: my-class-web" autocomplete="off" />
-          </div>
+          <label class="field">
+            <span>깃허브 아이디 (영문)</span>
+            <input type="text" id="inputUsername" placeholder="예: teacher-kim" autocomplete="off" />
+          </label>
+          <label class="field">
+            <span>1차시 저장소 이름 (영문 · 하이픈 추천)</span>
+            <input type="text" id="inputRepo" placeholder="예: my-class-web" autocomplete="off" />
+          </label>
         </div>
-        <div class="preview-pill preview-pill-full">
-          <span>내 1차시 웹앱 주소</span>
-          <strong id="previewUrl">https://teacher-kim.github.io/my-class-web/</strong>
+
+        <div class="preview-bar">
+          <span class="preview-label">내 1차시 웹앱 주소</span>
+          <code class="preview-url" id="previewUrl">https://teacher-kim.github.io/my-class-web/</code>
+          <button type="button" class="btn btn-pill-subtle" data-copy-target="previewUrl">복사</button>
         </div>
       </div>
 
-      <!-- 3) 화면 테마 -->
-      <div class="drawer-section">
-        <span class="drawer-label">화면 테마</span>
-        <button type="button" class="btn btn-ghost btn-full" id="themeToggle">
-          <span id="themeIcon">🌙</span>
-          <span id="themeLabel">다크 모드로 전환</span>
+      <!-- 3) 테마 & 초기화 (1차시와 동일한 하단 액션 배치) -->
+      <div class="drawer-section drawer-footer-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="themeToggle">
+          <span id="themeIcon">🌙</span> <span id="themeLabel">다크 모드로 전환</span>
         </button>
-      </div>
-
-      <!-- 4) 2차시 진행률 초기화 -->
-      <div class="drawer-section drawer-section-footer">
-        <button type="button" class="btn btn-danger-ghost btn-full" id="resetProgressBtn">2차시 진행률 초기화</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="resetProgressBtn">
+          2차시 진행률 초기화
+        </button>
       </div>
     </div>
   </aside>
@@ -675,6 +674,6 @@
   </footer>
 
   <!-- 2차시 전용 상호작용 스크립트 -->
-  <script src="session2.js?v=20261224-3"></script>
+  <script src="session2.js?v=20261224-4"></script>
 </body>
 </html>

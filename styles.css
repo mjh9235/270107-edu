@@ -4167,6 +4167,11 @@ html[data-theme="dark"] .step-card .zone-card-green h3 {
   -webkit-backdrop-filter: blur(6px);
 }
 
+.guide-modal.hidden,
+.guide-modal-backdrop.hidden {
+  display: none;
+}
+
 .guide-modal {
   position: fixed;
   top: 50%;

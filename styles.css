@@ -3415,3 +3415,98 @@ html[data-theme="dark"] .step-card .zone-card-red h3 {
 html[data-theme="dark"] .step-card .zone-card-green h3 {
   color: #6ee7b7;
 }
+
+/* ==========================================================================
+   26. 상단 헤더 UI 가독성 및 버튼 규격 통일 최적화
+   ========================================================================== */
+
+.header-controls {
+  gap: 14px;
+}
+
+.header-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--border-strong);
+  flex-shrink: 0;
+}
+
+.header-action-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.progress-summary {
+  width: 140px;
+}
+
+.progress-text {
+  gap: 5px;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.progress-text strong {
+  font-size: 12.5px;
+}
+
+/* 헤더 내 모든 액션 버튼의 높이(34px)·글씨 크기(13px)·굵기(600) 완전 통일 */
+.site-header .btn-thoughts-link,
+.site-header .btn-back-home,
+.site-header .btn-settings {
+  height: 34px;
+  padding: 0 13px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  box-shadow: none;
+}
+
+.site-header .btn-thoughts-link {
+  border: 1px solid rgba(94, 114, 235, 0.35);
+  background: var(--gemini-soft-bg);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.site-header .btn-thoughts-link:hover {
+  border-color: var(--gemini-indigo);
+  background: var(--primary-soft);
+  box-shadow: 0 3px 10px rgba(94, 114, 235, 0.16);
+}
+
+.site-header .btn-back-home,
+.site-header .btn-settings {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.site-header .btn-back-home:hover,
+.site-header .btn-settings:hover {
+  border-color: var(--gemini-indigo);
+  box-shadow: 0 3px 10px rgba(94, 114, 235, 0.14);
+}
+
+@media (max-width: 760px) {
+  .header-divider {
+    display: none;
+  }
+
+  .header-controls {
+    gap: 8px;
+  }
+
+  .header-action-group {
+    gap: 6px;
+  }
+
+  .site-header .btn-thoughts-link,
+  .site-header .btn-back-home,
+  .site-header .btn-settings {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+}

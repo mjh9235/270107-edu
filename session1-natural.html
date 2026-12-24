@@ -16,7 +16,7 @@
     href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Google+Sans+Code:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261224-18" />
+  <link rel="stylesheet" href="styles.css?v=20261224-19" />
 </head>
 <body>
   <!-- 통합 설정 드로어 (운영체제 · 보기 방식 · 내 정보 맞춤 설정 · 테마 · 초기화) -->
@@ -112,17 +112,20 @@
           </div>
         </div>
 
-        <a href="thoughts.html" class="btn-thoughts-link" title="모든 선생님의 생각 모아보기">
-          <span aria-hidden="true">💭</span>
-          <span>생각 모아보기</span>
-        </a>
+        <span class="header-divider" aria-hidden="true"></span>
 
-        <a href="index.html" class="btn-back-home" title="전체 차시 목록으로 이동">← 전체 차시</a>
+        <div class="header-action-group">
+          <a href="thoughts.html" class="btn-thoughts-link" title="모든 선생님의 생각 모아보기">
+            <span>생각 모아보기</span>
+          </a>
 
-        <button type="button" class="btn btn-settings" id="openSettingsBtn" aria-haspopup="dialog" aria-controls="settingsDrawer">
-          <span aria-hidden="true">⚙️</span>
-          <span>설정</span>
-        </button>
+          <a href="index.html" class="btn-back-home" title="전체 차시 목록으로 이동">← 전체 차시</a>
+
+          <button type="button" class="btn btn-settings" id="openSettingsBtn" aria-haspopup="dialog" aria-controls="settingsDrawer">
+            <span aria-hidden="true">⚙️</span>
+            <span>설정</span>
+          </button>
+        </div>
       </div>
     </div>
   </header>

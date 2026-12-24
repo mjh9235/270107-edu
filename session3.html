@@ -16,7 +16,7 @@
     href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Google+Sans+Code:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261224-27" />
+  <link rel="stylesheet" href="styles.css?v=20261224-28" />
 </head>
 <body>
   <!-- 화면 전체를 유영하는 비정형 3D 물방울 배경 -->
@@ -253,8 +253,10 @@
           <h4>개인 계정으로 참여하거나 아이콘이 없는 경우</h4>
           <ul class="account-list">
             <li>요금제에 따라 오른쪽 ✦ 사이드바 버튼이 보이지 않을 수 있습니다.</li>
-            <li>이 경우 무료 <strong>제미나이 웹사이트</strong>(<code>gemini.google.com</code>)를 새 탭으로 열어 오늘의 모든 프롬프트를 동일하게 실습할 수 있습니다.</li>
-            <li>구글 드라이브의 공개 수업 자료는 필요 시 복사·붙여넣기로 질문하세요.</li>
+            <li>
+              <strong><button type="button" class="inline-modal-trigger" id="openLabsModalBtn">구글 워크스페이스 실험실</button></strong>에서 실험 기능을 신청·설치하면 개인 계정에서도 사이드바를 사용할 수 있습니다.
+            </li>
+            <li>바로 설치가 어려운 경우 무료 <strong>제미나이 웹사이트</strong>(<code>gemini.google.com</code>)를 새 탭으로 열어 동일하게 실습할 수 있습니다.</li>
           </ul>
         </div>
       </div>
@@ -622,6 +624,41 @@
     </nav>
   </main>
 
+  <!-- 개인 계정 제미나이 사이드바 설치 안내 모달 팝업 -->
+  <div class="guide-modal-backdrop hidden" id="labsModalBackdrop" aria-hidden="true"></div>
+  <div class="guide-modal hidden" id="labsModal" role="dialog" aria-modal="true" aria-labelledby="labsModalTitle">
+    <div class="guide-modal-header">
+      <div>
+        <span class="account-badge account-badge-muted">개인 계정(@gmail.com) 안내</span>
+        <h2 id="labsModalTitle">구글 워크스페이스 실험실에서 사이드바 켜기</h2>
+      </div>
+      <button type="button" class="icon-btn" id="closeLabsModalBtn" aria-label="안내 창 닫기">✕</button>
+    </div>
+
+    <div class="guide-modal-body">
+      <p class="guide-modal-desc">
+        일반 개인 계정에서 오른쪽 상단 <strong>✦ 제미나이 사이드바</strong>가 보이지 않을 때,
+        구글 공식 실험실(<strong>workspace.google.com/experiments</strong>)에서 기능을 활성화할 수 있습니다.
+      </p>
+
+      <ol class="instruction-list guide-modal-steps">
+        <li>아래 <strong>실험실 사이트 열기</strong> 버튼을 눌러 <code>https://workspace.google.com/experiments/</code>에 접속합니다.</li>
+        <li>사용할 <strong>개인 구글 계정(<code>@gmail.com</code>)</strong>으로 로그인한 뒤, 안내에 따라 <strong>제미나이 실험 기능(Sign up / 설치)</strong>을 활성화합니다.</li>
+        <li><strong>구글 문서 · 프레젠테이션 · 스프레드시트</strong> 탭을 새로고침한 뒤 오른쪽 상단 <strong>✦ 아이콘</strong>이 나타나는지 확인합니다.</li>
+      </ol>
+
+      <div class="callout callout-tip guide-modal-tip">
+        <strong>참고 사항</strong>
+        <p>계정·국가·출시 시점에 따라 활성화까지 시간이 걸리거나 일부 기능이 제한될 수 있습니다. 즉시 실습이 필요하다면 무료 <strong>제미나이 웹사이트</strong>(<code>gemini.google.com</code>)를 새 탭으로 열어 오늘의 프롬프트를 그대로 복사해 사용하세요.</p>
+      </div>
+    </div>
+
+    <div class="guide-modal-footer">
+      <button type="button" class="btn btn-ghost" id="labsModalCancelBtn">닫기</button>
+      <a href="https://workspace.google.com/experiments/" target="_blank" rel="noopener noreferrer" class="btn btn-gradient">실험실 사이트 열기 →</a>
+    </div>
+  </div>
+
   <!-- 복사 완료 알림 토스트 -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -631,6 +668,6 @@
   </footer>
 
   <!-- 3차시 전용 상호작용 스크립트 -->
-  <script src="session3.js?v=20261224-1"></script>
+  <script src="session3.js?v=20261224-2"></script>
 </body>
 </html>

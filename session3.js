@@ -84,6 +84,13 @@ const el = {
   step3OpenSettingsBtn: document.getElementById("step3OpenSettingsBtn"),
   closeSettingsBtn: document.getElementById("closeSettingsBtn"),
 
+  // 개인 계정 실험실 안내 모달
+  openLabsModalBtn: document.getElementById("openLabsModalBtn"),
+  closeLabsModalBtn: document.getElementById("closeLabsModalBtn"),
+  labsModalCancelBtn: document.getElementById("labsModalCancelBtn"),
+  labsModal: document.getElementById("labsModal"),
+  labsModalBackdrop: document.getElementById("labsModalBackdrop"),
+
   themeToggle: document.getElementById("themeToggle"),
   themeIcon: document.getElementById("themeIcon"),
   themeLabel: document.getElementById("themeLabel"),
@@ -192,6 +199,19 @@ function openSettingsDrawer() {
 function closeSettingsDrawer() {
   el.settingsDrawer?.classList.add("hidden");
   el.settingsBackdrop?.classList.add("hidden");
+  document.body.classList.remove("modal-open");
+}
+
+// 12-1. 개인 계정 실험실 안내 모달 열기 / 닫기
+function openLabsModal() {
+  el.labsModal?.classList.remove("hidden");
+  el.labsModalBackdrop?.classList.remove("hidden");
+  document.body.classList.add("modal-open");
+}
+
+function closeLabsModal() {
+  el.labsModal?.classList.add("hidden");
+  el.labsModalBackdrop?.classList.add("hidden");
   document.body.classList.remove("modal-open");
 }
 
@@ -536,8 +556,18 @@ function init() {
   el.step3OpenSettingsBtn?.addEventListener("click", openSettingsDrawer);
   el.closeSettingsBtn?.addEventListener("click", closeSettingsDrawer);
   el.settingsBackdrop?.addEventListener("click", closeSettingsDrawer);
+
+  // 개인 계정 실험실 안내 모달 이벤트
+  el.openLabsModalBtn?.addEventListener("click", openLabsModal);
+  el.closeLabsModalBtn?.addEventListener("click", closeLabsModal);
+  el.labsModalCancelBtn?.addEventListener("click", closeLabsModal);
+  el.labsModalBackdrop?.addEventListener("click", closeLabsModal);
+
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeSettingsDrawer();
+    if (event.key === "Escape") {
+      closeSettingsDrawer();
+      closeLabsModal();
+    }
   });
 
   // 테마 / 보기 방식 이벤트

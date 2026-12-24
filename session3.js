@@ -16,17 +16,16 @@ const STORAGE_KEYS = {
   safetyChecks: "vibe-s3-safety-checks"
 };
 
-// 2. 단계 순서 및 상단 진행바 표시 제목 (STEP 1 ~ STEP 6 + FAQ)
-const STEP_ORDER = ["1", "2", "3", "4", "5", "6", "faq"];
-const PROGRESS_STEPS = ["1", "2", "3", "4", "5", "6"];
+// 2. 단계 순서 및 상단 진행바 표시 제목 (STEP 1 ~ STEP 5 + FAQ)
+const STEP_ORDER = ["1", "2", "3", "4", "5", "faq"];
+const PROGRESS_STEPS = ["1", "2", "3", "4", "5"];
 
 const STEP_TITLES = {
   "1": "STEP 1 · 제미나이 사이드바 3분 이해 & 열기",
   "2": "STEP 2 · 수업·업무 활용 전 학생 개인정보 보호 수칙",
-  "3": "STEP 3 · 구글 문서 · 수업 활동지 & 지도안 초안 제작",
-  "4": "STEP 4 · 구글 프레젠테이션 · 슬라이드 요약 & 발표자 노트",
-  "5": "STEP 5 · 구글 스프레드시트 · 표 구조 & 수식 자동 완성",
-  "6": "STEP 6 · 구글 드라이브 · 여러 자료 한 번에 비교·요약",
+  "3": "STEP 3 · 구글 프레젠테이션 · 슬라이드 요약 & 발표자 노트",
+  "4": "STEP 4 · 구글 스프레드시트 · 표 구조 & 수식 자동 완성",
+  "5": "STEP 5 · 구글 드라이브 · 여러 자료 한 번에 비교·요약",
   faq: "FAQ · 자주 묻는 질문 & 긴급 대처 가이드"
 };
 
@@ -100,11 +99,9 @@ const el = {
   inputRole: document.getElementById("inputRole"),
   previewProfile: document.getElementById("previewProfile"),
 
-  promptStep3Worksheet: document.getElementById("prompt-step3-worksheet"),
-  promptStep3Rewrite: document.getElementById("prompt-step3-rewrite"),
-  promptStep4Slides: document.getElementById("prompt-step4-slides"),
-  promptStep5Sheets: document.getElementById("prompt-step5-sheets"),
-  promptStep6Drive: document.getElementById("prompt-step6-drive"),
+  promptStep3Slides: document.getElementById("prompt-step3-slides"),
+  promptStep4Sheets: document.getElementById("prompt-step4-sheets"),
+  promptStep5Drive: document.getElementById("prompt-step5-drive"),
 
   currentStepCaption: document.getElementById("currentStepCaption"),
   progressPercent: document.getElementById("progressPercent"),
@@ -215,7 +212,7 @@ function closeLabsModal() {
   document.body.classList.remove("modal-open");
 }
 
-// 13. 교과·학년·업무 역할을 STEP 3~6 프롬프트에 실시간 반영
+// 13. 교과·학년·업무 역할을 STEP 3~5 프롬프트에 실시간 반영
 function updatePersonalizedContent() {
   const { subject, role } = getProfile();
 
@@ -223,27 +220,8 @@ function updatePersonalizedContent() {
     el.previewProfile.textContent = `${subject} · ${role}`;
   }
 
-  // STEP 3-1: 구글 문서 활동지 초안
-  renderPromptWithCodes(el.promptStep3Worksheet, [
-    { code: subject },
-    " 수업을 위한 1차시 탐구 활동지 초안을 한국어로 만들어 줘.\n" +
-    "1) 오늘의 핵심 질문 1개\n" +
-    "2) 개념을 쉽게 정리하는 빈칸 채우기 3문항\n" +
-    "3) 모둠 토의 질문 2개\n" +
-    "4) 수업 끝 확인 퀴즈(객관식 2문항 + 서술형 1문항)\n" +
-    "표와 글머리 기호를 사용해 학생들이 바로 써 볼 수 있게 깔끔하게 구성해 줘."
-  ]);
-
-  // STEP 3-2: 구글 문서 수준별 다듬기
-  renderPromptWithCodes(el.promptStep3Rewrite, [
-    "이 문서의 내용을 ",
-    { code: subject },
-    " 학습이 조금 어려운 학생도 한눈에 이해할 수 있도록 더 쉬운 일상 비유와 짧은 문장으로 바꿔 줘.\n" +
-    "어려운 용어 옆에는 괄호로 쉬운 뜻을 덧붙여 줘."
-  ]);
-
-  // STEP 4: 구글 프레젠테이션
-  renderPromptWithCodes(el.promptStep4Slides, [
+  // STEP 3: 구글 프레젠테이션
+  renderPromptWithCodes(el.promptStep3Slides, [
     "현재 ",
     { code: subject },
     " 수업 프레젠테이션을 분석해 아래 두 가지를 작성해 줘.\n" +
@@ -252,8 +230,8 @@ function updatePersonalizedContent() {
     "한국어로 간결하고 자연스럽게 정리해 줘."
   ]);
 
-  // STEP 5: 구글 스프레드시트
-  renderPromptWithCodes(el.promptStep5Sheets, [
+  // STEP 4: 구글 스프레드시트
+  renderPromptWithCodes(el.promptStep4Sheets, [
     { code: subject },
     " ",
     { code: role },
@@ -264,8 +242,8 @@ function updatePersonalizedContent() {
     "3) 한눈에 볼 수 있는 추천 차트 종류 1가지를 한국어로 쉽게 알려 줘."
   ]);
 
-  // STEP 6: 구글 드라이브
-  renderPromptWithCodes(el.promptStep6Drive, [
+  // STEP 5: 구글 드라이브
+  renderPromptWithCodes(el.promptStep5Drive, [
     "선택한 자료들을 함께 비교·분석해서 아래 형식으로 정리해 줘.\n" +
     "1) ",
     { code: subject },
@@ -316,7 +294,7 @@ function renderStepVisibility() {
   if (el.nextStepBtn) {
     if (state.currentStep === "faq") {
       el.nextStepBtn.textContent = "STEP 1로 돌아가기";
-    } else if (state.currentStep === "6") {
+    } else if (state.currentStep === "5") {
       el.nextStepBtn.textContent = "완료하고 FAQ 보기 →";
     } else {
       el.nextStepBtn.textContent = "완료하고 다음 단계로 →";

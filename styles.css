@@ -2917,6 +2917,7 @@ textarea::placeholder {
   text-align: center;
   gap: 8px;
   padding: 0 8px;
+  cursor: pointer;
 }
 
 /* 단계 사이를 이어주는 연결선 (마지막 단계 제외) */
@@ -2945,13 +2946,23 @@ textarea::placeholder {
   position: relative;
   z-index: 1;
   box-shadow: 0 4px 12px rgba(66, 133, 244, 0.12);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.flow-step-item.is-final .flow-step-num {
+/* 1·2·3 어느 단계든 마우스를 올리면 그라데이션으로 부드럽게 강조됩니다. */
+.flow-step-item:hover .flow-step-num {
   background: var(--gemini-gradient);
   border-color: transparent;
   color: #ffffff;
-  box-shadow: 0 4px 14px rgba(94, 114, 235, 0.35);
+  transform: scale(1.1);
+  box-shadow: 0 6px 18px rgba(94, 114, 235, 0.38);
+}
+
+.flow-step-item:hover h4 {
+  background: var(--gemini-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .flow-step-item h4 {

@@ -5,11 +5,11 @@
   <meta charset="UTF-8" />
   <!-- 반응형 화면: PC·태블릿·모바일 어디서나 깔끔하게 표시합니다. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3차시 · Antigravity에서 Github 자동 배포 완성 | AI 에이전트로 가는 가장 쉬운 비상구</title>
+  <title>3차시 · 제미나이와 함께하는 워크스페이스 | AI 에이전트로 가는 가장 쉬운 비상구</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261220" />
   <link rel="apple-touch-icon" href="favicon.svg?v=20261220" />
 
-  <!-- Google Fonts: Google Sans 및 한글 조화를 위한 Noto Sans KR 불러오기 -->
+  <!-- Google Fonts: Google Sans 및 한글 보완용 Noto Sans KR -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -19,116 +19,6 @@
   <link rel="stylesheet" href="styles.css?v=20261220-9" />
 </head>
 <body>
-  <!-- 처음 접속 시 뜨는 OS 선택 모달 (Windows / macOS) -->
-  <div class="os-modal-backdrop hidden" id="osModal" role="dialog" aria-modal="true" aria-labelledby="osModalTitle">
-    <div class="os-modal-card">
-      <div class="os-modal-spark" aria-hidden="true">✦</div>
-      <p class="os-modal-eyebrow">AI 에이전트로 가는 가장 쉬운 비상구</p>
-      <h2 id="osModalTitle">어떤 컴퓨터를 사용하고 계신가요?</h2>
-      <p class="os-modal-desc">
-        사용 중인 운영체제를 고르면, 그에 맞는 <strong>터미널 명령어와 단축키</strong>로
-        전체 가이드가 자동으로 맞춰집니다. (오른쪽 위 설정에서 언제든 바꿀 수 있어요)
-      </p>
-
-      <div class="os-choice-grid">
-        <button type="button" class="os-choice-card" data-choose-os="windows">
-          <span class="os-choice-icon" aria-hidden="true">🪟</span>
-          <strong>Windows</strong>
-          <span>PowerShell · GitHub Desktop · 메모장</span>
-          <span class="os-choice-cta">Windows로 시작하기 →</span>
-        </button>
-
-        <button type="button" class="os-choice-card" data-choose-os="macos">
-          <span class="os-choice-icon" aria-hidden="true">🍎</span>
-          <strong>macOS</strong>
-          <span>터미널 · GitHub Desktop · 텍스트 편집기</span>
-          <span class="os-choice-cta">macOS로 시작하기 →</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 통합 설정 드로어 (운영체제 · 보기 방식 · 내 정보 맞춤 설정 · 테마 · 초기화) -->
-  <div class="drawer-backdrop hidden" id="settingsBackdrop" aria-hidden="true"></div>
-  <aside class="settings-drawer hidden" id="settingsDrawer" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
-    <div class="drawer-header">
-      <div>
-        <h2 id="settingsTitle">설정</h2>
-        <p class="drawer-sub">운영체제, 보기 방식, 내 정보를 한곳에서 관리합니다.</p>
-      </div>
-      <button type="button" class="icon-btn" id="closeSettingsBtn" aria-label="설정 닫기">✕</button>
-    </div>
-
-    <div class="drawer-body">
-      <!-- 1) 운영체제 선택 -->
-      <div class="drawer-section">
-        <span class="drawer-label">운영체제</span>
-        <div class="segmented segmented-full" role="group" aria-label="운영체제 선택">
-          <button type="button" class="seg-btn active" data-os-switch="windows">🪟 Windows</button>
-          <button type="button" class="seg-btn" data-os-switch="macos">🍎 macOS</button>
-        </div>
-      </div>
-
-      <!-- 2) 보기 방식 선택 -->
-      <div class="drawer-section">
-        <span class="drawer-label">보기 방식</span>
-        <div class="segmented segmented-full" role="group" aria-label="보기 방식 선택">
-          <button type="button" class="seg-btn active" data-view-switch="step">단계별 보기</button>
-          <button type="button" class="seg-btn" data-view-switch="all">전체 보기</button>
-        </div>
-      </div>
-
-      <!-- 3) 내 정보 맞춤 설정 -->
-      <div class="drawer-section">
-        <span class="drawer-label">내 정보 맞춤 설정</span>
-        <p class="security-note">🔒 브라우저에만 임시 저장됩니다. 비밀번호·API 키는 입력하지 마세요.</p>
-
-        <div class="drawer-fields">
-          <label class="field">
-            <span>GitHub 아이디 (영문)</span>
-            <input type="text" id="inputUsername" placeholder="예: my-github-id" autocomplete="off" />
-          </label>
-          <label class="field">
-            <span>저장소 이름 (영문 · 하이픈 추천)</span>
-            <input type="text" id="inputRepo" placeholder="예: my-first-website" autocomplete="off" />
-          </label>
-          <label class="field">
-            <span>Git 작성자 이름</span>
-            <input type="text" id="inputGitName" placeholder="예: 홍길동 또는 my-id" autocomplete="off" />
-          </label>
-          <label class="field">
-            <span>GitHub 가입 이메일</span>
-            <input type="email" id="inputGitEmail" placeholder="예: example@gmail.com" autocomplete="off" />
-          </label>
-          <div class="field">
-            <label for="inputFolder">내 컴퓨터 프로젝트 폴더 경로</label>
-            <div class="folder-picker-row">
-              <input type="text" id="inputFolder" placeholder="예: $HOME\Desktop\my-first-website" autocomplete="off" />
-              <button type="button" class="btn btn-folder-pick" id="pickFolderBtn">📁 폴더 선택</button>
-              <input type="file" id="folderFallbackInput" webkitdirectory directory hidden />
-            </div>
-          </div>
-        </div>
-
-        <div class="preview-bar">
-          <span class="preview-label">예상 배포 주소</span>
-          <code class="preview-url" id="previewUrl">https://my-github-id.github.io/my-first-website/</code>
-          <button type="button" class="btn btn-pill-subtle" data-copy-target="previewUrl">복사</button>
-        </div>
-      </div>
-
-      <!-- 4) 테마 & 초기화 -->
-      <div class="drawer-section drawer-footer-actions">
-        <button type="button" class="btn btn-ghost btn-sm" id="themeToggle">
-          <span id="themeIcon">🌙</span> <span id="themeLabel">다크 모드로 전환</span>
-        </button>
-        <button type="button" class="btn btn-ghost btn-sm" id="resetProgressBtn">
-          체크 상태 초기화
-        </button>
-      </div>
-    </div>
-  </aside>
-
   <!-- 상단 미니멀 글래스 헤더 (홈 화면과 동일한 좌측 브랜드 위치 유지) -->
   <header class="site-header">
     <div class="header-inner">
@@ -138,519 +28,67 @@
       </a>
 
       <div class="header-controls">
-        <div class="progress-summary" aria-live="polite">
-          <div class="progress-text">
-            <span>진행률</span>
-            <strong id="progressPercent">0%</strong>
-            <span class="progress-count">(<span id="completedCount">0</span>/<span id="totalCount">7</span>)</span>
-          </div>
-          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
-            <div class="progress-fill" id="progressFill"></div>
-          </div>
-        </div>
-
+        <!-- 전체 차시 목록으로 돌아가는 버튼 -->
         <a href="index.html" class="btn-back-home" title="전체 차시 목록으로 이동">← 전체 차시</a>
 
-        <button type="button" class="btn btn-settings" id="openSettingsBtn" aria-haspopup="dialog" aria-controls="settingsDrawer">
-          <span aria-hidden="true">⚙️</span>
-          <span>설정</span>
+        <!-- 라이트/다크 모드 전환 버튼 -->
+        <button type="button" class="icon-btn" id="portalThemeToggle" aria-label="화면 테마 전환" title="라이트/다크 모드 전환">
+          <span id="portalThemeIcon">🌙</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- 미니멀 온보딩 히어로 + 슬림 점 진행 인디케이터 -->
+  <!-- 3차시 메인 히어로 타이틀 및 부제목 (다른 차시 페이지와 동일한 여백·위치 유지) -->
   <section class="store-hero">
     <div class="hero-headline-wrap">
       <h1 class="hero-display">
-        <span class="gradient-text">규칙 등록부터 자동 배포까지,</span>
+        <span class="gradient-text">제미나이와 함께하는 워크스페이스,</span>
         <span class="muted-display">선생님의 교실을 바꾸는 가장 쉬운 시작</span>
       </h1>
-      <p class="hero-subtitle">
-        복사해서 붙여넣기만 하세요. 오른쪽 위 <strong>설정(⚙️)</strong>에서 운영체제·보기 방식·내 정보를 바꿀 수 있습니다.
-      </p>
+      <p class="hero-subtitle">자료를 제작중입니다.</p>
     </div>
-
-    <!-- 8개 버튼 대신 깔끔한 슬림 점 진행바 (클릭 시 원하는 단계로 이동 가능) -->
-    <nav class="step-dots-bar" id="stepNav" aria-label="단계별 이동">
-      <span class="current-step-caption" id="currentStepCaption">STEP 0 · 전체 흐름 한눈에 보기</span>
-      <div class="step-dots" role="list">
-        <button type="button" class="step-nav-item step-dot active" data-nav-step="0" title="STEP 0 · 전체 흐름" aria-label="STEP 0 전체 흐름"></button>
-        <button type="button" class="step-nav-item step-dot" data-nav-step="1" title="STEP 1 · 규칙 등록" aria-label="STEP 1 규칙 등록"></button>
-        <button type="button" class="step-nav-item step-dot" data-nav-step="2" title="STEP 2 · Git 로그인" aria-label="STEP 2 Git 로그인"></button>
-        <button type="button" class="step-nav-item step-dot" data-nav-step="3" title="STEP 3 · 빈 저장소" aria-label="STEP 3 빈 저장소"></button>
-        <button type="button" class="step-nav-item step-dot" data-nav-step="4" title="STEP 4 · 보안 및 첫 푸시" aria-label="STEP 4 보안 및 첫 푸시"></button>
-        <button type="button" class="step-nav-item step-dot" data-nav-step="5" title="STEP 5 · 자동 배포 설정" aria-label="STEP 5 자동 배포 설정"></button>
-        <button type="button" class="step-nav-item step-dot" data-nav-step="6" title="STEP 6 · 배포 테스트" aria-label="STEP 6 배포 테스트"></button>
-        <button type="button" class="step-nav-item step-dot" data-nav-step="faq" title="FAQ · 자주 생기는 오류 해결" aria-label="FAQ 자주 생기는 오류 해결"></button>
-      </div>
-    </nav>
   </section>
 
-  <!-- 메인 콘텐츠 영역 (단계 카드에 온전히 집중) -->
-  <main class="page-container">
-    <!-- OS별 단축키 상시 안내 바 (Windows: PowerShell / macOS: 터미널) -->
-    <div class="shortcut-bar" id="osShortcutBar" role="note" aria-label="터미널 필수 단축키 안내">
-      <span class="shortcut-badge" id="shortcutBarTitle">🪟 PowerShell 필수 단축키</span>
-      <div class="shortcut-items" id="shortcutBarItems"></div>
-    </div>
-
-    <!-- 0단계: 전체 흐름 이해하기 -->
-    <section class="step-card" id="step-0" data-step="0">
-      <div class="step-header">
-        <div class="step-title-group">
-          <span class="step-badge">STEP 0</span>
-          <h2>전체 흐름 한눈에 보기</h2>
-        </div>
-        <label class="check-toggle">
-          <input type="checkbox" class="step-checkbox" data-step-check="0" />
-          <span>이해했어요</span>
-        </label>
-      </div>
-
-      <p class="step-desc">
-        앞으로 우리가 만들 자동화 시스템은 딱 <strong>3단계</strong>로 움직입니다.
-        한 번만 연결해 두면 코드를 고칠 때마다 웹사이트가 알아서 업데이트됩니다.
-      </p>
-
-      <div class="flow-diagram" aria-label="자동 배포 3단계 흐름">
-        <div class="flow-node">
-          <div class="flow-icon">💻</div>
-          <h3>1. 내 컴퓨터</h3>
-          <p>Antigravity로 코드 수정 + 빌드 오류 확인</p>
-        </div>
-        <div class="flow-arrow" aria-hidden="true">→</div>
-        <div class="flow-node">
-          <div class="flow-icon">📦</div>
-          <h3>2. GitHub Desktop</h3>
-          <p>자동 커밋 &amp; 푸시</p>
-        </div>
-        <div class="flow-arrow" aria-hidden="true">→</div>
-        <div class="flow-node flow-node-accent">
-          <div class="flow-icon">🌐</div>
-          <h3>3. GitHub Pages</h3>
-          <p>GitHub Actions로 웹사이트 자동 배포</p>
-        </div>
-      </div>
-
-      <div class="glossary-grid">
-        <div class="glossary-item">
-          <strong>커밋 (Commit)</strong>
-          <span>지금까지 만든 코드를 “저장 포인트”로 도장 찍는 것</span>
-        </div>
-        <div class="glossary-item">
-          <strong>푸시 (Push)</strong>
-          <span>도장 찍은 코드를 GitHub 클라우드에 업로드하는 것</span>
-        </div>
-        <div class="glossary-item">
-          <strong>배포 (Deploy)</strong>
-          <span>GitHub에 올라온 코드를 실제 인터넷 주소로 공개하는 것</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 1단계: 내 프로젝트 폴더 준비 & 규칙 파일(GEMINI.md) 생성 -->
-    <section class="step-card" id="step-1" data-step="1">
-      <div class="step-header">
-        <div class="step-title-group">
-          <span class="step-badge">STEP 1</span>
-          <h2 id="step1Heading">내 프로젝트 폴더 준비하고 규칙 파일(GEMINI.md) 생성하기</h2>
-        </div>
-        <label class="check-toggle">
-          <input type="checkbox" class="step-checkbox" data-step-check="1" />
-          <span>이해했어요</span>
-        </label>
-      </div>
-
-      <p class="step-desc">
-        오늘 실습할 프로젝트 폴더를 직접 만들고, 사이트 <strong>⚙️ 설정</strong>에서 경로를 지정한 뒤
-        그 폴더 안에 개발 규칙 파일(<code>GEMINI.md</code>)을 생성합니다.
-      </p>
-
-      <ol class="instruction-list">
-        <li>
-          <strong>내 컴퓨터에 프로젝트 폴더 직접 만들기</strong>: 바탕화면 등 원하는 위치에 오늘 실습할 폴더를 직접 만듭니다.
-          <em>(예: <code>my-first-website</code> — 영문과 하이픈 추천)</em>
-        </li>
-        <li>
-          <strong>설정에서 내 프로젝트 폴더 경로 선택하기</strong>:
-          아래 버튼을 눌러 <strong>📁 폴더 선택</strong>으로 방금 만든 폴더를 선택하면, 아래 명령어 경로가 내 폴더 주소로 자동 완성됩니다.
-          <div style="margin-top: 8px;">
-            <button type="button" class="btn btn-settings" id="step1OpenSettingsBtn">
-              <span aria-hidden="true">⚙️</span>
-              <span>설정 바로 열기</span>
-            </button>
-          </div>
-        </li>
-        <li id="step1OpenInstruction"></li>
-        <li id="step1PasteInstruction"></li>
-      </ol>
-
-      <div class="code-card">
-        <div class="code-card-head">
-          <span class="code-lang" id="step1Cmd2Label">PowerShell · ① 빈 규칙 파일 생성하기 (기존 내용 보호)</span>
-          <button type="button" class="btn btn-copy" data-copy-target="cmd-ps-touch">복사</button>
-        </div>
-        <pre><code id="cmd-ps-touch"></code></pre>
-        <p class="code-note" id="step1Cmd2Note"></p>
-      </div>
-
-      <div class="code-card">
-        <div class="code-card-head">
-          <span class="code-lang" id="step1Cmd3Label">PowerShell · ② 메모장으로 규칙 파일 열기</span>
-          <button type="button" class="btn btn-copy" data-copy-target="cmd-ps-open">복사</button>
-        </div>
-        <pre><code id="cmd-ps-open"></code></pre>
-        <p class="code-note" id="step1Cmd3Note"></p>
-      </div>
-
-      <div class="code-card">
-        <div class="code-card-head">
-          <span class="code-lang">GEMINI.md 전문 (Firebase + GitHub 자동 배포 포함)</span>
-          <div class="code-actions">
-            <button type="button" class="btn btn-secondary" id="downloadGeminiBtn">GEMINI.md 다운로드</button>
-            <button type="button" class="btn btn-copy" data-copy-target="geminiRulesContent">전체 복사</button>
-          </div>
-        </div>
-        <pre class="scrollable-code"><code id="geminiRulesContent"></code></pre>
-        <p class="code-note" id="step1SaveNote"></p>
-      </div>
-    </section>
-
-    <!-- 2단계: Git & GitHub Desktop 설치 및 로그인 -->
-    <section class="step-card" id="step-2" data-step="2">
-      <div class="step-header">
-        <div class="step-title-group">
-          <span class="step-badge">STEP 2</span>
-          <h2>Git 및 GitHub Desktop 설치하고 로그인하기</h2>
-        </div>
-        <label class="check-toggle">
-          <input type="checkbox" class="step-checkbox" data-step-check="2" />
-          <span>이해했어요</span>
-        </label>
-      </div>
-
-      <p class="step-desc">
-        <strong>GitHub Desktop</strong>을 설치해 한 번만 로그인해 두면,
-        복잡한 명령어나 토큰을 외우지 않아도 버튼 클릭 한 번으로 안전하게 코드를 올릴 수 있습니다.
-      </p>
-
-      <div class="code-card">
-        <div class="code-card-head">
-          <span class="code-lang" id="step2Cmd1Label">PowerShell · ① Git 설치 (이미 있으면 생략 가능)</span>
-          <button type="button" class="btn btn-copy" data-copy-target="cmd-git-install">복사</button>
-        </div>
-        <pre><code id="cmd-git-install"></code></pre>
-        <p class="code-note" id="step2Cmd1Note"></p>
-      </div>
-
-      <div class="code-card">
-        <div class="code-card-head">
-          <span class="code-lang" id="step2Cmd2Label">PowerShell · ② 내 작성자 정보 등록 (커밋 기록용)</span>
-          <button type="button" class="btn btn-copy" data-copy-target="cmd-git-config">복사</button>
-        </div>
-        <pre><code id="cmd-git-config"></code></pre>
-        <p class="code-note">→ 오른쪽 위 <strong>설정(⚙️)</strong>에 입력한 이름과 이메일이 자동으로 들어갑니다.</p>
-      </div>
-
-      <div class="code-card">
-        <div class="code-card-head">
-          <span class="code-lang">③ GitHub Desktop 설치 및 브라우저 로그인</span>
-        </div>
-        <div class="callout-tip">
-          <strong>아래 순서대로 클릭만 하면 로그인 완료!</strong>
-          <ol class="instruction-list" style="margin: 10px 0 6px;">
-            <li>
-              <a href="https://desktop.github.com" target="_blank" rel="noopener noreferrer" class="text-link">desktop.github.com</a>에 접속해
-              <strong>Download</strong> 버튼을 눌러 설치합니다.
-            </li>
-            <li>설치된 <strong>GitHub Desktop</strong> 앱을 실행하고 <strong>Sign in to GitHub.com</strong>을 클릭합니다.</li>
-            <li>브라우저가 열리면 GitHub 계정으로 로그인한 뒤 <strong>Authorize desktop</strong>을 누릅니다.</li>
-            <li>이름과 이메일이 맞는지 확인하고 <strong>Finish</strong>를 누르면 모든 연결 준비가 끝납니다!</li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3단계: GitHub 빈 저장소 만들기 -->
-    <section class="step-card" id="step-3" data-step="3">
-      <div class="step-header">
-        <div class="step-title-group">
-          <span class="step-badge">STEP 3</span>
-          <h2>GitHub에 빈 저장소(Repository) 만들기</h2>
-        </div>
-        <label class="check-toggle">
-          <input type="checkbox" class="step-checkbox" data-step-check="3" />
-          <span>이해했어요</span>
-        </label>
-      </div>
-
-      <p class="step-desc">
-        내 코드를 올려둘 온라인 보관함을 하나 만듭니다.
-        <strong>처음에는 빈 저장소</strong>로 만들어야 오류가 생기지 않습니다.
-      </p>
-
-      <ol class="instruction-list">
-        <li>
-          <a href="https://github.com/new" target="_blank" rel="noopener noreferrer" class="text-link">github.com/new</a>에 접속합니다.
-        </li>
-        <li>
-          <strong>Repository name</strong>에 <code id="inlineRepoName">my-first-website</code>처럼
-          <strong>영문과 하이픈(-)</strong>으로 이름을 입력합니다.
-        </li>
-        <li>
-          공개 범위를 <strong>Public</strong>(무료 GitHub Pages 사용 시 추천)으로 선택합니다.
-        </li>
-        <li>
-          <em>Add a README file</em> 같은 체크박스는 <strong>아무것도 체크하지 않고</strong>
-          맨 아래 <strong>Create repository</strong> 버튼을 누릅니다.
-        </li>
-        <li>
-          생성된 페이지에 보이는 아래 형식의 주소를 확인하세요.
-        </li>
-      </ol>
-
-      <div class="code-card">
-        <div class="code-card-head">
-          <span class="code-lang">내 GitHub 저장소 주소</span>
-          <button type="button" class="btn btn-copy" data-copy-target="cmd-repo-url">복사</button>
-        </div>
-        <pre><code id="cmd-repo-url"></code></pre>
-      </div>
-    </section>
-
-    <!-- 4단계: 보안(.gitignore) 점검 & 첫 커밋·푸시 -->
-    <section class="step-card" id="step-4" data-step="4">
-      <div class="step-header">
-        <div class="step-title-group">
-          <span class="step-badge">STEP 4</span>
-          <h2>보안(.gitignore) 점검 &amp; 첫 커밋·푸시 연결하기</h2>
-        </div>
-        <label class="check-toggle">
-          <input type="checkbox" class="step-checkbox" data-step-check="4" />
-          <span>이해했어요</span>
-        </label>
-      </div>
-
-      <p class="step-desc">
-        GitHub에 코드를 올리기 전에 <strong>비밀번호·API 키·Firebase 서비스 계정 키</strong>가
-        절대 따라 올라가지 않도록 <code>.gitignore</code> 파일을 먼저 준비합니다.
-      </p>
-
-      <div class="callout-warning">
-        <strong>중요 보안 규칙!</strong><br />
-        <code>.env</code> 파일이나 <code>serviceAccountKey.json</code> 같은 키 파일은 한 번 공개 저장소에 올라가면
-        외부에 노출될 수 있습니다. 반드시 아래 <code>.gitignore</code> 내용을 프로젝트 최상위 폴더에 넣어 두세요.
-      </div>
-
-      <div class="code-card">
-        <div class="code-card-head">
-          <span class="code-lang">.gitignore (보안 차단 목록)</span>
-          <button type="button" class="btn btn-copy" data-copy-target="gitignoreContent">복사</button>
-        </div>
-        <pre><code id="gitignoreContent"></code></pre>
-      </div>
-
-      <div class="tab-group">
-        <div class="tabs" role="tablist">
-          <button type="button" class="tab-btn active" data-tab-target="tab-ai-push">Antigravity + GitHub Desktop (추천)</button>
-          <button type="button" class="tab-btn" data-tab-target="tab-ps-push" id="tabDirectBtn">PowerShell에 직접 입력</button>
-        </div>
-
-        <div class="tab-panel active" id="tab-ai-push">
-          <p class="step-desc-sm">① Antigravity 채팅창에 아래 문장을 그대로 복사해서 보내세요.</p>
-          <div class="code-card">
-            <div class="code-card-head">
-              <span class="code-lang">Antigravity 복사용 프롬프트</span>
-              <button type="button" class="btn btn-copy" data-copy-target="prompt-first-push">복사</button>
-            </div>
-            <pre><code id="prompt-first-push"></code></pre>
-          </div>
-          <ol class="instruction-list" style="margin-top: 14px;">
-            <li>② <strong>GitHub Desktop</strong>을 열고 상단 메뉴 <strong>File → Add local repository...</strong>에서 내 프로젝트 폴더를 선택합니다.</li>
-            <li>③ 오른쪽 위의 파란색 <strong><code>Push origin</code></strong> 버튼을 한 번 클릭하면 GitHub에 첫 업로드 완료!</li>
-          </ol>
-        </div>
-
-        <div class="tab-panel" id="tab-ps-push">
-          <p class="step-desc-sm" id="step4DirectDesc">직접 해보고 싶다면 PowerShell에 아래 명령어를 순서대로 입력하세요.</p>
-          <div class="code-card">
-            <div class="code-card-head">
-              <span class="code-lang" id="step4DirectLabel">PowerShell · 첫 연결 및 푸시</span>
-              <button type="button" class="btn btn-copy" data-copy-target="cmd-first-push">복사</button>
-            </div>
-            <pre><code id="cmd-first-push"></code></pre>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5단계: GitHub Pages + GitHub Actions 자동 배포 -->
-    <section class="step-card" id="step-5" data-step="5">
-      <div class="step-header">
-        <div class="step-title-group">
-          <span class="step-badge">STEP 5</span>
-          <h2>GitHub Pages + GitHub Actions 자동 배포 설정</h2>
-        </div>
-        <label class="check-toggle">
-          <input type="checkbox" class="step-checkbox" data-step-check="5" />
-          <span>이해했어요</span>
-        </label>
-      </div>
-
-      <p class="step-desc">
-        이제 <code>main</code> 브랜치에 코드가 올라올 때마다 GitHub가 스스로
-        웹사이트를 배포하도록 <strong>자동화 설명서(<code>deploy.yml</code>)</strong>를 추가합니다.
-      </p>
-
-      <h3 class="sub-heading">5-1. 워크플로우 파일 만들기</h3>
-      <p class="step-desc-sm">
-        프로젝트 안에 <code>.github/workflows/deploy.yml</code> 파일을 만들고 아래 내용을 넣습니다.
-        (또는 아래 프롬프트를 Antigravity에 그대로 붙여넣어도 됩니다!)
-      </p>
-
-      <div class="code-card">
-        <div class="code-card-head">
-          <span class="code-lang">.github/workflows/deploy.yml (한글 주석 포함)</span>
-          <button type="button" class="btn btn-copy" data-copy-target="deployYmlContent">복사</button>
-        </div>
-        <pre class="scrollable-code"><code id="deployYmlContent"></code></pre>
-      </div>
-
-      <div class="code-card">
-        <div class="code-card-head">
-          <span class="code-lang">Antigravity 복사용 프롬프트 (자동 생성 요청)</span>
-          <button type="button" class="btn btn-copy" data-copy-target="prompt-deploy-yml">복사</button>
-        </div>
-        <pre><code id="prompt-deploy-yml">이 프로젝트가 main 브랜치에 푸시될 때마다 GitHub Pages로 자동 배포되도록 .github/workflows/deploy.yml 파일을 만들어 줘. 각 줄이 무슨 역할인지 한글 주석도 달아주고, 완료 후 GitHub에 커밋과 푸시까지 해줘.</code></pre>
-      </div>
-
-      <h3 class="sub-heading">5-2. GitHub 저장소에서 Pages 설정 켜기</h3>
-      <ol class="instruction-list">
-        <li>GitHub에서 내 저장소 페이지(<code id="inlineRepoPage">https://github.com/my-github-id/my-first-website</code>)로 이동합니다.</li>
-        <li>상단 메뉴에서 <strong>Settings</strong> → 왼쪽 메뉴에서 <strong>Pages</strong>를 클릭합니다.</li>
-        <li><strong>Build and deployment → Source</strong> 드롭다운을 <strong><code>GitHub Actions</code></strong>로 바꿉니다.</li>
-        <li>상단 <strong>Actions</strong> 탭으로 이동해 실행 중인 작업에 <strong>초록색 체크(✅)</strong>가 뜰 때까지 1~2분 기다립니다.</li>
-      </ol>
-
-      <div class="result-banner">
-        <div>
-          <strong>배포 완료 시 접속할 수 있는 내 웹사이트 주소</strong>
-          <p id="finalSiteUrl">https://my-github-id.github.io/my-first-website/</p>
-        </div>
-        <button type="button" class="btn btn-gradient" data-copy-target="finalSiteUrl">주소 복사</button>
-      </div>
-    </section>
-
-    <!-- 6단계: 수정 → 자동 커밋·푸시 → 자동 배포 테스트 -->
-    <section class="step-card" id="step-6" data-step="6">
-      <div class="step-header">
-        <div class="step-title-group">
-          <span class="step-badge">STEP 6</span>
-          <h2>자동 배포가 잘 작동하는지 첫 테스트 하기</h2>
-        </div>
-        <label class="check-toggle">
-          <input type="checkbox" class="step-checkbox" data-step-check="6" />
-          <span>이해했어요</span>
-        </label>
-      </div>
-
-      <p class="step-desc">
-        마지막으로, 정말 말 한마디로 <strong>수정 → 커밋 → 푸시 → 실제 사이트 반영</strong>까지
-        이어지는지 가볍게 테스트해 보세요.
-      </p>
-
-      <div class="code-card">
-        <div class="code-card-head">
-          <span class="code-lang">Antigravity 테스트 프롬프트</span>
-          <button type="button" class="btn btn-copy" data-copy-target="prompt-test">복사</button>
-        </div>
-        <pre><code id="prompt-test">웹사이트 맨 위 제목 옆에 작은 반짝이 이모지(✨)를 하나 추가해 줘. 수정이 끝나면 빌드와 보안 점검을 확인한 뒤 한글 커밋 메시지로 GitHub에 푸시해 줘.</code></pre>
-      </div>
-
-      <ol class="instruction-list">
-        <li>Antigravity가 파일을 수정하고 커밋을 완료하면, <strong>GitHub Desktop</strong>에서 <strong><code>Push origin</code></strong> 버튼을 클릭합니다.</li>
-        <li>GitHub 저장소 <strong>Actions</strong> 탭에서 초록색 체크(✅)가 뜰 때까지 약 1~2분 기다립니다.</li>
-        <li>내 웹사이트 주소를 새로고침(<code id="step6RefreshKey">Ctrl + F5</code>)해서 반짝이(✨)가 보이면 <strong>완벽 성공입니다!</strong></li>
-      </ol>
-
-      <div class="celebration-box hidden" id="celebrationBox" role="status" aria-live="polite">
-        <h3>🥳 모든 단계를 완료하셨습니다!</h3>
-        <p>이제부터는 바이브코딩으로 기능만 요청하세요. 저장과 배포는 자동으로 따라옵니다.</p>
-      </div>
-    </section>
-
-    <!-- 부록: 자주 생기는 오류 해결 FAQ -->
-    <section class="step-card" id="faq" data-step="faq">
-      <div class="step-header">
-        <div class="step-title-group">
-          <span class="step-badge">FAQ</span>
-          <h2>자주 생기는 오류 &amp; 해결 방법</h2>
-        </div>
-      </div>
-
-      <div class="faq-list">
-        <details class="faq-item">
-          <summary><span id="faqShellTitle">PowerShell</span>에서 <code>git</code> 명령어를 찾을 수 없다고 떠요.</summary>
-          <p id="faqShellBody">
-            설치 직후에는 현재 열려 있는 PowerShell 창이 새 프로그램을 아직 인식하지 못합니다.
-            <strong>PowerShell 창을 완전히 닫았다가 다시 열어</strong> 시도해 보세요.
-          </p>
-        </details>
-
-        <details class="faq-item">
-          <summary>폴더 이름에 한글이나 띄어쓰기가 있으면 어떻게 하나요?</summary>
-          <p>
-            경로 전체를 큰따옴표(<code>" "</code>)로 감싸면 됩니다.
-            예: <code id="faqPathExample">cd "$HOME\Desktop\Antigravity\인공지능 신호등"</code><br />
-            <span id="faqDragTip">가장 쉬운 방법은 <code>cd </code>만 입력하고 띄어쓰기 한 칸 뒤, 파일 탐색기에서 폴더를 PowerShell 창으로 끌어다 놓는 것입니다.</span>
-          </p>
-        </details>
-
-        <details class="faq-item">
-          <summary>푸시(Push)할 때 권한 오류나 로그인 오류가 나요.</summary>
-          <p>
-            로그인이 풀렸거나 다른 계정이 연결된 경우가 많습니다. <strong>GitHub Desktop</strong> 상단 메뉴의
-            <strong>Settings(또는 Preferences) → Accounts</strong>에서 <strong>Sign out</strong> 후 다시 로그인해 보세요.
-          </p>
-        </details>
-
-        <details class="faq-item">
-          <summary>GitHub Pages 주소로 접속했는데 404 페이지가 떠요.</summary>
-          <p>
-            ① 저장소 <strong>Settings → Pages → Source</strong>가 <code>GitHub Actions</code>로 설정됐는지 확인하세요.<br />
-            ② <strong>Actions</strong> 탭에 초록색 체크(✅)가 떴는지 확인하세요.<br />
-            ③ 프로젝트 최상위 폴더에 <code>index.html</code>(모두 소문자) 파일이 있는지 확인하세요.
-          </p>
-        </details>
-
-        <details class="faq-item">
-          <summary>코드를 바꿨는데 웹사이트에는 예전 화면이 보여요.</summary>
-          <p>
-            브라우저가 예전 화면을 기억(캐시)하고 있을 수 있습니다.
-            <strong id="faqRefreshKey"><code>Ctrl + Shift + R</code> 또는 <code>Ctrl + F5</code></strong>로 강력 새로고침을 눌러 보세요.
-          </p>
-        </details>
-      </div>
-    </section>
-
-    <!-- 단계별 보기 전용 하단 이동 바 (이전 단계 / 완료하고 다음 단계로) -->
-    <nav class="step-pager" id="stepPager" aria-label="단계 이동">
-      <button type="button" class="btn btn-ghost btn-pager" id="prevStepBtn">← 이전 단계</button>
-      <span class="pager-indicator" id="stepPagerIndicator">STEP 0 / 6</span>
-      <button type="button" class="btn btn-gradient btn-pager" id="nextStepBtn">완료하고 다음 단계로 →</button>
-    </nav>
-  </main>
-
-  <!-- 복사 완료 알림 토스트 -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!-- 3차시 본문 영역 (추후 연수 자료가 들어갈 공간) -->
+  <main class="page-container"></main>
 
   <!-- 페이지 하단 푸터 -->
   <footer class="site-footer">
     <p>© 2026 Ma-Juhyeong · 지사중학교 | AI 에이전트로 가는 가장 쉬운 비상구</p>
   </footer>
 
-  <!-- 상호작용 스크립트 -->
-  <script src="app.js?v=20261220-7"></script>
+  <!-- 공통 테마(라이트/다크 모드) 동기화 스크립트 -->
+  <script>
+    (function initSession3Theme() {
+      const KEY = "vibe-guide-theme";
+      const btn = document.getElementById("portalThemeToggle");
+      const icon = document.getElementById("portalThemeIcon");
+
+      // 선택된 테마를 문서에 적용하고 브라우저 저장소(localStorage)에 기록합니다.
+      function apply(theme) {
+        const safe = theme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", safe);
+        if (icon) icon.textContent = safe === "dark" ? "☀️" : "🌙";
+        try { localStorage.setItem(KEY, JSON.stringify(safe)); } catch (e) {}
+      }
+
+      // 이전에 저장해 둔 테마가 있으면 불러옵니다.
+      let saved = "light";
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (raw) saved = JSON.parse(raw);
+      } catch (e) {}
+      apply(saved);
+
+      // 버튼 클릭 시 라이트 ↔ 다크 모드를 전환합니다.
+      if (btn) {
+        btn.addEventListener("click", () => {
+          const cur = document.documentElement.getAttribute("data-theme");
+          apply(cur === "dark" ? "light" : "dark");
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

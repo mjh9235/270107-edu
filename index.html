@@ -48,25 +48,25 @@
   <!-- 1~3차시 선택 카드 그리드 (1~3차시 모두 클릭 가능) -->
   <main class="page-container portal-container">
     <div class="portal-grid" aria-label="연수 차시 선택">
-      <!-- 1차시 카드 (클릭 시 1차시 페이지로 이동) -->
-      <a href="session1.html" class="session-card session-card-clickable">
+      <!-- 1차시 카드 (기존 3차시 이동: 클릭 시 1차시 페이지 첫 스텝부터 시작) -->
+      <a href="session1.html?start=0" class="session-card session-card-clickable">
         <div class="session-card-top">
           <span class="session-pill">1차시</span>
           <div class="session-icon-box" aria-hidden="true">
             <svg width="28" height="28" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
-                <linearGradient id="geminiIconGrad" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#4285F4"/>
-                  <stop offset="45%" stop-color="#6E6AE8"/>
-                  <stop offset="78%" stop-color="#9B72CB"/>
-                  <stop offset="100%" stop-color="#D96570"/>
+                <linearGradient id="agyIconGrad" x1="8" y1="40" x2="40" y2="8" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#34A853"/>
+                  <stop offset="30%" stop-color="#4285F4"/>
+                  <stop offset="70%" stop-color="#7B61FF"/>
+                  <stop offset="100%" stop-color="#EA4335"/>
                 </linearGradient>
               </defs>
-              <path d="M24 3C24 15.5 32.5 24 45 24C32.5 24 24 32.5 24 45C24 32.5 15.5 24 3 24C15.5 24 24 15.5 24 3Z" fill="url(#geminiIconGrad)"/>
+              <path d="M10 38C15.5 24 20 10 24 10C28 10 32.5 24 38 38C34.5 34.5 29.5 31.5 24 31.5C18.5 31.5 13.5 34.5 10 38Z" stroke="url(#agyIconGrad)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
-          <h2>Google Workspace 속 Gemini</h2>
-          <p>Docs, Slides, Sheets, Gmail 속에서 Gemini를 수업과 업무에 바로 활용하는 실전 연수</p>
+          <h2>Antigravity에서 Github 자동 배포 완성</h2>
+          <p>규칙 등록부터 GitHub Desktop · GitHub Pages 자동 배포까지 초보 바이브코더 단계별 가이드</p>
         </div>
         <div class="session-card-foot">
           <span>연수 자료 보기</span>
@@ -102,25 +102,25 @@
         </div>
       </a>
 
-      <!-- 3차시 카드 (기본 모양은 1·2차시와 동일, 호버/클릭 시 Gemini 하이라이트 + 첫 스텝부터 시작) -->
-      <a href="session3.html?start=0" class="session-card session-card-clickable">
+      <!-- 3차시 카드 (기존 1차시 이동: 클릭 시 3차시 페이지로 이동) -->
+      <a href="session3.html" class="session-card session-card-clickable">
         <div class="session-card-top">
           <span class="session-pill">3차시</span>
           <div class="session-icon-box" aria-hidden="true">
             <svg width="28" height="28" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
-                <linearGradient id="agyIconGrad" x1="8" y1="40" x2="40" y2="8" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#34A853"/>
-                  <stop offset="30%" stop-color="#4285F4"/>
-                  <stop offset="70%" stop-color="#7B61FF"/>
-                  <stop offset="100%" stop-color="#EA4335"/>
+                <linearGradient id="geminiIconGrad" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#4285F4"/>
+                  <stop offset="45%" stop-color="#6E6AE8"/>
+                  <stop offset="78%" stop-color="#9B72CB"/>
+                  <stop offset="100%" stop-color="#D96570"/>
                 </linearGradient>
               </defs>
-              <path d="M10 38C15.5 24 20 10 24 10C28 10 32.5 24 38 38C34.5 34.5 29.5 31.5 24 31.5C18.5 31.5 13.5 34.5 10 38Z" stroke="url(#agyIconGrad)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M24 3C24 15.5 32.5 24 45 24C32.5 24 24 32.5 24 45C24 32.5 15.5 24 3 24C15.5 24 24 15.5 24 3Z" fill="url(#geminiIconGrad)"/>
             </svg>
           </div>
-          <h2>Antigravity에서 Github 자동 배포 완성</h2>
-          <p>규칙 등록부터 GitHub Desktop · GitHub Pages 자동 배포까지 초보 바이브코더 단계별 가이드</p>
+          <h2>Google Workspace 속 Gemini</h2>
+          <p>Docs, Slides, Sheets, Gmail 속에서 Gemini를 수업과 업무에 바로 활용하는 실전 연수</p>
         </div>
         <div class="session-card-foot">
           <span>연수 자료 보기</span>

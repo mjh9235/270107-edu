@@ -392,7 +392,7 @@ function renderCurrentStep(shouldScroll = false) {
     if (idx >= STEP_ORDER.length - 1) {
       el.nextStepBtn.textContent = "STEP 0으로 돌아가기 ↺";
     } else if (state.currentStep === "7") {
-      el.nextStepBtn.textContent = "자주 묻는 질문(FAQ) 보기 →";
+      el.nextStepBtn.textContent = "완료하고 FAQ 보기 →";
     } else {
       el.nextStepBtn.textContent = "완료하고 다음 단계로 →";
     }
@@ -405,11 +405,15 @@ function renderCurrentStep(shouldScroll = false) {
 
 function goToStep(stepKey, shouldScroll = true) {
   if (!STEP_ORDER.includes(stepKey)) return;
+  const isEnteringFaq = stepKey === "faq" && state.currentStep !== "faq";
   state.currentStep = stepKey;
   writeStorage(STORAGE_KEYS.currentStep, stepKey);
   // FAQ로 진입할 때마다 이전 열림 상태를 초기화해 항상 모든 질문이 닫힌 상태로 시작합니다.
-  if (stepKey === "faq") {
-    document.querySelectorAll("#faq .faq-item[open]").forEach((item) => item.removeAttribute("open"));
+  if (stepKey === "faq" || isEnteringFaq) {
+    document.querySelectorAll("#faq .faq-item").forEach((item) => {
+      item.open = false;
+      item.removeAttribute("open");
+    });
   }
   renderCurrentStep(shouldScroll);
 
@@ -739,8 +743,14 @@ function initTabs() {
     buttons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const targetId = btn.getAttribute("data-tab-target");
-        buttons.forEach((b) => b.classList.toggle("active", b === btn));
-        panels.forEach((p) => p.classList.toggle("active", p.id === targetId));
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        panels.forEach((p) => {
+          p.classList.toggle("active", p.id === targetId);
+        });
       });
     });
   });
@@ -783,14 +793,20 @@ function init() {
   });
   updateSafetyChecklistUI();
 
-  // 시작 단계 복원 (?start=0 파라미터 지원)
+  // 시작 단계 복원 (?start=0 파라미터가 있으면 최우선으로 적용하고 저장값도 갱신)
   const params = new URLSearchParams(window.location.search);
   const startParam = params.get("start");
   if (startParam && STEP_ORDER.includes(startParam)) {
     state.currentStep = startParam;
+    writeStorage(STORAGE_KEYS.currentStep, startParam);
   } else {
     const savedStep = readStorage(STORAGE_KEYS.currentStep, "0");
     state.currentStep = STEP_ORDER.includes(savedStep) ? savedStep : "0";
+  }
+
+  // 초기 진입이 FAQ여도 항상 모든 질문이 닫힌 상태로 시작합니다.
+  if (state.currentStep === "faq") {
+    document.querySelectorAll("#faq .faq-item[open]").forEach((item) => item.removeAttribute("open"));
   }
 
   applyViewMode(readStorage(STORAGE_KEYS.viewMode, "step"));

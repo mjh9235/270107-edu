@@ -16,7 +16,7 @@
     href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Google+Sans+Code:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261224-26" />
+  <link rel="stylesheet" href="styles.css?v=20261224-27" />
 </head>
 <body>
   <!-- 화면 전체를 유영하는 비정형 3D 물방울 배경 -->
@@ -245,7 +245,7 @@
           <h4>학교 · 교육청 구글 워크스페이스 계정</h4>
           <ul class="account-list">
             <li><strong>제미나이 초안 생성</strong>(<code>Help me create</code>)으로 문서·프롬프트 기반 자동 스토리보드 제작</li>
-            <li>구글 드라이브·슬라이드·PDF 직접 첨부 및 AI 대본·보이스오버 기능 활용</li>
+            <li>구글 드라이브·슬라이드·PDF 직접 첨부 및 인공지능 대본·보이스오버 기능 활용</li>
             <li>구글 클래스룸 및 학교 드라이브로 바로 공유 가능</li>
           </ul>
         </div>
@@ -464,7 +464,12 @@
 
       <ol class="instruction-list">
         <li>위 <strong>샘플 PDF 다운로드</strong> 버튼을 눌러 파일을 저장한 뒤, <strong>구글 드라이브</strong>(<code>drive.google.com</code>)에 드래그해서 올려 둡니다. <em>(본인 구글 슬라이드가 있다면 드라이브에 이미 있으므로 바로 다음 단계로 넘어가세요!)</em></li>
-        <li>구글 비즈 새 프로젝트(<code>vids.new</code>)를 열고, <strong>구글 슬라이드 가져오기(Import slides)</strong> 또는 <strong>동영상 기획하기 입력창에서 <code>@</code> 기호</strong>를 입력해 방금 올린 PDF/슬라이드 파일을 첨부합니다.</li>
+        <li>구글 비즈 새 프로젝트(<code>vids.new</code>)를 열고, 자료 종류에 맞게 아래 메뉴를 선택합니다.
+          <ul class="sub-bullet-list">
+            <li><strong>샘플 PDF를 쓸 때</strong>: <strong>문서/PDF를 동영상으로(Docs to video)</strong> 또는 시작 화면 입력창에서 <code>@</code> 기호로 드라이브의 PDF 파일을 첨부합니다.</li>
+            <li><strong>본인 구글 슬라이드를 쓸 때</strong>: <strong>파일(File) → 슬라이드를 동영상으로(Slides to video)</strong>를 선택하면 슬라이드 1장이 장면 1개로 그대로 들어옵니다.</li>
+          </ul>
+        </li>
         <li>아래 프롬프트를 함께 입력해 5장짜리 수업 자료를 교육용 영상 스토리보드로 변환합니다.</li>
       </ol>
 
@@ -565,9 +570,9 @@
         <li>안티그래비티가 저장한 <strong><code>demo-webapp.mp4</code></strong> 파일을 <strong>구글 드라이브</strong>에 업로드합니다.</li>
         <li>구글 비즈에서 새 프로젝트(<code>vids.new</code>)를 열고, <strong>삽입(Insert) → 드라이브(Drive)</strong>(또는 <strong>업로드</strong>)를 눌러 <code>demo-webapp.mp4</code>를 타임라인 장면에 배치합니다.</li>
         <li>영상 맨 앞에 <strong>제목 장면(Title scene)</strong>을 1장 추가해 웹앱 이름과 한 줄 소개(예: <em>“우리 반 수업 도우미 웹앱 1분 사용법”</em>)를 적습니다.</li>
-        <li>오른쪽 도구 모음의 <strong>대본(Scripts)</strong>에 STEP 5에서 받은 60초 대본을 붙여넣고, 아래 두 가지 중 편한 방식으로 목소리를 입힙니다.
+        <li>오른쪽 도구 모음의 <strong>보이스오버(Voiceover)</strong> 패널을 열고 STEP 5에서 받은 60초 대본을 붙여넣은 뒤, 아래 두 가지 중 편한 방식으로 목소리를 입힙니다.
           <ul class="sub-bullet-list">
-            <li><strong>방법 A · 보이스오버 생성(AI 음성)</strong>: 대본 아래 <strong>보이스오버 생성(Generate voiceover)</strong> 버튼을 눌러 깔끔한 인공지능 음성을 자동 삽입합니다.</li>
+            <li><strong>방법 A · 인공지능 보이스오버 삽입</strong>: 대본과 음성 스타일을 고른 뒤 <strong>보이스오버 삽입(Insert voiceover)</strong> 버튼을 눌러 깔끔한 인공지능 음성을 자동 삽입합니다.</li>
             <li><strong>방법 B · 텔레프롬프터로 내 목소리 녹음</strong>: <strong>녹화(Record) → 보이스오버 녹음</strong>을 누르면 화면 위에 대본이 천천히 올라가며, 선생님 목소리로 다정하게 더빙할 수 있습니다.</li>
           </ul>
         </li>
@@ -597,7 +602,7 @@
       <ol class="instruction-list">
         <li><strong>배경음악 볼륨 맞추기</strong>: 타임라인의 배경음악 트랙을 클릭해 볼륨을 <strong>15~25% 수준</strong>으로 낮춰, 설명 목소리가 또렷하게 들리는지 전체 재생(▶)으로 확인합니다.</li>
         <li><strong>엔딩 장면 추가</strong>: 마지막에 1차시 웹앱 주소(<code id="step7SiteUrl">https://teacher-kim.github.io/my-class-web/</code>)를 적어 두면 영상을 본 학생이나 선생님이 바로 접속할 수 있습니다.</li>
-        <li><strong>MP4 영상 파일로 저장</strong>: 왼쪽 위 <strong>파일(File) → MP4로 내보내기(Export to MP4)</strong>를 클릭해 내 컴퓨터에 영상 파일로 저장합니다.</li>
+        <li><strong>MP4 영상 파일로 저장</strong>: 왼쪽 위 <strong>파일(File) → 다운로드(Download) → MP4(.mp4)</strong>를 클릭해 내 컴퓨터에 영상 파일로 저장합니다. <em>(필요 시 <strong>구글 드라이브로 내보내기</strong>로 바로 저장할 수도 있습니다.)</em></li>
         <li><strong>구글 드라이브 · 클래스룸 공유</strong>: 오른쪽 위 파란색 <strong>공유(Share)</strong> 버튼 → 일반 액세스를 <strong>링크가 있는 모든 사용자(뷰어)</strong> 또는 <strong>학교 도메인 내 사용자</strong>로 설정한 뒤 링크를 복사해 클래스룸·수업 안내에 게시합니다.</li>
       </ol>
 
@@ -644,9 +649,9 @@
         </details>
 
         <details class="faq-item">
-          <summary>구글 비즈 AI 보이스오버에서 한국어 음성이 보이지 않아요.</summary>
+          <summary>구글 비즈 인공지능 보이스오버에서 한국어 음성이 보이지 않아요.</summary>
           <p>
-            계정 언어 설정이나 출시 시점에 따라 한국어 AI 음성이 제한될 수 있습니다.
+            계정 언어 설정이나 출시 시점에 따라 한국어 인공지능 음성이 제한될 수 있습니다.
             이 경우 STEP 6의 <strong>방법 B(텔레프롬프터 보며 내 목소리 직접 녹음)</strong>를 쓰시면 오히려 학생들에게 훨씬 친근하고 자연스러운 수업 영상이 완성됩니다!
           </p>
         </details>
@@ -655,7 +660,7 @@
           <summary>MP4로 내보내기가 오래 걸리거나 화면이 멈춘 것처럼 보여요.</summary>
           <p>
             영상 길이나 학교 와이파이 속도에 따라 1~3분 정도 걸릴 수 있습니다. 브라우저 탭을 닫지 말고 잠시 기다려 주세요.
-            계속 멈춰 있다면 새로고침(<code>Ctrl + Shift + R</code> (Windows) 또는 <code>Cmd + Shift + R</code> (macOS)) 후 다시 <strong>파일 → MP4로 내보내기</strong>를 눌러 보세요. 작업 내용은 구글 드라이브에 자동 저장되어 있으니 안전합니다.
+            계속 멈춰 있다면 새로고침(<code>Ctrl + Shift + R</code> (Windows) 또는 <code>Cmd + Shift + R</code> (macOS)) 후 다시 <strong>파일 → 다운로드 → MP4(.mp4)</strong>를 눌러 보세요. 작업 내용은 구글 드라이브에 자동 저장되어 있으니 안전합니다.
           </p>
         </details>
       </div>

@@ -3112,7 +3112,8 @@ textarea::placeholder {
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+  /* 그라데이션 배경은 즉시 전환되므로 color 전환을 제거해 순간 대비 저하를 방지합니다. */
+  transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .glossary-chip:hover {
@@ -3916,9 +3917,17 @@ html[data-theme="dark"] .step-card .zone-card-green h3 {
 .siri-bg-canvas {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   overflow: hidden;
   pointer-events: none;
+}
+
+/* 본문 히어로·카드·푸터를 항상 물방울 배경 위(z-index: 1)로 명시 분리해 가림 버그를 원천 차단합니다. */
+.store-hero,
+.page-container,
+.site-footer {
+  position: relative;
+  z-index: 1;
 }
 
 .siri-orb.orb-single {

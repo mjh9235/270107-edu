@@ -9,9 +9,9 @@
 :root {
   --bg: #eef0f4;
   --surface: #ffffff;
-  --surface-card-glass: rgba(255, 255, 255, 0.8);
+  --surface-card-glass: rgba(255, 255, 255, 0.88);
   --surface-alt: #f5f5f7;
-  --surface-glass: rgba(238, 240, 244, 0.78);
+  --surface-glass: rgba(238, 240, 244, 0.82);
   --border: rgba(0, 0, 0, 0.08);
   --border-strong: rgba(0, 0, 0, 0.14);
 
@@ -33,7 +33,7 @@
 
   /* 애플 스토어 특유의 고대비 타이포그래피 잉크 */
   --text: #1d1d1f;
-  --text-muted: #6e6e73;
+  --text-muted: #52525b;
 
   /* Antigravity × Gemini 시그니처 그라데이션 */
   --gemini-blue: #4285f4;
@@ -94,9 +94,9 @@
 html[data-theme="dark"] {
   --bg: #07080d;
   --surface: #141417;
-  --surface-card-glass: rgba(20, 22, 28, 0.76);
+  --surface-card-glass: rgba(20, 22, 28, 0.84);
   --surface-alt: #1c1c21;
-  --surface-glass: rgba(10, 11, 16, 0.78);
+  --surface-glass: rgba(10, 11, 16, 0.82);
   --border: rgba(255, 255, 255, 0.1);
   --border-strong: rgba(255, 255, 255, 0.18);
 
@@ -117,7 +117,7 @@ html[data-theme="dark"] {
     0 36px 84px rgba(0, 0, 0, 0.62);
 
   --text: #f5f5f7;
-  --text-muted: #a1a1a6;
+  --text-muted: #b8b8c2;
 
   --gemini-gradient: linear-gradient(100deg, #60a5fa 0%, #818cf8 38%, #c084fc 72%, #f472b6 100%);
   --gemini-soft-bg: linear-gradient(135deg, rgba(96, 165, 250, 0.14) 0%, rgba(192, 132, 252, 0.14) 55%, rgba(244, 114, 182, 0.12) 100%);
@@ -4266,4 +4266,81 @@ html[data-theme="dark"] .step-card .zone-card-green h3 {
   align-items: center;
   justify-content: center;
   line-height: 1;
+}
+
+/* ==========================================================================
+   전 페이지 가독성 강화 (1안: 대비·선명도 / 2안: 원형 번호 배지 & 프롬프트 포인트 바)
+   ========================================================================== */
+
+/* 1안: 다크 모드 히어로·푸터 텍스트가 밝은 물방울 하이라이트 위에서도 선명하도록 보호 */
+html[data-theme="dark"] .hero-display .muted-display,
+html[data-theme="dark"] .hero-subtitle,
+html[data-theme="dark"] .site-footer {
+  text-shadow: 0 1px 12px rgba(7, 8, 13, 0.72);
+}
+
+/* 2안-1: 번호 목록(.instruction-list)을 원형 번호 배지 + 여유로운 읽기 리듬으로 업그레이드 */
+.step-card .instruction-list,
+.guide-modal .instruction-list {
+  list-style: none;
+  padding-left: 0;
+  counter-reset: step-num;
+  gap: 14px;
+}
+
+.step-card .instruction-list[start="2"] { counter-reset: step-num 1; }
+.step-card .instruction-list[start="3"] { counter-reset: step-num 2; }
+.step-card .instruction-list[start="4"] { counter-reset: step-num 3; }
+.step-card .instruction-list[start="5"] { counter-reset: step-num 4; }
+
+.step-card .instruction-list > li,
+.guide-modal .instruction-list > li {
+  position: relative;
+  padding-left: 34px;
+  line-height: 1.72;
+  counter-increment: step-num;
+}
+
+.step-card .instruction-list > li::before,
+.guide-modal .instruction-list > li::before {
+  content: counter(step-num);
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* 2안-2: 프롬프트 복사 박스 왼쪽에 얇은 시그니처 그라데이션 포인트 라인 추가 */
+.step-card .prompt-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.step-card .prompt-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 3.5px;
+  background: var(--gemini-gradient);
+}
+
+.step-card .prompt-card-head {
+  padding-left: 22px;
+}
+
+.step-card .prompt-body {
+  padding-left: 22px;
 }

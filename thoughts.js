@@ -96,7 +96,7 @@ function updateConnectionBadge(mode) {
 
   if (mode === "live") {
     boardEl.connectionBadge.className = "connection-pill is-live";
-    boardEl.connectionBadge.textContent = "🟢 실시간 연결됨 (파이어베이스)";
+    boardEl.connectionBadge.textContent = "🟢 실시간 연결됨";
     if (boardEl.clearDemoBtn) boardEl.clearDemoBtn.style.display = "none";
   } else {
     boardEl.connectionBadge.className = "connection-pill is-demo";

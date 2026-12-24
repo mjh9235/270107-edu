@@ -1085,35 +1085,80 @@ pre {
   display: none;
 }
 
-/* 13. FAQ 아코디언 */
+/* 13. FAQ 아코디언 (1·2차시 동일 인터페이스) */
 .faq-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .faq-item {
   border: 1px solid var(--border);
   border-radius: 16px;
   background: var(--surface-alt);
-  padding: 14px 18px;
-  transition: border-color 0.2s ease;
+  padding: 16px 20px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.faq-item:hover {
+  border-color: var(--border-strong);
 }
 
 .faq-item[open] {
   background: var(--surface);
-  border-color: var(--border-strong);
+  border-color: rgba(94, 114, 235, 0.35);
+  box-shadow: 0 6px 20px rgba(94, 114, 235, 0.08);
 }
 
 .faq-item summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
   font-weight: 600;
-  font-size: 14.5px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text);
   cursor: pointer;
 }
 
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+/* 오른쪽 깔끔한 + / − 토글 아이콘 */
+.faq-item summary::after {
+  content: "+";
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+  background: var(--gemini-soft-bg);
+  border-color: rgba(94, 114, 235, 0.35);
+  color: var(--primary);
+}
+
 .faq-item p {
-  margin: 10px 0 2px;
+  margin: 14px 0 2px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
   font-size: 14px;
+  line-height: 1.7;
   color: var(--text-muted);
 }
 

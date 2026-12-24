@@ -434,13 +434,13 @@
     </section>
 
     <!-- ================================================================
-         STEP 4: 구글 스프레드시트 · 수업·업무 표 & 수식 자동화
+         STEP 4: 구글 스프레드시트 · 구글 설문 응답 피드백 & 학생 발송
          ================================================================ -->
     <section class="step-card" id="step-4" data-step="4">
       <div class="step-header">
         <div class="step-title-group">
           <span class="step-badge">STEP 4 · 구글 스프레드시트</span>
-          <h2>함수 암기 끝! 자연어로 표 구조와 수식 자동 완성하기</h2>
+          <h2>구글 설문 응답 피드백 자동 생성 &amp; 학생에게 돌려주기</h2>
         </div>
         <label class="check-toggle">
           <input type="checkbox" class="step-checkbox" data-step-check="4" />
@@ -449,24 +449,52 @@
       </div>
 
       <p class="step-desc">
-        복잡한 엑셀·시트 함수를 외울 필요가 없습니다. 구글 스프레드시트 사이드바에게
-        <strong>“어떤 열에 무엇을 넣고 싶고, 어떤 결과를 계산하고 싶은지”</strong>만 한국어로 말해 보세요.
+        구글 설문으로 받은 수십 명의 서술형 응답을 하나씩 읽고 쓰느라 지치셨나요?
+        시트 안에서 <strong><code>=AI()</code> 함수 또는 제미나이 사이드바</strong>로 개별 피드백을 생성한 뒤,
+        <strong>Apps Script</strong>를 연결해 학생에게 깔끔하게 돌려줄 수 있습니다.
       </p>
+
+      <ol class="instruction-list">
+        <li><strong>설문 응답 시트 연결</strong>: 구글 설문지 <strong>응답</strong> 탭 → <strong>Sheets로 연결</strong>을 눌러 응답이 쌓이는 구글 스프레드시트를 엽니다. <em>(실습에서는 실명·학번 대신 <strong>번호·가명</strong>과 본인 테스트 이메일만 사용하세요!)</em></li>
+        <li><strong>응답별 피드백 자동 생성 (택 1)</strong>: 아래 <code>=AI()</code> 수식을 빈 열(예: <code>D2</code>)에 넣어 아래로 채우거나, 오른쪽 <strong>✦ 제미나이 사이드바</strong>에 표 생성 프롬프트를 입력해 피드백 열을 만듭니다.</li>
+      </ol>
 
       <div class="prompt-card">
         <div class="prompt-card-head">
-          <span class="prompt-pill">구글 스프레드시트 사이드바 프롬프트 · 수행평가·설문 집계 수식</span>
+          <span class="prompt-pill">방법 A · 시트 셀(D2)에 바로 넣는 =AI() 피드백 수식</span>
+          <button type="button" class="btn btn-copy" data-copy-target="prompt-step4-aiformula">수식 복사</button>
+        </div>
+        <p class="prompt-body" id="prompt-step4-aiformula"></p>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-card-head">
+          <span class="prompt-pill">방법 B · 제미나이 사이드바용 피드백 생성 프롬프트</span>
           <button type="button" class="btn btn-copy" data-copy-target="prompt-step4-sheets">프롬프트 복사</button>
         </div>
         <p class="prompt-body" id="prompt-step4-sheets"></p>
       </div>
 
-      <ol class="instruction-list">
-        <li>새 구글 스프레드시트(<strong><a href="https://sheets.new" target="_blank" rel="noopener noreferrer" class="text-link">sheets.new</a></strong>)를 열고 오른쪽 상단 <strong>✦ 제미나이</strong>를 클릭합니다.</li>
-        <li><strong>주의:</strong> 실습할 때는 반드시 <strong><code>1번, 2번, 학생 A</code> 같은 가명·번호 예시 데이터</strong>만 입력하세요.</li>
-        <li>위 프롬프트를 입력해 제안된 <strong>표 구조</strong>와 <strong>수식(예: <code>AVERAGE</code>, <code>COUNTIF</code>)</strong>을 시트에 <strong>삽입(Insert)</strong>하거나 복사해 넣어 보세요.</li>
-        <li>실제 숫자 2~3개만 손으로 직접 계산해 보며, 인공지능이 만든 수식이 올바르게 작동하는지 <strong>최종 검증</strong>합니다.</li>
+      <ol class="instruction-list" start="3">
+        <li><strong>학생 발송 자동화</strong>: 시트 상단 <strong>확장 프로그램 → Apps Script</strong>를 열고 오른쪽 <strong>✦ 제미나이 아이콘</strong>을 클릭해 아래 프롬프트로 발송 메뉴를 추가합니다.</li>
+        <li>저장 후 시트를 새로고침하면 상단에 <strong>피드백 발송</strong> 메뉴가 생깁니다. 피드백 내용을 눈으로 한 번 검수한 뒤 클릭 한 번으로 발송하세요!</li>
       </ol>
+
+      <div class="prompt-card">
+        <div class="prompt-card-head">
+          <span class="prompt-pill">Apps Script 제미나이 사이드바용 · 피드백 일괄 발송 요청</span>
+          <button type="button" class="btn btn-copy" data-copy-target="prompt-step4-appsscript">프롬프트 복사</button>
+        </div>
+        <p class="prompt-body" id="prompt-step4-appsscript"></p>
+      </div>
+
+      <div class="callout callout-tip">
+        <strong>현장 적용 전 꼭 확인하세요!</strong>
+        <p>
+          ① <code>=AI()</code> 함수는 지원되는 구글 워크스페이스/구글 AI 요금제에서 사용할 수 있으며, 한 번에 처리할 수 있는 셀 수 제한이 있습니다.<br />
+          ② 학생에게 메일을 보내기 전에는 <strong>반드시 선생님이 피드백 열을 한 번 눈으로 검수</strong>해 환각 현상이나 어색한 표현을 바로잡아 주세요.
+        </p>
+      </div>
     </section>
 
     <!-- ================================================================
@@ -624,6 +652,6 @@
   </footer>
 
   <!-- 3차시 전용 상호작용 스크립트 -->
-  <script src="session3.js?v=20261224-3"></script>
+  <script src="session3.js?v=20261224-4"></script>
 </body>
 </html>

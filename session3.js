@@ -24,7 +24,7 @@ const STEP_TITLES = {
   "1": "STEP 1 · 제미나이 사이드바 3분 이해 & 열기",
   "2": "STEP 2 · 수업·업무 활용 전 학생 개인정보 보호 수칙",
   "3": "STEP 3 · 구글 프레젠테이션 · 슬라이드 요약 & 발표자 노트",
-  "4": "STEP 4 · 구글 스프레드시트 · 표 구조 & 수식 자동 완성",
+  "4": "STEP 4 · 구글 스프레드시트 · 설문 응답 피드백 & 학생 발송",
   "5": "STEP 5 · 구글 드라이브 · 여러 자료 한 번에 비교·요약",
   faq: "FAQ · 자주 묻는 질문 & 긴급 대처 가이드"
 };
@@ -100,7 +100,9 @@ const el = {
   previewProfile: document.getElementById("previewProfile"),
 
   promptStep3Slides: document.getElementById("prompt-step3-slides"),
+  promptStep4AiFormula: document.getElementById("prompt-step4-aiformula"),
   promptStep4Sheets: document.getElementById("prompt-step4-sheets"),
+  promptStep4AppsScript: document.getElementById("prompt-step4-appsscript"),
   promptStep5Drive: document.getElementById("prompt-step5-drive"),
 
   currentStepCaption: document.getElementById("currentStepCaption"),
@@ -230,16 +232,28 @@ function updatePersonalizedContent() {
     "한국어로 간결하고 자연스럽게 정리해 줘."
   ]);
 
-  // STEP 4: 구글 스프레드시트
-  renderPromptWithCodes(el.promptStep4Sheets, [
+  // STEP 4-A: 구글 스프레드시트 =AI() 피드백 수식
+  renderPromptWithCodes(el.promptStep4AiFormula, [
+    '=AI("',
     { code: subject },
-    " ",
-    { code: role },
-    " 업무에 쓸 수 있는 간단한 평가·설문 집계표를 설계해 줘.\n" +
-    "A열은 번호(1~25번), B열은 가명(학생 A 등), C열~E열은 항목별 점수(10점 만점)라고 가정하고,\n" +
-    "1) 개인별 총점·평균 수식\n" +
-    "2) 8점 이상 인원수를 세는 COUNTIF 수식\n" +
-    "3) 한눈에 볼 수 있는 추천 차트 종류 1가지를 한국어로 쉽게 알려 줘."
+    ' 학생의 응답에 대해 칭찬 1줄과 보완할 점 1줄을 다정한 한국어로 작성해 줘", C2)'
+  ]);
+
+  // STEP 4-B: 구글 스프레드시트 사이드바 피드백 생성 프롬프트
+  renderPromptWithCodes(el.promptStep4Sheets, [
+    "C열에 수집된 ",
+    { code: subject },
+    " 학생 응답(번호·가명 기준)을 각각 읽고,\n" +
+    "각 행마다 ‘칭찬 1줄 + 보완 팁 1줄’로 구성된 다정한 한국어 피드백을 D열에 정리할 수 있게 표로 만들어 줘."
+  ]);
+
+  // STEP 4-C: Apps Script 제미나이 발송 코드 요청 프롬프트
+  renderPromptWithCodes(el.promptStep4AppsScript, [
+    "이 구글 시트에서 ‘이메일’ 열과 ‘피드백’ 열을 읽어 각 학생에게 ",
+    { code: subject },
+    " 수업 피드백을 지메일로 발송하는 Apps Script 코드를 만들어 줘.\n" +
+    "발송 전 내가 직접 확인하고 실행할 수 있도록 시트 상단에 ‘피드백 발송’ 사용자 메뉴도 추가해 주고,\n" +
+    "실수로 두 번 보내지 않게 ‘발송 완료’ 표시 열도 기록되도록 작성해 줘."
   ]);
 
   // STEP 5: 구글 드라이브

@@ -486,7 +486,7 @@ function updateSafetyChecklistUI() {
   if (el.safetyBadgeStatus) {
     el.safetyBadgeStatus.classList.toggle("is-complete", allDone);
     el.safetyBadgeStatus.textContent = allDone
-      ? "🛡️ 개인정보·보안 수칙 확인 완료!"
+      ? "개인정보·보안 수칙 확인 완료!"
       : `${checkedCount} / ${total} 확인됨`;
   }
 
@@ -631,9 +631,9 @@ function initThinkSection() {
         setQuestionUnlocked(id, true);
 
         if (mode === "live") {
-          showToast("제출 완료! 핵심 생각이 열렸습니다. 생각 모아보기에도 공유되었어요 ✨");
+          showToast("제출 완료! 핵심 생각이 열렸습니다. 생각 모아보기에도 공유되었습니다.");
         } else {
-          showToast("제출 완료! 핵심 생각이 열렸습니다. (로컬 체험 모드) ✨");
+          showToast("제출 완료! 핵심 생각이 열렸습니다. (로컬 체험 모드)");
         }
       } catch (err) {
         if (errorEl) {
@@ -657,7 +657,7 @@ async function copyTextById(targetId) {
 
   try {
     await navigator.clipboard.writeText(text);
-    showToast("복사되었습니다! 안티그래비티 채팅창에 붙여넣어 보세요 ✨");
+    showToast("복사되었습니다! 안티그래비티 채팅창에 붙여넣어 보세요.");
   } catch (e) {
     // 구형 브라우저 대비 임시 textarea 복사
     const temp = document.createElement("textarea");
@@ -668,7 +668,7 @@ async function copyTextById(targetId) {
     temp.select();
     document.execCommand("copy");
     document.body.removeChild(temp);
-    showToast("복사되었습니다! ✨");
+    showToast("복사되었습니다!");
   }
 }
 
@@ -683,7 +683,7 @@ function downloadGeminiFile() {
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
-  showToast("GEMINI.md 파일이 다운로드되었습니다! 📁");
+  showToast("GEMINI.md 파일이 다운로드되었습니다.");
 }
 
 // 24. 탭 전환 (STEP 4 예시 A / 예시 B) & STEP 1 클릭형 용어 알약(Chip)

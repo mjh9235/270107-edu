@@ -2864,14 +2864,16 @@ textarea::placeholder {
 }
 
 .metaphor-badge-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  border: 1px solid rgba(94, 114, 235, 0.22);
+  color: var(--primary);
   display: grid;
   place-items: center;
-  font-size: 22px;
+  font-size: 15px;
+  font-weight: 800;
   flex-shrink: 0;
 }
 

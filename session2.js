@@ -394,9 +394,9 @@ function initTabs() {
   });
 }
 
-// 18. 프롬프트 원클릭 복사 기능
+// 18. 프롬프트 및 주소 원클릭 복사 기능
 function initCopyButtons() {
-  document.querySelectorAll(".btn-copy[data-copy-target]").forEach((btn) => {
+  document.querySelectorAll("[data-copy-target]").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const targetId = btn.getAttribute("data-copy-target");
       const targetEl = document.getElementById(targetId);

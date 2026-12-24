@@ -6,12 +6,12 @@
    ========================================================================== */
 
 window.FIREBASE_CONFIG = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyDa-zwsBVJzg8SBlYi5qYjAJC4b0PzmJP0",
+  authDomain: "edu-thoughts-a0928.firebaseapp.com",
+  projectId: "edu-thoughts-a0928",
+  storageBucket: "edu-thoughts-a0928.firebasestorage.app",
+  messagingSenderId: "407362783068",
+  appId: "1:407362783068:web:895a1c2d5b4cf4e8876399"
 };
 
 // Firebase 설정이 모두 채워졌는지 확인하는 공통 도우미 함수입니다.

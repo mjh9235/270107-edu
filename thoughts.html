@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <!-- 문자 인코딩: 한글이 깨지지 않도록 UTF-8로 설정합니다. -->
+  <meta charset="UTF-8" />
+  <!-- 반응형 화면: PC·태블릿·모바일 어디서나 깔끔하게 표시합니다. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>생각 모아보기 · 실시간 대시보드 | AI 에이전트로 가는 가장 쉬운 비상구</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261220" />
+  <link rel="apple-touch-icon" href="favicon.svg?v=20261220" />
+
+  <!-- Google Fonts: Google Sans 및 한글 보완용 Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Google+Sans+Code:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=20261224-20" />
+</head>
+<body>
+  <!-- 상단 고정 글래스 헤더 -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand brand-link" title="전체 차시 홈으로 이동">
+        <span class="brand-spark" aria-hidden="true">✦</span>
+        <span class="brand-name">AI 에이전트로 가는 가장 쉬운 비상구 ✨</span>
+      </a>
+
+      <div class="header-controls">
+        <a href="session1-natural.html?start=0" class="btn-thoughts-link" title="1차시 생각 열기로 돌아가기">
+          <span aria-hidden="true">←</span>
+          <span>1차시로</span>
+        </a>
+        <a href="index.html" class="btn-back-home" title="전체 차시 목록으로 이동">← 전체 차시</a>
+        <button type="button" class="icon-btn" id="boardThemeToggle" aria-label="화면 테마 전환" title="라이트/다크 모드 전환">
+          <span id="boardThemeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 대시보드 상단 히어로 영역 -->
+  <section class="store-hero">
+    <div class="hero-headline-wrap">
+      <h1 class="hero-display">
+        <span class="gradient-text">생각 모아보기,</span>
+        <span class="muted-display">우리의 아이디어가 모이는 실시간 보드</span>
+      </h1>
+      <p class="hero-subtitle">
+        1차시 STEP 0에서 선생님들이 익명으로 제출한 <strong>나의 생각 메모</strong>가 이곳에 실시간으로 모입니다.
+      </p>
+    </div>
+
+    <div class="dashboard-status-row">
+      <span class="connection-pill is-demo" id="connectionBadge">🧪 로컬 체험 모드 (Firebase 연결 전)</span>
+      <button type="button" class="btn btn-ghost btn-sm" id="clearDemoBtn" style="display: none;">
+        로컬 체험 데이터 비우기
+      </button>
+    </div>
+  </section>
+
+  <!-- 메인 대시보드 콘텐츠 -->
+  <main class="page-container">
+    <!-- 실시간 집계 통계 카드 3개 -->
+    <section class="dashboard-stats-grid" aria-label="제출 통계">
+      <div class="stat-card stat-card-accent">
+        <span class="stat-label">전체 제출된 생각</span>
+        <strong class="stat-value" id="statTotal">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">질문 1 · 왜 깃허브?</span>
+        <strong class="stat-value" id="statGithub">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">질문 2 · 왜 안티그래비티?</span>
+        <strong class="stat-value" id="statAntigravity">0</strong>
+      </div>
+    </section>
+
+    <!-- 질문 필터 탭 & 새로고침 -->
+    <section class="dashboard-filter-bar" aria-label="질문 필터">
+      <div class="filter-pills" role="tablist">
+        <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">전체 보기</button>
+        <button type="button" class="filter-pill" data-filter="github" role="tab" aria-selected="false">질문 1 · 왜 깃허브?</button>
+        <button type="button" class="filter-pill" data-filter="antigravity" role="tab" aria-selected="false">질문 2 · 왜 안티그래비티?</button>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" id="refreshBoardBtn">↻ 새로고침</button>
+    </section>
+
+    <!-- 제출된 생각 카드 그리드 -->
+    <section class="thoughts-grid" id="thoughtsGrid" aria-live="polite"></section>
+
+    <!-- 빈 화면 안내 -->
+    <section class="thoughts-empty-state hidden" id="thoughtsEmptyState">
+      <span class="thoughts-empty-icon" aria-hidden="true">💭</span>
+      <h3>아직 제출된 생각이 없습니다</h3>
+      <p>1차시 STEP 0으로 이동해 첫 번째 생각을 익명으로 남겨 보세요!</p>
+      <a href="session1-natural.html?start=0" class="btn btn-gradient">1차시 생각 열기로 이동 →</a>
+    </section>
+  </main>
+
+  <!-- 알림 토스트 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 페이지 하단 푸터 -->
+  <footer class="site-footer">
+    <p>© 2026 Ma-Juhyeong · 지사중학교 | AI 에이전트로 가는 가장 쉬운 비상구</p>
+  </footer>
+
+  <!-- Firebase SDK (compat 버전 — 설정 파일이 비어 있으면 자동으로 로컬 체험 모드로 동작) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js?v=20261224-1"></script>
+  <script src="thoughts.js?v=20261224-1"></script>
+</body>
+</html>

@@ -54,6 +54,23 @@
 
   --font-sans: "Google Sans", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "Google Sans Code", "Cascadia Mono", "Consolas", monospace;
+
+  /* 모든 STEP에서 일관된 타이포그래피 위계를 유지하기 위한 공통 글꼴 크기 토큰 */
+  --text-step-title: clamp(21px, 2.5vw, 24px);
+  --text-sub-title: 17.5px;
+  --text-card-title: 16px;
+  --text-body: 15px;
+  --text-body-sm: 14px;
+  --text-caption: 13px;
+  --text-badge: 12px;
+
+  /* 전 STEP 텍스트박스 간격·여백·줄간격 통일 토큰 */
+  --space-box-gap: 20px;
+  --space-box-pad: 20px 22px;
+  --radius-inner: 16px;
+  --lh-heading: 1.4;
+  --lh-body: 1.7;
+  --lh-sub: 1.6;
 }
 
 /* 다크 모드 토큰 (Apple Dark + Gemini 네온 글로우) */
@@ -116,16 +133,29 @@ body {
   line-height: 1.65;
   letter-spacing: -0.015em;
   word-break: keep-all;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* 모든 웹페이지의 제목·본문·목록·버튼 등에서 한글이 어절 단위로 줄바꿈되도록 통일합니다. */
+h1,
+h2,
+h3,
+h4,
+p,
+li,
+label,
+summary,
+a,
 button,
 input,
 select,
 textarea {
   font-family: var(--font-sans);
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 code,
@@ -333,7 +363,7 @@ pre {
 /* 8개 버튼 대신 깔끔한 한 줄 점 진행 인디케이터 */
 .step-dots-bar {
   margin-top: 22px;
-  padding: 12px 18px;
+  padding: 14px 22px;
   border-radius: var(--radius-pill);
   background: var(--surface);
   border: 1px solid var(--border);
@@ -341,25 +371,27 @@ pre {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 16px;
   flex-wrap: wrap;
 }
 
 .current-step-caption {
-  font-size: 13px;
+  font-size: clamp(14.5px, 1.6vw, 16px);
   font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
   color: var(--text);
 }
 
 .step-dots {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
 }
 
 .step-dot {
-  width: 10px;
-  height: 10px;
+  width: 11px;
+  height: 11px;
   padding: 0;
   border: none;
   border-radius: var(--radius-pill);
@@ -378,9 +410,9 @@ pre {
 }
 
 .step-dot.active {
-  width: 28px;
+  width: 30px;
   background: var(--gemini-gradient);
-  box-shadow: 0 2px 10px rgba(94, 114, 235, 0.35);
+  box-shadow: 0 2px 10px rgba(94, 114, 235, 0.36);
 }
 
 /* 5. 메인 컨테이너 (홈·차시별 화면 동일 규격) */
@@ -780,7 +812,7 @@ pre {
 }
 
 .code-lang {
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 600;
   color: #cbd5e1;
 }
@@ -799,7 +831,8 @@ pre {
   line-height: 1.65;
   overflow-x: auto;
   white-space: pre-wrap;
-  word-break: break-word;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 .scrollable-code {
@@ -1775,5 +1808,1931 @@ a.btn {
 @media (max-width: 900px) {
   .portal-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   20. 자연어 전용 초보 교사 연수(session1-natural.html) 신규 컴포넌트 스타일
+   ========================================================================== */
+
+/* 오늘 연수의 핵심 약속 배너 */
+.promise-banner {
+  margin-top: 22px;
+  padding: 18px 22px;
+  border-radius: var(--radius-sm);
+  background: var(--gemini-soft-bg);
+  border: 1px solid rgba(94, 114, 235, 0.22);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.promise-icon {
+  font-size: 24px;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.promise-banner > div > strong {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+
+.promise-banner p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* STEP 0: 생각 나누기 질문 카드 (토론 후 인사이트 펼치기 + 개인 메모) */
+.think-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-top: 16px;
+}
+
+.think-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 22px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.think-card:hover {
+  border-color: var(--border-strong);
+}
+
+.think-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.think-question {
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.think-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.think-reveal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.think-reveal-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--gemini-indigo);
+}
+
+.think-reveal-btn[aria-expanded="true"] {
+  background: var(--gemini-gradient);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.think-answer {
+  margin-top: 16px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  animation: fadeSlideIn 0.25s ease;
+}
+
+.think-answer.hidden {
+  display: none;
+}
+
+.think-answer-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14.5px;
+  color: var(--text);
+}
+
+.think-answer-list li strong {
+  color: var(--primary);
+}
+
+.think-memo-wrap {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.think-memo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.think-memo-status {
+  color: var(--success-text);
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.think-memo-status.visible {
+  opacity: 1;
+}
+
+.think-memo-textarea {
+  display: block;
+  width: 100%;
+  min-height: 76px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.55;
+  resize: vertical;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.think-memo-textarea:focus {
+  outline: none;
+  border-color: var(--gemini-indigo);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+/* STEP 1: 깃허브 3가지 쉬운 비유 카드 */
+.metaphor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 18px 0 22px;
+}
+
+.metaphor-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.metaphor-icon {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.metaphor-card h3 {
+  margin: 4px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.metaphor-card p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* STEP 2: 학생 자료·개인정보 절대 보호 가이드 */
+.step-card-privacy {
+  border-color: rgba(220, 38, 38, 0.28);
+}
+
+.step-badge-danger {
+  background: rgba(220, 38, 38, 0.12);
+  border-color: rgba(220, 38, 38, 0.3);
+  color: #dc2626;
+}
+
+html[data-theme="dark"] .step-badge-danger {
+  background: rgba(248, 113, 113, 0.16);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #fca5a5;
+}
+
+.privacy-hero-alert {
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: #fef2f2;
+  border: 1.5px solid rgba(220, 38, 38, 0.35);
+  border-left: 5px solid #dc2626;
+  color: #991b1b;
+  font-size: 14.5px;
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+
+html[data-theme="dark"] .privacy-hero-alert {
+  background: rgba(220, 38, 38, 0.14);
+  border-color: rgba(248, 113, 113, 0.38);
+  border-left-color: #f87171;
+  color: #fecaca;
+}
+
+.privacy-hero-alert > strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.zone-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.zone-card {
+  border-radius: 18px;
+  padding: 20px;
+  border: 1px solid var(--border);
+}
+
+.zone-card h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.zone-card ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.zone-card-red {
+  background: #fff5f5;
+  border-color: rgba(220, 38, 38, 0.25);
+  color: #7f1d1d;
+}
+
+html[data-theme="dark"] .zone-card-red {
+  background: rgba(220, 38, 38, 0.11);
+  border-color: rgba(248, 113, 113, 0.3);
+  color: #fecaca;
+}
+
+.zone-card-green {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success-text);
+}
+
+.safety-checklist-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  padding: 20px;
+  margin-top: 18px;
+}
+
+.safety-checklist-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.safety-checklist-head h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.safety-badge-status {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  font-weight: 700;
+  background: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+  color: var(--warning-text);
+}
+
+.safety-badge-status.is-complete {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success-text);
+}
+
+.safety-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.safety-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1.5;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.safety-check-item:hover {
+  border-color: var(--border-strong);
+}
+
+.safety-check-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: #10b981;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.safety-check-item.checked {
+  border-color: var(--success-border);
+  background: var(--success-bg);
+}
+
+/* 자연어 전용 프롬프트 말풍선 카드 (코드 박스와 명확히 구분되는 친근한 디자인) */
+.prompt-card {
+  margin: 16px 0;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1.5px solid rgba(94, 114, 235, 0.28);
+  box-shadow: 0 4px 18px rgba(66, 133, 244, 0.08);
+  overflow: hidden;
+}
+
+html[data-theme="dark"] .prompt-card {
+  border-color: rgba(129, 140, 248, 0.35);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+}
+
+.prompt-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 20px;
+  background: var(--gemini-soft-bg);
+  border-bottom: 1px solid rgba(94, 114, 235, 0.16);
+}
+
+.prompt-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.prompt-body {
+  padding: 16px 18px;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: keep-all;
+}
+
+.prompt-note {
+  margin: 0;
+  padding: 0 18px 14px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* 접이식 참고 코드 / 명령어 (필요할 때만 펼쳐보기) */
+.ref-details {
+  margin-top: 16px;
+  border-radius: 14px;
+  border: 1px dashed var(--border-strong);
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+
+.ref-summary {
+  padding: 12px 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  user-select: none;
+}
+
+.ref-summary::-webkit-details-marker {
+  display: none;
+}
+
+.ref-summary::after {
+  content: "펼치기 ▾";
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.ref-details[open] .ref-summary::after {
+  content: "접기 ▴";
+}
+
+.ref-body {
+  padding: 0 16px 16px;
+  border-top: 1px solid var(--border);
+}
+
+.ref-body > p {
+  margin: 12px 0 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 820px) {
+  .metaphor-grid,
+  .zone-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   21. 메모 제출 · 핵심 생각 잠금 해제 & 생각 모아보기 대시보드(thoughts.html)
+   ========================================================================== */
+
+/* 상단 헤더 '생각 모아보기' 링크 버튼 */
+.btn-thoughts-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(94, 114, 235, 0.32);
+  background: var(--gemini-soft-bg);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-thoughts-link:hover {
+  transform: translateY(-1px);
+  border-color: var(--gemini-indigo);
+  box-shadow: 0 4px 14px rgba(94, 114, 235, 0.18);
+}
+
+/* STEP 0 메모 제출 영역 & 잠금 안내 */
+.think-memo-top {
+  margin-top: 2px;
+  padding-top: 0;
+  border-top: none;
+}
+
+.think-char-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.think-submit-row {
+  margin-top: 10px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.think-privacy-note {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.think-submit-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-submit-memo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: var(--gemini-gradient);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(94, 114, 235, 0.28);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-submit-memo:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(94, 114, 235, 0.36);
+}
+
+.btn-submit-memo:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.think-submit-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  color: var(--success-text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.think-submit-badge.hidden {
+  display: none;
+}
+
+.think-error-msg {
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #dc2626;
+}
+
+html[data-theme="dark"] .think-error-msg {
+  color: #fca5a5;
+}
+
+.think-error-msg.hidden {
+  display: none;
+}
+
+/* 핵심 생각 잠금 배너 */
+.think-lock-box {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.think-lock-box.hidden {
+  display: none;
+}
+
+.think-answer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.think-answer-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.think-board-link {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.think-board-link:hover {
+  text-decoration: underline;
+}
+
+/* 생각 모아보기 대시보드 (thoughts.html) */
+.dashboard-status-row {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.connection-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.connection-pill.is-live {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success-text);
+}
+
+.connection-pill.is-demo {
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+  color: var(--warning-text);
+}
+
+.dashboard-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.stat-card-accent .stat-value {
+  background: var(--gemini-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dashboard-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.filter-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-pill {
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.filter-pill:hover {
+  transform: translateY(-1px);
+  color: var(--text);
+}
+
+.filter-pill.active {
+  background: var(--gemini-gradient);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 3px 12px rgba(94, 114, 235, 0.28);
+}
+
+.thoughts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.thought-note-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  animation: fadeSlideIn 0.25s ease;
+}
+
+.thought-note-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.thought-note-card.is-github {
+  border-top: 4px solid #4285f4;
+}
+
+.thought-note-card.is-antigravity {
+  border-top: 4px solid #9b72cb;
+}
+
+.thought-note-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.thought-q-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.thought-q-badge.is-github {
+  background: rgba(66, 133, 244, 0.12);
+  color: #2563eb;
+}
+
+html[data-theme="dark"] .thought-q-badge.is-github {
+  background: rgba(96, 165, 250, 0.18);
+  color: #93c5fd;
+}
+
+.thought-q-badge.is-antigravity {
+  background: rgba(155, 114, 203, 0.14);
+  color: #7c3aed;
+}
+
+html[data-theme="dark"] .thought-q-badge.is-antigravity {
+  background: rgba(192, 132, 252, 0.18);
+  color: #d8b4fe;
+}
+
+.thought-time {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.thought-note-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.thoughts-empty-state {
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: 22px;
+  padding: 52px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.thoughts-empty-state.hidden {
+  display: none;
+}
+
+.thoughts-empty-icon {
+  font-size: 36px;
+}
+
+.thoughts-empty-state h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.thoughts-empty-state p {
+  margin: 0 0 6px;
+  font-size: 14.5px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 900px) {
+  .thoughts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .dashboard-stats-grid,
+  .thoughts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-thoughts-link {
+    padding: 0 11px;
+    font-size: 12px;
+  }
+}
+
+/* ==========================================================================
+   22. 전 STEP 폰트(Google Sans) 및 타이포그래피·UI/UX 일관성 최적화
+   ========================================================================== */
+
+/* 입력창 안내 문구(placeholder)까지 예외 없이 Google Sans 통일 */
+input::placeholder,
+textarea::placeholder {
+  font-family: var(--font-sans);
+}
+
+/* 모든 STEP 카드 공통 위계: 배지(12px) → 제목(21~24px) → 소제목(17.5px) → 본문(15px) → 보조(14px) */
+.step-card {
+  font-family: var(--font-sans);
+}
+
+.step-card .step-badge,
+.step-card .think-tag,
+.step-card .think-submit-badge,
+.step-card .safety-badge-status {
+  font-size: var(--text-badge);
+  padding: 5px 12px;
+  line-height: 1.25;
+}
+
+.step-card .step-title-group h2 {
+  font-size: var(--text-step-title);
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+
+.step-card .sub-heading {
+  margin: 28px 0 12px;
+  font-size: var(--text-sub-title);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+.step-card .flow-node h3,
+.step-card .metaphor-card h3,
+.step-card .zone-card h3,
+.step-card .safety-checklist-head h3 {
+  font-size: var(--text-card-title);
+  line-height: 1.4;
+}
+
+/* 모든 STEP 핵심 본문·목록·프롬프트·경고·체크리스트 크기(15px) 및 줄간격(1.7) 통일 */
+.step-card .step-desc,
+.step-card .instruction-list,
+.step-card .prompt-body,
+.step-card .think-answer-list,
+.step-card .privacy-hero-alert,
+.step-card .zone-card ul,
+.step-card .safety-check-item,
+.step-card .promise-banner p,
+.step-card .callout-tip,
+.step-card .callout-warning,
+.step-card .faq-item summary {
+  font-size: var(--text-body);
+  line-height: 1.7;
+}
+
+/* 서브 카드 설명·용어 사전·메모 입력·FAQ 답변 크기(14px) 통일 */
+.step-card .step-desc-sm,
+.step-card .metaphor-card p,
+.step-card .glossary-item,
+.step-card .faq-item p,
+.step-card .think-memo-textarea {
+  font-size: var(--text-body-sm);
+  line-height: 1.65;
+}
+
+/* 3단계 흐름도 보조 설명도 잘리지 않고 읽기 편하게 최적화 */
+.step-card .flow-node p {
+  font-size: 13.5px;
+  line-height: 1.5;
+  white-space: normal;
+}
+
+/* 각주·힌트·완료 토글 크기(13px) 통일 */
+.step-card .prompt-note,
+.step-card .code-note,
+.step-card .think-privacy-note,
+.step-card .check-toggle,
+.step-card .ref-summary {
+  font-size: var(--text-caption);
+  line-height: 1.55;
+}
+
+/* 한글 문장 속 인라인 코드 크기 비율(0.9em)을 본문과 조화롭게 통일 */
+.step-card p code,
+.step-card li code,
+.step-card h2 code,
+.step-card span code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+/* STEP 카드 내부 목록·안내 간격 균일화 */
+.step-card .instruction-list {
+  gap: 11px;
+}
+
+.step-card .think-question {
+  font-size: clamp(17px, 2vw, 18.5px);
+  line-height: 1.48;
+}
+
+/* ==========================================================================
+   23. STEP 1 미니멀 UI 개편 (구분선 리스트 · 연결형 타임라인 · 클릭형 용어 알약)
+   ========================================================================== */
+
+/* 1) 깃허브 3가지 역할: 무거운 박스 대신 여백과 얇은 구분선으로 정리한 미니멀 리스트 */
+.metaphor-list {
+  list-style: none;
+  margin: 12px 0 28px;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.metaphor-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.metaphor-badge-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  border: 1px solid rgba(94, 114, 235, 0.22);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.metaphor-row-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.metaphor-row-title {
+  font-size: var(--text-card-title);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.metaphor-row-desc {
+  margin: 0;
+  font-size: var(--text-body-sm);
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* 2) 자동 배포 3단계 흐름: 하나의 연결된 가로 타임라인 스텝퍼 */
+.flow-stepper {
+  margin: 14px 0 28px;
+  padding: 24px 20px;
+  border-radius: 20px;
+  background: var(--gemini-soft-bg);
+  border: 1px solid rgba(94, 114, 235, 0.2);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  position: relative;
+}
+
+.flow-step-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 0 8px;
+  cursor: pointer;
+}
+
+/* 단계 사이를 이어주는 연결선 (마지막 단계 제외) */
+.flow-step-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: calc(50% + 26px);
+  width: calc(100% - 36px);
+  height: 2px;
+  background: linear-gradient(90deg, rgba(66, 133, 244, 0.45), rgba(155, 114, 203, 0.45));
+  pointer-events: none;
+}
+
+.flow-step-num {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid rgba(94, 114, 235, 0.35);
+  color: var(--primary);
+  font-size: 16px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 4px 12px rgba(66, 133, 244, 0.12);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* 1·2·3 어느 단계든 마우스를 올리면 그라데이션으로 부드럽게 강조됩니다. */
+.flow-step-item:hover .flow-step-num {
+  background: var(--gemini-gradient);
+  border-color: transparent;
+  color: #ffffff;
+  transform: scale(1.1);
+  box-shadow: 0 6px 18px rgba(94, 114, 235, 0.38);
+}
+
+.flow-step-item:hover h4 {
+  background: var(--gemini-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.flow-step-item h4 {
+  margin: 2px 0 0;
+  font-size: var(--text-card-title);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.flow-step-item p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* 3) 초보 용어 사전: 클릭형 알약(Chip) + 단일 설명 패널 */
+.glossary-interactive {
+  margin-top: 12px;
+}
+
+.glossary-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.glossary-chip {
+  padding: 8px 15px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.glossary-chip:hover {
+  transform: translateY(-1px);
+  color: var(--text);
+  border-color: var(--gemini-indigo);
+}
+
+.glossary-chip.active {
+  background: var(--gemini-gradient);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 3px 12px rgba(94, 114, 235, 0.28);
+}
+
+.glossary-detail-box {
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: fadeSlideIn 0.2s ease;
+}
+
+.glossary-detail-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.glossary-detail-term {
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.glossary-detail-en {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.glossary-detail-desc {
+  margin: 0;
+  font-size: var(--text-body);
+  color: var(--text);
+  line-height: 1.65;
+}
+
+@media (max-width: 720px) {
+  .flow-stepper {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 20px 18px;
+  }
+
+  .flow-step-item {
+    flex-direction: row;
+    text-align: left;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 0;
+  }
+
+  .flow-step-item:not(:last-child)::after {
+    display: none;
+  }
+
+  .flow-step-num {
+    flex-shrink: 0;
+  }
+}
+
+/* ==========================================================================
+   24. STEP 2 미니멀 2탭 구조 리뉴얼 (깔끔한 화이트 O/X 카드 + 안전 서약 탭)
+   ========================================================================== */
+
+.step-card-privacy {
+  border-color: var(--border);
+}
+
+.step-card-privacy .privacy-hero-alert {
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: rgba(220, 38, 38, 0.05);
+  border: 1px solid rgba(220, 38, 38, 0.18);
+  border-left: 4px solid #dc2626;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+
+html[data-theme="dark"] .step-card-privacy .privacy-hero-alert {
+  background: rgba(248, 113, 113, 0.08);
+  border-color: rgba(248, 113, 113, 0.24);
+  border-left-color: #f87171;
+  color: var(--text);
+}
+
+.step-card-privacy .privacy-hero-alert > strong {
+  color: #dc2626;
+  font-size: 15.5px;
+  margin-bottom: 4px;
+}
+
+html[data-theme="dark"] .step-card-privacy .privacy-hero-alert > strong {
+  color: #fca5a5;
+}
+
+.step-card-privacy .privacy-hero-alert p {
+  color: var(--text-muted);
+  font-size: var(--text-body-sm);
+  line-height: 1.65;
+}
+
+.step-card-privacy .privacy-hero-alert p strong {
+  color: var(--text);
+}
+
+/* 깔끔한 화이트 톤 금지(Red) / 안전(Green) 2단 비교 카드 */
+.step-card-privacy .zone-grid {
+  margin-top: 4px;
+  margin-bottom: 0;
+}
+
+.step-card-privacy .zone-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+  color: var(--text);
+}
+
+.step-card-privacy .zone-card-red {
+  border-top: 3.5px solid #ef4444;
+}
+
+.step-card-privacy .zone-card-red h3 {
+  color: #dc2626;
+}
+
+html[data-theme="dark"] .step-card-privacy .zone-card-red h3 {
+  color: #fca5a5;
+}
+
+.step-card-privacy .zone-card-green {
+  border-top: 3.5px solid #10b981;
+}
+
+.step-card-privacy .zone-card-green h3 {
+  color: #059669;
+}
+
+html[data-theme="dark"] .step-card-privacy .zone-card-green h3 {
+  color: #6ee7b7;
+}
+
+.zone-clean-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0 !important;
+}
+
+.zone-clean-list li {
+  padding: 11px 0;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--text-body-sm) !important;
+  line-height: 1.5 !important;
+}
+
+.zone-clean-list li strong {
+  font-size: 14.5px;
+  color: var(--text);
+}
+
+.zone-clean-list li span {
+  color: var(--text-muted);
+}
+
+/* 탭 버튼 안 진행률 미니 배지 */
+.tab-mini-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tab-btn.active .tab-mini-badge {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.tab-mini-badge.is-complete,
+.tab-btn.active .tab-mini-badge.is-complete {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+/* 안전 서약 체크리스트 및 하단 1줄 현장 팁 */
+.step-card-privacy .safety-checklist-box {
+  margin-top: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 20px;
+}
+
+.safety-inline-tip {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-alt);
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.safety-inline-tip strong {
+  color: var(--text);
+}
+
+/* ==========================================================================
+   25. 전 STEP 텍스트박스 간격 · 내부 줄간격 · 폰트 색상 완전 일관화
+   ========================================================================== */
+
+/* 1) 모든 STEP 내부 박스·섹션 간 수직 간격(20px) 및 모서리(16px) 통일 */
+.step-card .step-desc {
+  margin: 0 0 var(--space-box-gap);
+  color: var(--text-muted);
+  line-height: var(--lh-body);
+}
+
+.step-card .sub-heading {
+  margin: 28px 0 12px;
+  color: var(--text);
+  line-height: var(--lh-heading);
+}
+
+.step-card .think-grid,
+.step-card .zone-grid,
+.step-card .safety-checklist,
+.step-card .faq-list {
+  gap: 16px;
+}
+
+.step-card .think-grid {
+  margin: 0 0 var(--space-box-gap);
+}
+
+.step-card .promise-banner,
+.step-card .privacy-hero-alert,
+.step-card .prompt-card,
+.step-card .code-card,
+.step-card .callout-tip,
+.step-card .callout-warning,
+.step-card .result-banner,
+.step-card .celebration-box,
+.step-card .ref-details,
+.step-card .tab-group {
+  margin-top: var(--space-box-gap);
+  margin-bottom: var(--space-box-gap);
+  border-radius: var(--radius-inner);
+}
+
+.step-card .tab-panel > :first-child {
+  margin-top: 0;
+}
+
+.step-card .tab-panel > :last-child {
+  margin-bottom: 0;
+}
+
+.step-card > :last-child {
+  margin-bottom: 0;
+}
+
+.step-card .instruction-list {
+  margin: 0 0 var(--space-box-gap);
+  gap: 10px;
+}
+
+/* 2) 텍스트박스 내부 패딩과 줄간격(1.7 / 1.6) 통일 */
+.step-card .think-card,
+.step-card .promise-banner,
+.step-card .privacy-hero-alert,
+.step-card .zone-card,
+.step-card .safety-checklist-box,
+.step-card .callout-tip,
+.step-card .callout-warning,
+.step-card .glossary-detail-box,
+.step-card .result-banner,
+.step-card .celebration-box {
+  padding: var(--space-box-pad);
+}
+
+.step-card .prompt-body,
+.step-card .code-card pre,
+.step-card .think-memo-textarea {
+  padding: 16px 20px;
+  line-height: var(--lh-body);
+}
+
+.step-card .think-answer,
+.step-card .faq-item {
+  padding: 18px 20px;
+  border-radius: var(--radius-inner);
+}
+
+.step-card .think-answer-list {
+  gap: 12px;
+  line-height: var(--lh-body);
+}
+
+.step-card .safety-check-item {
+  padding: 14px 16px;
+  border-radius: 12px;
+  line-height: var(--lh-body);
+}
+
+/* 3) 폰트 색상 3단 위계 완전 통일
+   - 1차(제목·핵심 본문·입력 텍스트): var(--text)
+   - 2차(보조 설명·각주·메타 정보): var(--text-muted)
+   - 3차(강조·상태): var(--primary) / 경고(#dc2626) / 안전(#059669) */
+.step-card h2,
+.step-card h3,
+.step-card h4,
+.step-card .think-question,
+.step-card .metaphor-row-title,
+.step-card .glossary-detail-term,
+.step-card .instruction-list,
+.step-card .prompt-body,
+.step-card .think-answer-list,
+.step-card .think-memo-textarea,
+.step-card .safety-check-item,
+.step-card .glossary-detail-desc,
+.step-card .faq-item summary,
+.step-card .promise-banner > div > strong,
+.step-card .promise-banner p,
+.step-card .callout-tip,
+.step-card .callout-tip strong {
+  color: var(--text);
+}
+
+.step-card .metaphor-row-desc,
+.step-card .flow-step-item p,
+.step-card .zone-clean-list li span,
+.step-card .faq-item p,
+.step-card .prompt-note,
+.step-card .code-note,
+.step-card .think-privacy-note,
+.step-card .think-lock-box,
+.step-card .safety-inline-tip,
+.step-card .ref-summary,
+.step-card .ref-body > p {
+  color: var(--text-muted);
+  line-height: var(--lh-sub);
+}
+
+/* 카드 내 본문 강조(strong)는 일관되게 선명한 기본 잉크색 유지 */
+.step-card .step-desc strong,
+.step-card .instruction-list strong,
+.step-card .promise-banner p strong,
+.step-card .privacy-hero-alert p strong,
+.step-card .safety-check-item strong,
+.step-card .safety-inline-tip strong,
+.step-card .faq-item p strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* 금지(Red) / 안전(Green) 포인트 컬러만 의미 구분용으로 유지 */
+.step-card .privacy-hero-alert > strong,
+.step-card .zone-card-red h3 {
+  color: #dc2626;
+}
+
+html[data-theme="dark"] .step-card .privacy-hero-alert > strong,
+html[data-theme="dark"] .step-card .zone-card-red h3 {
+  color: #fca5a5;
+}
+
+.step-card .zone-card-green h3 {
+  color: #059669;
+}
+
+html[data-theme="dark"] .step-card .zone-card-green h3 {
+  color: #6ee7b7;
+}
+
+/* ==========================================================================
+   26. 상단 헤더 UI 가독성 및 버튼 규격 통일 최적화
+   ========================================================================== */
+
+.header-controls {
+  gap: 14px;
+}
+
+.header-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--border-strong);
+  flex-shrink: 0;
+}
+
+.header-action-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.progress-summary {
+  width: 140px;
+}
+
+.progress-text {
+  gap: 5px;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.progress-text strong {
+  font-size: 12.5px;
+}
+
+/* 헤더 내 모든 액션 버튼의 높이(34px)·글씨 크기(13px)·굵기(600) 완전 통일 */
+.site-header .btn-thoughts-link,
+.site-header .btn-back-home,
+.site-header .btn-settings {
+  height: 34px;
+  padding: 0 13px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  box-shadow: none;
+}
+
+.site-header .btn-thoughts-link {
+  border: 1px solid rgba(94, 114, 235, 0.35);
+  background: var(--gemini-soft-bg);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.site-header .btn-thoughts-link:hover {
+  border-color: var(--gemini-indigo);
+  background: var(--primary-soft);
+  box-shadow: 0 3px 10px rgba(94, 114, 235, 0.16);
+}
+
+.site-header .btn-back-home,
+.site-header .btn-settings {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.site-header .btn-back-home:hover,
+.site-header .btn-settings:hover {
+  border-color: var(--gemini-indigo);
+  box-shadow: 0 3px 10px rgba(94, 114, 235, 0.14);
+}
+
+@media (max-width: 760px) {
+  .header-divider {
+    display: none;
+  }
+
+  .header-controls {
+    gap: 8px;
+  }
+
+  .header-action-group {
+    gap: 6px;
+  }
+
+  .site-header .btn-thoughts-link,
+  .site-header .btn-back-home,
+  .site-header .btn-settings {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+}
+
+/* ==========================================================================
+   27. 모든 브라우저 · 확대/축소(Zoom) · 태블릿 · 모바일 유동 반응형 최적화
+   ========================================================================== */
+
+/* 모든 플렉스·그리드 자식이 컨테이너 폭을 뚫고 넘치지 않도록 안전장치 적용 */
+.step-card,
+.step-card > *,
+.think-card,
+.zone-card,
+.prompt-card,
+.code-card,
+.result-banner,
+.result-banner > div,
+.preview-bar,
+.step-title-group,
+.metaphor-row-body,
+.flow-step-item > div,
+.thought-note-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* 복사 창 헤더·탭·결과 배너가 좁은 화면이나 확대 시 자연스럽게 줄바꿈되도록 허용 */
+.prompt-card-head,
+.code-card-head,
+.tabs,
+.preview-bar,
+.result-banner,
+.think-submit-row,
+.safety-checklist-head {
+  flex-wrap: wrap;
+}
+
+.prompt-pill,
+.code-lang {
+  min-width: 0;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.tab-btn {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.35;
+}
+
+/* 인라인 코드나 긴 주소가 모바일에서 가로 스크롤을 만들지 않도록 보호 */
+.step-card p code,
+.step-card li code,
+.preview-url,
+.result-banner p {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* 설정 드로어: 확대(200%)·모바일에서도 화면 안에 온전히 표시 */
+.settings-drawer {
+  width: min(100vw, 420px);
+  max-width: 100vw;
+  height: 100dvh;
+}
+
+/* 중간 화면 / 브라우저 125~150% 확대 구간 (<= 960px) */
+@media (max-width: 960px) {
+  .progress-summary {
+    width: clamp(98px, 15vw, 132px);
+  }
+
+  .header-controls {
+    gap: 10px;
+  }
+
+  .site-header .btn-thoughts-link,
+  .site-header .btn-back-home,
+  .site-header .btn-settings {
+    padding: 0 11px;
+    font-size: 12.5px;
+  }
+}
+
+/* 태블릿 / 브라우저 175~200% 확대 / 모바일 구간 (<= 780px) */
+@media (max-width: 780px) {
+  /* 헤더가 2줄로 유동 배치되어 어떤 버튼도 잘리거나 겹치지 않습니다. */
+  .site-header {
+    height: auto;
+    min-height: 65px;
+  }
+
+  .header-inner {
+    height: auto;
+    min-height: 64px;
+    padding: 10px var(--page-pad-x);
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+
+  .brand {
+    flex: 1 1 100%;
+    height: auto;
+    min-height: 30px;
+  }
+
+  .header-controls {
+    flex: 1 1 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .header-divider {
+    display: none;
+  }
+
+  .progress-summary {
+    flex: 1 1 120px;
+    max-width: 190px;
+  }
+
+  .header-action-group {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  /* 2줄 헤더 높이에 맞춰 본문 상단 여백 자동 확보 */
+  body {
+    padding-top: 106px;
+  }
+
+  .store-hero {
+    padding: 24px var(--page-pad-x) 12px;
+  }
+
+  .step-dots-bar {
+    border-radius: 20px;
+    padding: 12px 16px;
+    gap: 10px;
+  }
+
+  .step-dots {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .step-card {
+    padding: 22px 18px;
+    border-radius: 20px;
+  }
+
+  .step-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+/* 초소형 모바일 / 브라우저 200%+ 확대 구간 (<= 480px) */
+@media (max-width: 480px) {
+  body {
+    padding-top: 118px;
+  }
+
+  .brand-name {
+    font-size: 14px;
+  }
+
+  .step-card {
+    padding: 18px 14px;
+    border-radius: 18px;
+  }
+
+  .step-card .think-card,
+  .step-card .promise-banner,
+  .step-card .privacy-hero-alert,
+  .step-card .zone-card,
+  .step-card .safety-checklist-box,
+  .step-card .callout-tip,
+  .step-card .callout-warning,
+  .step-card .glossary-detail-box,
+  .step-card .result-banner,
+  .step-card .celebration-box {
+    padding: 16px;
+  }
+
+  .prompt-card-head,
+  .code-card-head {
+    padding: 12px 14px;
+  }
+
+  .step-card .prompt-body,
+  .step-card .code-card pre,
+  .step-card .think-memo-textarea {
+    padding: 14px;
+  }
+
+  .step-pager {
+    gap: 8px;
+  }
+
+  .step-pager .btn-pager {
+    flex: 1 1 calc(50% - 8px);
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .pager-indicator {
+    order: -1;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 2px;
+  }
+
+  .think-submit-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .think-submit-actions {
+    justify-content: flex-end;
+  }
+
+  .btn-submit-memo {
+    width: 100%;
   }
 }

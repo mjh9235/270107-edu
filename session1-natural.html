@@ -35,16 +35,7 @@
     </div>
 
     <div class="drawer-body">
-      <!-- 1) 운영체제 선택 (접이식 참고 명령어 및 단축키 안내용) -->
-      <div class="drawer-section">
-        <span class="drawer-label">사용 중인 컴퓨터 (참고 안내용)</span>
-        <div class="segmented segmented-full" role="group" aria-label="운영체제 선택">
-          <button type="button" class="seg-btn active" data-os-switch="windows">🪟 Windows</button>
-          <button type="button" class="seg-btn" data-os-switch="macos">🍎 macOS</button>
-        </div>
-      </div>
-
-      <!-- 2) 보기 방식 선택 -->
+      <!-- 1) 보기 방식 선택 -->
       <div class="drawer-section">
         <span class="drawer-label">보기 방식</span>
         <div class="segmented segmented-full" role="group" aria-label="보기 방식 선택">
@@ -53,7 +44,7 @@
         </div>
       </div>
 
-      <!-- 3) 내 정보 맞춤 설정 -->
+      <!-- 2) 내 정보 맞춤 설정 -->
       <div class="drawer-section">
         <span class="drawer-label">내 깃허브 정보 맞춤 설정</span>
         <p class="security-note">🔒 내 브라우저에만 임시 저장됩니다. 비밀번호·API 키·학생 정보는 절대 입력하지 마세요.</p>
@@ -720,10 +711,10 @@
       <details class="ref-details">
         <summary class="ref-summary">참고용: 터미널에서 깃 설치·작성자 등록 명령어 보기</summary>
         <div class="ref-body">
-          <p>깃허브 데스크톱을 쓰면 대부분 자동 처리되지만, 컴퓨터에 깃이 없거나 수동 등록이 필요할 때 참고하세요. (설정에서 고른 OS에 맞춰 표시됩니다.)</p>
+          <p>깃허브 데스크톱을 쓰면 대부분 자동 처리되지만, 컴퓨터에 깃이 없거나 수동 등록이 필요할 때 참고하세요.</p>
           <div class="code-card">
             <div class="code-card-head">
-              <span class="code-lang" id="refGitInstallLabel">Windows PowerShell · 깃 설치</span>
+              <span class="code-lang" id="refGitInstallLabel">터미널 · 깃 설치 (Windows · macOS)</span>
               <button type="button" class="btn btn-copy" data-copy-target="refGitInstall">복사</button>
             </div>
             <pre><code id="refGitInstall"></code></pre>
@@ -953,6 +944,6 @@
   <script src="firebase-config.js?v=20261224-2"></script>
 
   <!-- 자연어 전용 연수 페이지 상호작용 스크립트 -->
-  <script src="session1-natural.js?v=20261224-8"></script>
+  <script src="session1-natural.js?v=20261224-9"></script>
 </body>
 </html>

@@ -45,22 +45,14 @@ const DEFAULT_PROFILE = {
   gitEmail: "example@gmail.com"
 };
 
-// 4. OS별 참고 안내 사전 (접이식 참고 명령어 및 강력 새로고침 단축키에만 사용)
-const OS_REF = {
-  windows: {
-    installLabel: "Windows PowerShell · 깃 설치 (참고용)",
-    installCmd: "winget install --id Git.Git -e --source winget",
-    configLabel: "Windows PowerShell · 작성자 정보 등록 (참고용)",
-    refreshKey: "Ctrl + F5",
-    faqRefreshHtml: "<code>Ctrl + Shift + R</code> 또는 <code>Ctrl + F5</code>"
-  },
-  macos: {
-    installLabel: "macOS 터미널 · 깃 설치 (참고용)",
-    installCmd: "xcode-select --install",
-    configLabel: "macOS 터미널 · 작성자 정보 등록 (참고용)",
-    refreshKey: "Cmd + Shift + R",
-    faqRefreshHtml: "<code>Cmd + Shift + R</code>"
-  }
+// 4. 공통 참고 안내 사전 (Windows · macOS 구분 없이 함께 안내)
+const COMMON_REF = {
+  installLabel: "터미널 · 깃 설치 (Windows · macOS 참고용)",
+  installCmd:
+    "# Windows (PowerShell)\nwinget install --id Git.Git -e --source winget\n\n# macOS (터미널)\nxcode-select --install",
+  configLabel: "터미널 · 작성자 정보 등록 (Windows · macOS 공통)",
+  refreshKey: "Ctrl + F5 (Windows) / Cmd + Shift + R (macOS)",
+  faqRefreshHtml: "<code>Ctrl + Shift + R</code> (Windows) 또는 <code>Cmd + Shift + R</code> (macOS)"
 };
 
 // 5. 접이식 참고용 GEMINI.md 표준 전문 (개인정보 보호 최우선 + 자연어 초보 교사용)
@@ -300,24 +292,13 @@ function closeSettingsDrawer() {
   document.body.classList.remove("modal-open");
 }
 
-// 15. OS 전환 (접이식 참고 명령어 및 단축키 갱신)
-function applyOs(osKey) {
-  const safeOs = osKey === "macos" ? "macos" : "windows";
-  state.os = safeOs;
-  writeStorage(STORAGE_KEYS.os, safeOs);
-
-  document.querySelectorAll("[data-os-switch]").forEach((btn) => {
-    const active = btn.getAttribute("data-os-switch") === safeOs;
-    btn.classList.toggle("active", active);
-    btn.setAttribute("aria-pressed", String(active));
-  });
-
-  const ref = OS_REF[safeOs];
-  if (el.refGitInstallLabel) el.refGitInstallLabel.textContent = ref.installLabel;
-  if (el.refGitInstall) el.refGitInstall.textContent = ref.installCmd;
-  if (el.refGitConfigLabel) el.refGitConfigLabel.textContent = ref.configLabel;
-  if (el.step7RefreshKey) el.step7RefreshKey.textContent = ref.refreshKey;
-  if (el.faqRefreshKey) el.faqRefreshKey.innerHTML = ref.faqRefreshHtml;
+// 15. 공통 참고 명령어 및 단축키 적용 (Windows · macOS 함께 표시)
+function applyCommonRef() {
+  if (el.refGitInstallLabel) el.refGitInstallLabel.textContent = COMMON_REF.installLabel;
+  if (el.refGitInstall) el.refGitInstall.textContent = COMMON_REF.installCmd;
+  if (el.refGitConfigLabel) el.refGitConfigLabel.textContent = COMMON_REF.configLabel;
+  if (el.step7RefreshKey) el.step7RefreshKey.textContent = COMMON_REF.refreshKey;
+  if (el.faqRefreshKey) el.faqRefreshKey.innerHTML = COMMON_REF.faqRefreshHtml;
 }
 
 // 16. 내 GitHub 정보에 맞춰 자연어 프롬프트·주소·참고 코드 실시간 업데이트
@@ -768,9 +749,9 @@ function init() {
   if (el.gitignoreContent) el.gitignoreContent.textContent = GITIGNORE_TEXT;
   if (el.deployYmlContent) el.deployYmlContent.textContent = DEPLOY_YML_TEXT;
 
-  // 저장된 테마·OS·보기 방식 복원
+  // 저장된 테마·보기 방식 복원 및 공통 참고 안내 적용
   applyTheme(readStorage(STORAGE_KEYS.theme, "light"));
-  applyOs(readStorage(STORAGE_KEYS.os, "windows"));
+  applyCommonRef();
 
   // 저장된 프로필 복원
   const savedProfile = readStorage(STORAGE_KEYS.profile, {});
@@ -822,14 +803,10 @@ function init() {
     if (event.key === "Escape") closeSettingsDrawer();
   });
 
-  // 이벤트 연결: 테마 / OS / 보기 방식 전환
+  // 이벤트 연결: 테마 / 보기 방식 전환
   el.themeToggle?.addEventListener("click", () => {
     const cur = document.documentElement.getAttribute("data-theme");
     applyTheme(cur === "dark" ? "light" : "dark");
-  });
-
-  document.querySelectorAll("[data-os-switch]").forEach((btn) => {
-    btn.addEventListener("click", () => applyOs(btn.getAttribute("data-os-switch")));
   });
 
   document.querySelectorAll("[data-view-switch]").forEach((btn) => {

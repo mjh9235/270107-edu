@@ -54,6 +54,15 @@
 
   --font-sans: "Google Sans", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "Google Sans Code", "Cascadia Mono", "Consolas", monospace;
+
+  /* 모든 STEP에서 일관된 타이포그래피 위계를 유지하기 위한 공통 글꼴 크기 토큰 */
+  --text-step-title: clamp(21px, 2.5vw, 24px);
+  --text-sub-title: 17.5px;
+  --text-card-title: 16px;
+  --text-body: 15px;
+  --text-body-sm: 14px;
+  --text-caption: 13px;
+  --text-badge: 12px;
 }
 
 /* 다크 모드 토큰 (Apple Dark + Gemini 네온 글로우) */
@@ -2724,4 +2733,112 @@ html[data-theme="dark"] .thought-q-badge.is-antigravity {
     padding: 0 11px;
     font-size: 12px;
   }
+}
+
+/* ==========================================================================
+   22. 전 STEP 폰트(Google Sans) 및 타이포그래피·UI/UX 일관성 최적화
+   ========================================================================== */
+
+/* 입력창 안내 문구(placeholder)까지 예외 없이 Google Sans 통일 */
+input::placeholder,
+textarea::placeholder {
+  font-family: var(--font-sans);
+}
+
+/* 모든 STEP 카드 공통 위계: 배지(12px) → 제목(21~24px) → 소제목(17.5px) → 본문(15px) → 보조(14px) */
+.step-card {
+  font-family: var(--font-sans);
+}
+
+.step-card .step-badge,
+.step-card .think-tag,
+.step-card .think-submit-badge,
+.step-card .safety-badge-status {
+  font-size: var(--text-badge);
+  padding: 5px 12px;
+  line-height: 1.25;
+}
+
+.step-card .step-title-group h2 {
+  font-size: var(--text-step-title);
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+
+.step-card .sub-heading {
+  margin: 28px 0 12px;
+  font-size: var(--text-sub-title);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+.step-card .flow-node h3,
+.step-card .metaphor-card h3,
+.step-card .zone-card h3,
+.step-card .safety-checklist-head h3 {
+  font-size: var(--text-card-title);
+  line-height: 1.4;
+}
+
+/* 모든 STEP 핵심 본문·목록·프롬프트·경고·체크리스트 크기(15px) 및 줄간격(1.7) 통일 */
+.step-card .step-desc,
+.step-card .instruction-list,
+.step-card .prompt-body,
+.step-card .think-answer-list,
+.step-card .privacy-hero-alert,
+.step-card .zone-card ul,
+.step-card .safety-check-item,
+.step-card .promise-banner p,
+.step-card .callout-tip,
+.step-card .callout-warning,
+.step-card .faq-item summary {
+  font-size: var(--text-body);
+  line-height: 1.7;
+}
+
+/* 서브 카드 설명·용어 사전·메모 입력·FAQ 답변 크기(14px) 통일 */
+.step-card .step-desc-sm,
+.step-card .metaphor-card p,
+.step-card .glossary-item,
+.step-card .faq-item p,
+.step-card .think-memo-textarea {
+  font-size: var(--text-body-sm);
+  line-height: 1.65;
+}
+
+/* 3단계 흐름도 보조 설명도 잘리지 않고 읽기 편하게 최적화 */
+.step-card .flow-node p {
+  font-size: 13.5px;
+  line-height: 1.5;
+  white-space: normal;
+}
+
+/* 각주·힌트·완료 토글 크기(13px) 통일 */
+.step-card .prompt-note,
+.step-card .code-note,
+.step-card .think-privacy-note,
+.step-card .check-toggle,
+.step-card .ref-summary {
+  font-size: var(--text-caption);
+  line-height: 1.55;
+}
+
+/* 한글 문장 속 인라인 코드 크기 비율(0.9em)을 본문과 조화롭게 통일 */
+.step-card p code,
+.step-card li code,
+.step-card h2 code,
+.step-card span code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+/* STEP 카드 내부 목록·안내 간격 균일화 */
+.step-card .instruction-list {
+  gap: 11px;
+}
+
+.step-card .think-question {
+  font-size: clamp(17px, 2vw, 18.5px);
+  line-height: 1.48;
 }

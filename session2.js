@@ -263,6 +263,10 @@ function goToStep(stepKey, shouldScroll = true) {
   if (!STEP_ORDER.includes(stepKey)) return;
   state.currentStep = stepKey;
   writeStorage(STORAGE_KEYS.currentStep, stepKey);
+  // FAQ로 진입할 때마다 이전 열림 상태를 초기화해 항상 모든 질문이 닫힌 상태로 시작합니다.
+  if (stepKey === "faq") {
+    document.querySelectorAll("#faq .faq-item[open]").forEach((item) => item.removeAttribute("open"));
+  }
   renderStepVisibility();
 
   if (shouldScroll) {

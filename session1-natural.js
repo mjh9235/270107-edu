@@ -482,12 +482,19 @@ function updateSafetyChecklistUI() {
     input.closest(".safety-check-item")?.classList.toggle("checked", input.checked);
   });
 
+  const allDone = checkedCount === total && total > 0;
   if (el.safetyBadgeStatus) {
-    const allDone = checkedCount === total && total > 0;
     el.safetyBadgeStatus.classList.toggle("is-complete", allDone);
     el.safetyBadgeStatus.textContent = allDone
       ? "🛡️ 개인정보·보안 수칙 확인 완료!"
       : `${checkedCount} / ${total} 확인됨`;
+  }
+
+  // 탭 버튼 옆 미니 진행 배지(0/4 → ✓)도 함께 동기화합니다.
+  const tabBadge = document.getElementById("safetyTabBadge");
+  if (tabBadge) {
+    tabBadge.classList.toggle("is-complete", allDone);
+    tabBadge.textContent = allDone ? "✓ 완료" : `${checkedCount}/${total}`;
   }
 
   writeStorage(STORAGE_KEYS.safetyChecks, saved);

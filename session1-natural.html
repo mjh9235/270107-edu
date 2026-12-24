@@ -16,7 +16,7 @@
     href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Google+Sans+Code:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261224-8" />
+  <link rel="stylesheet" href="styles.css?v=20261224-9" />
 </head>
 <body>
   <!-- 통합 설정 드로어 (운영체제 · 보기 방식 · 내 정보 맞춤 설정 · 테마 · 초기화) -->
@@ -413,70 +413,103 @@
       </div>
 
       <div class="privacy-hero-alert" role="alert">
-        <strong>🚨 가장 중요한 원칙: 무료 GitHub Pages(Public)는 ‘전 세계 공개 광장’입니다!</strong>
+        <strong>🚨 무료 GitHub Pages(Public)는 ‘전 세계 공개 광장’입니다.</strong>
         <p style="margin: 0;">
-          학교 교무실 폴더나 비공개 드라이브가 아닙니다. <strong>Public 저장소</strong>에 올린 파일은 검색 엔진과 전 세계 누구나 볼 수 있으며,
-          <strong>나중에 파일을 지워도 과거 수정 기록(커밋 히스토리)에 그대로 남아 있을 수 있습니다.</strong>
-          따라서 학생 개인정보와 비밀번호는 <strong>애초에 폴더 안에 넣지도, 올리지도 않는 것</strong>이 철칙입니다.
+          한 번 올린 파일은 지워도 과거 기록에 남을 수 있으니, 개인정보와 비밀번호는 <strong>애초에 폴더에 넣지 않는 것</strong>이 철칙입니다.
         </p>
       </div>
 
-      <!-- 절대 금지(Red) vs 안전 가능(Green) 비교 -->
-      <div class="zone-grid">
-        <div class="zone-card zone-card-red">
-          <h3>🚫 절대 올리면 안 되는 자료 (Red Zone)</h3>
-          <ul>
-            <li><strong>학생 개인정보</strong>: 실명, 학번, 반·번호, 생년월일, 전화번호, 주소</li>
-            <li><strong>학생 사진·영상</strong>: 얼굴이 식별되는 활동 사진, 과제물 원본 이미지</li>
-            <li><strong>평가·생활 기록</strong>: 성적표, 수행평가 점수, 생활기록부·상담 일지 초안</li>
-            <li><strong>학교 내부 자료</strong>: 학부모 연락처, 비상연락망, 비공개 공문서·회의록</li>
-            <li><strong>비밀 키·계정 정보</strong>: API 키, 비밀번호, <code>.env</code> 파일, DB 접속 키</li>
-          </ul>
+      <!-- STEP 2 미니멀 2탭 구조 (1. 금지 vs 안전 / 2. 실습 전 안전 서약) -->
+      <div class="tab-group">
+        <div class="tabs" role="tablist" aria-label="개인정보 보호 가이드 탭">
+          <button type="button" class="tab-btn active" data-tab-target="tab-privacy-zones" role="tab" aria-selected="true">
+            🚫 금지 vs ✅ 안전
+          </button>
+          <button type="button" class="tab-btn" data-tab-target="tab-privacy-pledge" role="tab" aria-selected="false">
+            🛡️ 실습 전 안전 서약 <span class="tab-mini-badge" id="safetyTabBadge">0/4</span>
+          </button>
         </div>
 
-        <div class="zone-card zone-card-green">
-          <h3>✅ 안전하게 올려도 되는 자료 (Green Zone)</h3>
-          <ul>
-            <li><strong>수업 도구 틀(앱)</strong>: 수업 타이머, 모둠 뽑기, 스톱워치, 활동 안내판</li>
-            <li><strong>가명·가상 예시 데이터</strong>: “학생 A”, “1번~25번”, “김철수(예시)” 같은 가짜 데이터</li>
-            <li><strong>공개 가능한 수업 콘텐츠</strong>: 교과 개념 정리, 퀴즈 문제, 공개 학습지 양식</li>
-            <li><strong>저작권이 안전한 리소스</strong>: 직접 그린 그림, 무료 아이콘·이모지, 공식 로고</li>
-            <li><strong>실습용 샘플 페이지</strong>: 오늘 연수에서 만들 ‘우리 반 수업 알림판’ 등</li>
-          </ul>
+        <!-- 탭 1: 금지 vs 안전 (핵심 키워드 한 줄 압축) -->
+        <div class="tab-panel active" id="tab-privacy-zones" role="tabpanel">
+          <div class="zone-grid">
+            <div class="zone-card zone-card-red">
+              <h3>🚫 절대 올리면 안 되는 것</h3>
+              <ul class="zone-clean-list">
+                <li>
+                  <strong>학생 개인정보</strong>
+                  <span>실명 · 학번 · 반/번호 · 연락처</span>
+                </li>
+                <li>
+                  <strong>사진 · 평가 기록</strong>
+                  <span>얼굴 사진 · 성적 · 생기부 초안</span>
+                </li>
+                <li>
+                  <strong>학교 내부 자료</strong>
+                  <span>학부모 연락망 · 비공개 공문</span>
+                </li>
+                <li>
+                  <strong>비밀 키 · 계정</strong>
+                  <span>API 키 · 비밀번호 · <code>.env</code> 파일</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="zone-card zone-card-green">
+              <h3>✅ 안전하게 올려도 되는 것</h3>
+              <ul class="zone-clean-list">
+                <li>
+                  <strong>수업 도구 틀(앱)</strong>
+                  <span>타이머 · 번호 뽑기 · 활동 알림판</span>
+                </li>
+                <li>
+                  <strong>가명 · 번호 예시</strong>
+                  <span>“학생 A” · “1~25번” 더미 데이터</span>
+                </li>
+                <li>
+                  <strong>공개 수업 자료</strong>
+                  <span>교과 개념 정리 · 퀴즈 · 공개 학습지</span>
+                </li>
+                <li>
+                  <strong>안전한 이미지</strong>
+                  <span>직접 그린 그림 · 무료 아이콘 · 이모지</span>
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div class="callout-tip">
-        <strong>💡 현장 꿀팁: “학생 명단이 꼭 필요한 자리 배치표나 출석 체크를 만들고 싶다면?”</strong><br />
-        학생 이름을 코드 파일에 직접 적지 마세요! 대신 <strong>빈 명단 입력창</strong>만 만들어 배포한 뒤,
-        선생님이 수업할 때 화면에 잠시 붙여넣어 사용하고 브라우저를 닫으면 사라지게 만들면
-        깃허브에는 학생 이름이 단 한 글자도 올라가지 않아 100% 안전합니다.
-      </div>
+        <!-- 탭 2: 실습 전 안전 서약 체크리스트 + 하단 1줄 현장 팁 -->
+        <div class="tab-panel" id="tab-privacy-pledge" role="tabpanel">
+          <div class="safety-checklist-box">
+            <div class="safety-checklist-head">
+              <h3>🛡️ 실습 전 개인정보 안전 서약</h3>
+              <span class="safety-badge-status" id="safetyBadgeStatus">0 / 4 확인됨</span>
+            </div>
 
-      <!-- 인터랙티브 개인정보 안전 확인 체크리스트 -->
-      <div class="safety-checklist-box">
-        <div class="safety-checklist-head">
-          <h3>🛡️ 실습 전 개인정보 안전 서약 체크리스트</h3>
-          <span class="safety-badge-status" id="safetyBadgeStatus">0 / 4 확인됨</span>
-        </div>
+            <div class="safety-checklist">
+              <label class="safety-check-item">
+                <input type="checkbox" class="safety-check-input" data-safety-index="0" />
+                <span>실습 폴더에 <strong>학생의 실명·학번·사진·성적·연락처</strong>를 절대 넣지 않겠습니다.</span>
+              </label>
+              <label class="safety-check-item">
+                <input type="checkbox" class="safety-check-input" data-safety-index="1" />
+                <span>예시 데이터가 필요할 때는 반드시 <strong>번호 또는 가명(더미 데이터)</strong>만 사용하겠습니다.</span>
+              </label>
+              <label class="safety-check-item">
+                <input type="checkbox" class="safety-check-input" data-safety-index="2" />
+                <span><strong>비밀번호·API 키·<code>.env</code> 파일</strong>은 절대 코드에 적거나 올리지 않겠습니다.</span>
+              </label>
+              <label class="safety-check-item">
+                <input type="checkbox" class="safety-check-input" data-safety-index="3" />
+                <span>업로드 전 안티그래비티에게 <strong>“개인정보·민감한 파일이 없는지 검사해 줘”</strong>라고 꼭 확인하겠습니다.</span>
+              </label>
+            </div>
 
-        <div class="safety-checklist">
-          <label class="safety-check-item">
-            <input type="checkbox" class="safety-check-input" data-safety-index="0" />
-            <span>오늘 실습 폴더에는 <strong>실제 학생의 이름·학번·사진·성적·연락처</strong>를 절대 넣지 않겠습니다.</span>
-          </label>
-          <label class="safety-check-item">
-            <input type="checkbox" class="safety-check-input" data-safety-index="1" />
-            <span>예시 데이터가 필요할 때는 반드시 <strong>“1번, 2번” 또는 가명(더미 데이터)</strong>만 사용하겠습니다.</span>
-          </label>
-          <label class="safety-check-item">
-            <input type="checkbox" class="safety-check-input" data-safety-index="2" />
-            <span><strong>비밀번호·API 키·<code>.env</code> 파일</strong>은 절대 코드에 적거나 깃허브에 올리지 않겠습니다.</span>
-          </label>
-          <label class="safety-check-item">
-            <input type="checkbox" class="safety-check-input" data-safety-index="3" />
-            <span>깃허브에 올리기 전, 안티그래비티에게 <strong>“개인정보·민감한 파일이 없는지 검사해 줘”</strong>라고 꼭 확인하겠습니다.</span>
-          </label>
+            <p class="safety-inline-tip">
+              💡 <strong>명단이 필요한 앱이라면?</strong> 코드에 이름을 적지 말고, 실행 후 화면에 잠시 붙여넣어 쓰는 방식으로 만들면 100% 안전합니다.
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -915,6 +948,6 @@
   <script src="firebase-config.js?v=20261224-1"></script>
 
   <!-- 자연어 전용 연수 페이지 상호작용 스크립트 -->
-  <script src="session1-natural.js?v=20261224-4"></script>
+  <script src="session1-natural.js?v=20261224-5"></script>
 </body>
 </html>

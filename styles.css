@@ -3077,3 +3077,166 @@ textarea::placeholder {
     flex-shrink: 0;
   }
 }
+
+/* ==========================================================================
+   24. STEP 2 미니멀 2탭 구조 리뉴얼 (깔끔한 화이트 O/X 카드 + 안전 서약 탭)
+   ========================================================================== */
+
+.step-card-privacy {
+  border-color: var(--border);
+}
+
+.step-card-privacy .privacy-hero-alert {
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: rgba(220, 38, 38, 0.05);
+  border: 1px solid rgba(220, 38, 38, 0.18);
+  border-left: 4px solid #dc2626;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+
+html[data-theme="dark"] .step-card-privacy .privacy-hero-alert {
+  background: rgba(248, 113, 113, 0.08);
+  border-color: rgba(248, 113, 113, 0.24);
+  border-left-color: #f87171;
+  color: var(--text);
+}
+
+.step-card-privacy .privacy-hero-alert > strong {
+  color: #dc2626;
+  font-size: 15.5px;
+  margin-bottom: 4px;
+}
+
+html[data-theme="dark"] .step-card-privacy .privacy-hero-alert > strong {
+  color: #fca5a5;
+}
+
+.step-card-privacy .privacy-hero-alert p {
+  color: var(--text-muted);
+  font-size: var(--text-body-sm);
+  line-height: 1.65;
+}
+
+.step-card-privacy .privacy-hero-alert p strong {
+  color: var(--text);
+}
+
+/* 깔끔한 화이트 톤 금지(Red) / 안전(Green) 2단 비교 카드 */
+.step-card-privacy .zone-grid {
+  margin-top: 4px;
+  margin-bottom: 0;
+}
+
+.step-card-privacy .zone-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+  color: var(--text);
+}
+
+.step-card-privacy .zone-card-red {
+  border-top: 3.5px solid #ef4444;
+}
+
+.step-card-privacy .zone-card-red h3 {
+  color: #dc2626;
+}
+
+html[data-theme="dark"] .step-card-privacy .zone-card-red h3 {
+  color: #fca5a5;
+}
+
+.step-card-privacy .zone-card-green {
+  border-top: 3.5px solid #10b981;
+}
+
+.step-card-privacy .zone-card-green h3 {
+  color: #059669;
+}
+
+html[data-theme="dark"] .step-card-privacy .zone-card-green h3 {
+  color: #6ee7b7;
+}
+
+.zone-clean-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0 !important;
+}
+
+.zone-clean-list li {
+  padding: 11px 0;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--text-body-sm) !important;
+  line-height: 1.5 !important;
+}
+
+.zone-clean-list li strong {
+  font-size: 14.5px;
+  color: var(--text);
+}
+
+.zone-clean-list li span {
+  color: var(--text-muted);
+}
+
+/* 탭 버튼 안 진행률 미니 배지 */
+.tab-mini-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tab-btn.active .tab-mini-badge {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+.tab-mini-badge.is-complete {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.tab-btn.active .tab-mini-badge.is-complete {
+  background: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+/* 안전 서약 체크리스트 및 하단 1줄 현장 팁 */
+.step-card-privacy .safety-checklist-box {
+  margin-top: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 20px;
+}
+
+.safety-inline-tip {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-alt);
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.safety-inline-tip strong {
+  color: var(--text);
+}

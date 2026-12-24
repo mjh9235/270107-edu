@@ -63,6 +63,14 @@
   --text-body-sm: 14px;
   --text-caption: 13px;
   --text-badge: 12px;
+
+  /* 전 STEP 텍스트박스 간격·여백·줄간격 통일 토큰 */
+  --space-box-gap: 20px;
+  --space-box-pad: 20px 22px;
+  --radius-inner: 16px;
+  --lh-heading: 1.4;
+  --lh-body: 1.7;
+  --lh-sub: 1.6;
 }
 
 /* 다크 모드 토큰 (Apple Dark + Gemini 네온 글로우) */
@@ -3237,4 +3245,172 @@ html[data-theme="dark"] .step-card-privacy .zone-card-green h3 {
 
 .safety-inline-tip strong {
   color: var(--text);
+}
+
+/* ==========================================================================
+   25. 전 STEP 텍스트박스 간격 · 내부 줄간격 · 폰트 색상 완전 일관화
+   ========================================================================== */
+
+/* 1) 모든 STEP 내부 박스·섹션 간 수직 간격(20px) 및 모서리(16px) 통일 */
+.step-card .step-desc {
+  margin: 0 0 var(--space-box-gap);
+  color: var(--text-muted);
+  line-height: var(--lh-body);
+}
+
+.step-card .sub-heading {
+  margin: 28px 0 12px;
+  color: var(--text);
+  line-height: var(--lh-heading);
+}
+
+.step-card .think-grid,
+.step-card .zone-grid,
+.step-card .safety-checklist,
+.step-card .faq-list {
+  gap: 16px;
+}
+
+.step-card .think-grid {
+  margin: 0 0 var(--space-box-gap);
+}
+
+.step-card .promise-banner,
+.step-card .privacy-hero-alert,
+.step-card .prompt-card,
+.step-card .code-card,
+.step-card .callout-tip,
+.step-card .callout-warning,
+.step-card .result-banner,
+.step-card .celebration-box,
+.step-card .ref-details,
+.step-card .tab-group {
+  margin-top: var(--space-box-gap);
+  margin-bottom: var(--space-box-gap);
+  border-radius: var(--radius-inner);
+}
+
+.step-card .tab-panel > :first-child {
+  margin-top: 0;
+}
+
+.step-card .tab-panel > :last-child {
+  margin-bottom: 0;
+}
+
+.step-card > :last-child {
+  margin-bottom: 0;
+}
+
+.step-card .instruction-list {
+  margin: 0 0 var(--space-box-gap);
+  gap: 10px;
+}
+
+/* 2) 텍스트박스 내부 패딩과 줄간격(1.7 / 1.6) 통일 */
+.step-card .think-card,
+.step-card .promise-banner,
+.step-card .privacy-hero-alert,
+.step-card .zone-card,
+.step-card .safety-checklist-box,
+.step-card .callout-tip,
+.step-card .callout-warning,
+.step-card .glossary-detail-box,
+.step-card .result-banner,
+.step-card .celebration-box {
+  padding: var(--space-box-pad);
+}
+
+.step-card .prompt-body,
+.step-card .code-card pre,
+.step-card .think-memo-textarea {
+  padding: 16px 20px;
+  line-height: var(--lh-body);
+}
+
+.step-card .think-answer,
+.step-card .faq-item {
+  padding: 18px 20px;
+  border-radius: var(--radius-inner);
+}
+
+.step-card .think-answer-list {
+  gap: 12px;
+  line-height: var(--lh-body);
+}
+
+.step-card .safety-check-item {
+  padding: 14px 16px;
+  border-radius: 12px;
+  line-height: var(--lh-body);
+}
+
+/* 3) 폰트 색상 3단 위계 완전 통일
+   - 1차(제목·핵심 본문·입력 텍스트): var(--text)
+   - 2차(보조 설명·각주·메타 정보): var(--text-muted)
+   - 3차(강조·상태): var(--primary) / 경고(#dc2626) / 안전(#059669) */
+.step-card h2,
+.step-card h3,
+.step-card h4,
+.step-card .think-question,
+.step-card .metaphor-row-title,
+.step-card .glossary-detail-term,
+.step-card .instruction-list,
+.step-card .prompt-body,
+.step-card .think-answer-list,
+.step-card .think-memo-textarea,
+.step-card .safety-check-item,
+.step-card .glossary-detail-desc,
+.step-card .faq-item summary,
+.step-card .promise-banner > div > strong,
+.step-card .promise-banner p,
+.step-card .callout-tip,
+.step-card .callout-tip strong {
+  color: var(--text);
+}
+
+.step-card .metaphor-row-desc,
+.step-card .flow-step-item p,
+.step-card .zone-clean-list li span,
+.step-card .faq-item p,
+.step-card .prompt-note,
+.step-card .code-note,
+.step-card .think-privacy-note,
+.step-card .think-lock-box,
+.step-card .safety-inline-tip,
+.step-card .ref-summary,
+.step-card .ref-body > p {
+  color: var(--text-muted);
+  line-height: var(--lh-sub);
+}
+
+/* 카드 내 본문 강조(strong)는 일관되게 선명한 기본 잉크색 유지 */
+.step-card .step-desc strong,
+.step-card .instruction-list strong,
+.step-card .promise-banner p strong,
+.step-card .privacy-hero-alert p strong,
+.step-card .safety-check-item strong,
+.step-card .safety-inline-tip strong,
+.step-card .faq-item p strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* 금지(Red) / 안전(Green) 포인트 컬러만 의미 구분용으로 유지 */
+.step-card .privacy-hero-alert > strong,
+.step-card .zone-card-red h3 {
+  color: #dc2626;
+}
+
+html[data-theme="dark"] .step-card .privacy-hero-alert > strong,
+html[data-theme="dark"] .step-card .zone-card-red h3 {
+  color: #fca5a5;
+}
+
+.step-card .zone-card-green h3 {
+  color: #059669;
+}
+
+html[data-theme="dark"] .step-card .zone-card-green h3 {
+  color: #6ee7b7;
 }

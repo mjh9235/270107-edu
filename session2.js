@@ -198,21 +198,22 @@ function updatePersonalizedContent() {
   }
 }
 
-// 13. 단계별 보기 / 전체 보기 렌더링
+// 13. 단계별 보기 / 전체 보기 렌더링 (1차시와 동일한 body.view-step + .is-current 방식)
 function renderStepVisibility() {
   const cards = document.querySelectorAll(".step-card[data-step]");
   const isAll = state.viewMode === "all";
 
   cards.forEach((card) => {
     const stepKey = card.getAttribute("data-step");
-    const visible = isAll || stepKey === state.currentStep;
-    card.classList.toggle("step-hidden", !visible);
+    card.classList.toggle("is-current", stepKey === state.currentStep);
   });
 
   // 상단 도트 활성화
   document.querySelectorAll(".step-nav-item[data-nav-step]").forEach((dot) => {
     const key = dot.getAttribute("data-nav-step");
-    dot.classList.toggle("active", key === state.currentStep);
+    const active = key === state.currentStep;
+    dot.classList.toggle("active", active);
+    dot.setAttribute("aria-current", active ? "step" : "false");
   });
 
   // 상단 현재 단계 캡션 갱신
@@ -268,6 +269,10 @@ function applyViewMode(mode) {
   const safe = mode === "all" ? "all" : "step";
   state.viewMode = safe;
   writeStorage(STORAGE_KEYS.viewMode, safe);
+
+  // 1차시 styles.css와 동일한 body 클래스(view-step / view-all) 적용
+  document.body.classList.toggle("view-step", safe === "step");
+  document.body.classList.toggle("view-all", safe === "all");
 
   document.querySelectorAll("[data-view-switch]").forEach((btn) => {
     const active = btn.getAttribute("data-view-switch") === safe;

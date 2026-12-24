@@ -1817,7 +1817,7 @@ a.btn {
   margin-top: 2px;
 }
 
-.promise-banner strong {
+.promise-banner > div > strong {
   display: block;
   font-size: 15px;
   margin-bottom: 4px;
@@ -2053,7 +2053,7 @@ html[data-theme="dark"] .privacy-hero-alert {
   color: #fecaca;
 }
 
-.privacy-hero-alert strong {
+.privacy-hero-alert > strong {
   display: block;
   font-size: 16px;
   margin-bottom: 6px;

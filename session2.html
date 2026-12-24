@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <!-- 반응형 화면: PC·태블릿·모바일 어디서나 깔끔하게 표시합니다. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2차시 · 구글 비즈와 함께 | 인공지능 에이전트로 가는 가장 쉬운 비상구</title>
+  <title>2차시 · 구글 비즈 활용 교육용 영상 제작 | 인공지능 에이전트로 가는 가장 쉬운 비상구</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261220" />
   <link rel="apple-touch-icon" href="favicon.svg?v=20261220" />
 
@@ -16,14 +16,72 @@
     href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Google+Sans+Code:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261224-22" />
+  <link rel="stylesheet" href="styles.css?v=20261224-23" />
 </head>
 <body>
   <!-- 화면 전체를 유영하는 비정형 3D 물방울 배경 -->
   <div class="siri-bg-canvas" aria-hidden="true">
     <div class="siri-orb orb-single"></div>
   </div>
-  <!-- 상단 미니멀 글래스 헤더 (홈 화면과 동일한 좌측 브랜드 위치 유지) -->
+
+  <!-- 통합 설정 드로어 (보기 방식 · 내 1차시 웹앱 정보 연동 · 테마 · 초기화) -->
+  <div class="drawer-backdrop hidden" id="settingsBackdrop" aria-hidden="true"></div>
+  <aside class="settings-drawer hidden" id="settingsDrawer" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="drawer-header">
+      <div>
+        <h2 id="settingsTitle">설정</h2>
+        <p class="drawer-sub">1차시에서 입력한 내 깃허브 정보가 STEP 5 자동 녹화 프롬프트에 자동 반영됩니다.</p>
+      </div>
+      <button type="button" class="icon-btn" id="closeSettingsBtn" aria-label="설정 닫기">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- 1) 보기 방식 선택 -->
+      <div class="drawer-section">
+        <span class="drawer-label">보기 방식</span>
+        <div class="segmented segmented-full" role="group" aria-label="보기 방식 선택">
+          <button type="button" class="seg-btn active" data-view-switch="step">단계별 보기</button>
+          <button type="button" class="seg-btn" data-view-switch="all">전체 보기</button>
+        </div>
+      </div>
+
+      <!-- 2) 내 1차시 웹앱 정보 연동 (1차시 저장값과 자동 공유) -->
+      <div class="drawer-section">
+        <span class="drawer-label">내 1차시 웹앱 정보 연동</span>
+        <p class="security-note">🔒 내 브라우저에만 임시 저장됩니다. 비밀번호·API 키·학생 정보는 절대 입력하지 마세요.</p>
+        <div class="drawer-fields">
+          <div class="field">
+            <label for="inputUsername">깃허브 아이디</label>
+            <input id="inputUsername" type="text" placeholder="예: teacher-kim" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="inputRepo">1차시 저장소 이름</label>
+            <input id="inputRepo" type="text" placeholder="예: my-class-web" autocomplete="off" />
+          </div>
+        </div>
+        <div class="preview-pill preview-pill-full">
+          <span>내 1차시 웹앱 주소</span>
+          <strong id="previewUrl">https://teacher-kim.github.io/my-class-web/</strong>
+        </div>
+      </div>
+
+      <!-- 3) 화면 테마 -->
+      <div class="drawer-section">
+        <span class="drawer-label">화면 테마</span>
+        <button type="button" class="btn btn-ghost btn-full" id="themeToggle">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">다크 모드로 전환</span>
+        </button>
+      </div>
+
+      <!-- 4) 2차시 진행률 초기화 -->
+      <div class="drawer-section drawer-section-footer">
+        <button type="button" class="btn btn-danger-ghost btn-full" id="resetProgressBtn">2차시 진행률 초기화</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 상단 미니멀 글래스 헤더 (1차시와 동일한 규격·높이 65px) -->
   <header class="site-header">
     <div class="header-inner">
       <a href="index.html" class="brand brand-link" title="전체 차시 홈으로 이동">
@@ -32,67 +90,587 @@
       </a>
 
       <div class="header-controls">
-        <!-- 전체 차시 목록으로 돌아가는 버튼 -->
+        <!-- 2차시 진행률 표시 -->
+        <div class="header-progress" title="2차시 연수 진행률">
+          <span class="header-progress-text" id="progressText">0 / 7 완료</span>
+          <div class="header-progress-track">
+            <div class="header-progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <span class="header-divider" aria-hidden="true"></span>
+
+        <!-- 전체 차시 목록으로 돌아가기 -->
         <a href="index.html" class="btn-back-home" title="전체 차시 목록으로 이동">← 전체 차시</a>
 
-        <!-- 라이트/다크 모드 전환 버튼 -->
-        <button type="button" class="icon-btn" id="portalThemeToggle" aria-label="화면 테마 전환" title="라이트/다크 모드 전환">
-          <span id="portalThemeIcon">🌙</span>
+        <!-- 통합 설정 버튼 -->
+        <button type="button" class="btn-settings" id="openSettingsBtn" aria-label="연수 설정 열기">
+          <span aria-hidden="true">⚙️</span>
+          <span>설정</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- 2차시 메인 히어로 타이틀 및 부제목 (다른 차시 페이지와 동일한 여백·위치 유지) -->
+  <!-- 히어로 헤더 -->
   <section class="store-hero">
     <div class="hero-headline-wrap">
       <h1 class="hero-display">
-        <span class="gradient-text">구글 비즈와 함께,</span>
-        <span class="muted-display">선생님의 교실을 바꾸는 가장 쉬운 시작</span>
+        <span class="gradient-text">구글 비즈와 안티그래비티로 완성하는,</span>
+        <span class="muted-display">수업 자료 · 웹앱 설명 교육용 영상 제작</span>
       </h1>
-      <p class="hero-subtitle">자료를 제작중입니다.</p>
+      <p class="hero-subtitle">
+        복잡한 영상 편집 프로그램 없이 <strong>구글 비즈</strong>로 수업 슬라이드와 PDF를 교육용 영상으로 바꾸고,
+        <strong>안티그래비티</strong>가 자동 녹화한 1차시 웹앱 시연 영상에 나레이션과 자막을 입혀 완성합니다.
+      </p>
     </div>
+
+    <!-- 단계별 이동 점 인디케이터 (STEP 1 ~ STEP 7 + FAQ) -->
+    <nav class="step-dots-bar" id="stepNav" aria-label="단계별 이동">
+      <span class="current-step-caption" id="currentStepCaption">STEP 1 · 구글 비즈 3분 이해 &amp; 시작하기</span>
+      <div class="step-dots" role="list">
+        <button type="button" class="step-nav-item step-dot active" data-nav-step="1" title="STEP 1 · 구글 비즈 3분 이해" aria-label="STEP 1 구글 비즈 3분 이해"></button>
+        <button type="button" class="step-nav-item step-dot" data-nav-step="2" title="STEP 2 · 저작권 및 초상권 안전 수칙" aria-label="STEP 2 저작권 및 초상권 안전 수칙"></button>
+        <button type="button" class="step-nav-item step-dot" data-nav-step="3" title="STEP 3 · 구글 비즈 기본 기능 체험" aria-label="STEP 3 구글 비즈 기본 기능 체험"></button>
+        <button type="button" class="step-nav-item step-dot" data-nav-step="4" title="STEP 4 · 샘플 슬라이드·PDF로 영상 제작" aria-label="STEP 4 샘플 슬라이드 및 PDF로 영상 제작"></button>
+        <button type="button" class="step-nav-item step-dot" data-nav-step="5" title="STEP 5 · 안티그래비티 웹앱 자동 시연 녹화" aria-label="STEP 5 안티그래비티 웹앱 자동 시연 녹화"></button>
+        <button type="button" class="step-nav-item step-dot" data-nav-step="6" title="STEP 6 · 자동 녹화 영상 편집 및 더빙" aria-label="STEP 6 자동 녹화 영상 편집 및 더빙"></button>
+        <button type="button" class="step-nav-item step-dot" data-nav-step="7" title="STEP 7 · 마무리 편집, MP4 저장 및 공유" aria-label="STEP 7 마무리 편집, MP4 저장 및 공유"></button>
+        <button type="button" class="step-nav-item step-dot" data-nav-step="faq" title="FAQ · 자주 묻는 질문 & 긴급 대처" aria-label="FAQ 자주 묻는 질문"></button>
+      </div>
+    </nav>
   </section>
 
-  <!-- 2차시 본문 영역 (추후 연수 자료가 들어갈 공간) -->
-  <main class="page-container"></main>
+  <!-- 메인 콘텐츠 영역 -->
+  <main class="page-container">
+    <!-- ================================================================
+         STEP 1: 구글 비즈 3분 이해 & 시작하기
+         ================================================================ -->
+    <section class="step-card" id="step-1" data-step="1">
+      <div class="step-header">
+        <div class="step-title-group">
+          <span class="step-badge">STEP 1 · 개념 이해</span>
+          <h2>구글 비즈 3분 이해 &amp; 시작하기</h2>
+        </div>
+        <label class="check-toggle">
+          <input type="checkbox" class="step-checkbox" data-step-check="1" />
+          <span>이해했어요</span>
+        </label>
+      </div>
+
+      <p class="step-desc">
+        <strong>구글 비즈</strong>는 구글 슬라이드를 만들듯 쉽고 직관적으로 교육용 영상을 제작할 수 있는
+        <strong>구글 워크스페이스</strong>의 인공지능 영상 제작 도구입니다.
+      </p>
+
+      <!-- 1) 구글 비즈의 3가지 핵심 강점 -->
+      <ul class="metaphor-list" aria-label="구글 비즈 3가지 핵심 강점">
+        <li class="metaphor-row">
+          <span class="metaphor-badge-icon" aria-hidden="true">1</span>
+          <div class="metaphor-row-body">
+            <span class="metaphor-row-title">설치 없이 브라우저에서 바로 제작</span>
+            <p class="metaphor-row-desc">무거운 영상 편집 프로그램을 설치할 필요 없이, 크롬 브라우저에서 <code>vids.new</code>만 입력하면 바로 시작합니다.</p>
+          </div>
+        </li>
+        <li class="metaphor-row">
+          <span class="metaphor-badge-icon" aria-hidden="true">2</span>
+          <div class="metaphor-row-body">
+            <span class="metaphor-row-title">수업 자료(슬라이드·PDF)를 영상으로 자동 변환</span>
+            <p class="metaphor-row-desc">구글 드라이브에 있는 수업 슬라이드나 PDF 문서를 불러오면 장면 구성과 대본 초안을 빠르게 만들어 줍니다.</p>
+          </div>
+        </li>
+        <li class="metaphor-row">
+          <span class="metaphor-badge-icon" aria-hidden="true">3</span>
+          <div class="metaphor-row-body">
+            <span class="metaphor-row-title">저작권 걱정 없는 스톡 자료와 공동 작업</span>
+            <p class="metaphor-row-desc">내장된 무료 배경음악·영상·아이콘을 바로 쓰고, 구글 문서처럼 동료 교사와 링크로 공동 편집할 수 있습니다.</p>
+          </div>
+        </li>
+      </ul>
+
+      <!-- 2) 오늘 2차시 3단계 흐름 타임라인 -->
+      <h3 class="sub-heading">오늘 2차시에서 완성할 3단계 흐름</h3>
+      <div class="flow-stepper" aria-label="2차시 3단계 흐름">
+        <div class="flow-step-item">
+          <span class="flow-step-num" aria-hidden="true">1</span>
+          <div>
+            <h4>구글 비즈 기본기</h4>
+            <p>한 줄 프롬프트와 템플릿으로 첫 30초 영상 체험</p>
+          </div>
+        </div>
+        <div class="flow-step-item">
+          <span class="flow-step-num" aria-hidden="true">2</span>
+          <div>
+            <h4>슬라이드 · PDF 변환</h4>
+            <p>샘플 수업 PDF를 불러와 교육용 설명 영상 완성</p>
+          </div>
+        </div>
+        <div class="flow-step-item">
+          <span class="flow-step-num" aria-hidden="true">3</span>
+          <div>
+            <h4>1차시 웹앱 시연 영상</h4>
+            <p>안티그래비티 자동 녹화 → 구글 비즈 더빙 · 공유</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3) 클릭형 초보 용어 사전 -->
+      <h3 class="sub-heading">구글 비즈 핵심 용어 사전 <span style="font-size: 13px; font-weight: 600; color: var(--text-muted);">(눌러서 확인)</span></h3>
+      <div class="glossary-interactive">
+        <div class="glossary-chips" role="tablist" aria-label="구글 비즈 용어 선택">
+          <button type="button" class="glossary-chip active" data-term="storyboard" role="tab" aria-selected="true">스토리보드</button>
+          <button type="button" class="glossary-chip" data-term="timeline" role="tab" aria-selected="false">타임라인</button>
+          <button type="button" class="glossary-chip" data-term="voiceover" role="tab" aria-selected="false">보이스오버</button>
+          <button type="button" class="glossary-chip" data-term="teleprompter" role="tab" aria-selected="false">텔레프롬프터</button>
+          <button type="button" class="glossary-chip" data-term="stock" role="tab" aria-selected="false">스톡 미디어</button>
+        </div>
+
+        <div class="glossary-detail-box" id="glossaryDetailBox" role="tabpanel" aria-live="polite">
+          <div class="glossary-detail-head">
+            <span class="glossary-detail-term" id="glossaryTermTitle">스토리보드</span>
+            <span class="glossary-detail-en" id="glossaryTermEn">Storyboard</span>
+          </div>
+          <p class="glossary-detail-desc" id="glossaryTermDesc">영상을 슬라이드처럼 ‘장면 단위’로 나누어 배치한 설계도입니다. 장면 순서를 드래그해서 쉽게 바꿀 수 있어요.</p>
+        </div>
+      </div>
+
+      <!-- 4) 계정별 기능 차이 안내 -->
+      <h3 class="sub-heading">시작 전 확인: 내 구글 계정에 따른 기능 차이</h3>
+      <div class="account-compare-grid">
+        <div class="account-card account-card-primary">
+          <span class="account-badge">권장 · 교육용 구글 워크스페이스</span>
+          <h4>학교 · 교육청 구글 워크스페이스 계정</h4>
+          <ul class="account-list">
+            <li><strong>제미나이 초안 생성</strong>(<code>Help me create</code>)으로 문서·프롬프트 기반 자동 스토리보드 제작</li>
+            <li>구글 드라이브·슬라이드·PDF 직접 첨부 및 AI 대본·보이스오버 기능 활용</li>
+            <li>구글 클래스룸 및 학교 드라이브로 바로 공유 가능</li>
+          </ul>
+        </div>
+        <div class="account-card">
+          <span class="account-badge account-badge-muted">참고 · 개인 구글 계정 (@gmail.com)</span>
+          <h4>일반 개인 구글 계정으로 참여하는 경우</h4>
+          <ul class="account-list">
+            <li><strong>기본 영상 편집·템플릿·스톡 미디어·영상 업로드·MP4 내보내기</strong>는 무료로 바로 사용 가능합니다.</li>
+            <li>일부 제미나이 자동 생성 버튼이 보이지 않으면 <strong>템플릿 시작하기</strong>로 동일하게 실습할 수 있습니다.</li>
+            <li>대본 작성은 무료 <strong>제미나이</strong> 웹사이트(<code>gemini.google.com</code>)에서 만들어 붙여넣으면 됩니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <ol class="instruction-list">
+        <li>크롬 브라우저 새 탭을 열고 주소창에 <strong><a href="https://vids.new" target="_blank" rel="noopener noreferrer">vids.new</a></strong>를 입력하거나, <strong>구글 드라이브 → 새로 만들기 → Google Vids</strong>를 클릭해 화면이 열리는지 확인합니다.</li>
+        <li>학교 계정이 여러 개 로그인되어 있다면 오른쪽 위 프로필 아이콘을 눌러 <strong>교육용 구글 워크스페이스 계정</strong>이 선택되었는지 확인하세요.</li>
+      </ol>
+    </section>
+
+    <!-- ================================================================
+         STEP 2: 영상 제작 전 저작권 · 초상권 안전 수칙
+         ================================================================ -->
+    <section class="step-card step-card-privacy" id="step-2" data-step="2">
+      <div class="step-header">
+        <div class="step-title-group">
+          <span class="step-badge step-badge-danger">STEP 2 · 필수 안전 수칙</span>
+          <h2>교육용 영상 제작 전 저작권 · 초상권 수칙을 꼭 확인하세요!</h2>
+        </div>
+        <label class="check-toggle">
+          <input type="checkbox" class="step-checkbox" data-step-check="2" />
+          <span>안전 수칙 숙지 완료</span>
+        </label>
+      </div>
+
+      <div class="privacy-hero-alert" role="alert">
+        <strong>🚨 수업 영상은 학생·학부모에게 공유되는 교육 자료입니다.</strong>
+        <p style="margin: 0;">
+          영상 속에 <strong>학생의 얼굴·이름·목소리</strong>나 <strong>저작권이 확인되지 않은 음원·이미지</strong>가 들어가지 않도록 제작 전 반드시 점검합니다.
+        </p>
+      </div>
+
+      <!-- STEP 2 미니멀 2탭 구조 (1차시와 동일) -->
+      <div class="tab-group">
+        <div class="tabs" role="tablist" aria-label="영상 안전 수칙 탭">
+          <button type="button" class="tab-btn active" data-tab-target="tab-video-zones" role="tab" aria-selected="true">
+            🚫 금지 · ✅ 안전
+          </button>
+          <button type="button" class="tab-btn" data-tab-target="tab-video-pledge" role="tab" aria-selected="false">
+            실습 전 안전 서약 <span class="tab-mini-badge" id="safetyTabBadge">0/4</span>
+          </button>
+        </div>
+
+        <!-- 탭 1: 금지 vs 안전 -->
+        <div class="tab-panel active" id="tab-video-zones" role="tabpanel">
+          <div class="zone-grid">
+            <div class="zone-card zone-card-red">
+              <h3>🚫 영상에 넣으면 안 되는 것</h3>
+              <ul class="zone-clean-list">
+                <li>
+                  <strong>학생 초상권 · 개인정보</strong>
+                  <span>동의 없는 학생 얼굴 · 목소리 · 실명 · 학번</span>
+                </li>
+                <li>
+                  <strong>화면 녹화 속 민감 화면</strong>
+                  <span>나이스(NEIS) · 메신저 알림 · 개인 메일함</span>
+                </li>
+                <li>
+                  <strong>무단 음원 · 이미지</strong>
+                  <span>유튜브·포털에서 출처 없이 내려받은 BGM·사진</span>
+                </li>
+                <li>
+                  <strong>교과서·문제집 무단 스캔</strong>
+                  <span>출판사 저작권 허락 없는 지면 전체 촬영본</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="zone-card zone-card-green">
+              <h3>✅ 안전하게 활용해도 되는 것</h3>
+              <ul class="zone-clean-list">
+                <li>
+                  <strong>구글 비즈 내장 스톡</strong>
+                  <span>기본 제공 배경음악 · 무료 영상 클립 · 아이콘</span>
+                </li>
+                <li>
+                  <strong>직접 제작한 수업 자료</strong>
+                  <span>선생님이 직접 만든 슬라이드 · PDF · 1차시 웹앱</span>
+                </li>
+                <li>
+                  <strong>가명 · 예시 데이터</strong>
+                  <span>“학생 A” · “1~20번” 등 익명화된 시연 화면</span>
+                </li>
+                <li>
+                  <strong>공공누리 · 무료 라이선스</strong>
+                  <span>상업적/교육적 이용이 허용된 명확한 출처 자료</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 탭 2: 실습 전 안전 서약 체크리스트 -->
+        <div class="tab-panel" id="tab-video-pledge" role="tabpanel">
+          <div class="safety-checklist-box">
+            <div class="safety-checklist-head">
+              <h3>실습 전 저작권 · 초상권 안전 서약</h3>
+              <span class="safety-badge-status" id="safetyBadgeStatus">0 / 4 확인됨</span>
+            </div>
+
+            <div class="safety-checklist">
+              <label class="safety-check-item">
+                <input type="checkbox" class="safety-check-input" data-safety-index="0" />
+                <span>영상 자료에 <strong>동의 없는 학생의 얼굴·실명·목소리·연락처</strong>를 절대 포함하지 않겠습니다.</span>
+              </label>
+              <label class="safety-check-item">
+                <input type="checkbox" class="safety-check-input" data-safety-index="1" />
+                <span>배경음악과 사진은 <strong>구글 비즈 내장 스톡</strong>이나 저작권이 안전한 자료만 사용하겠습니다.</span>
+              </label>
+              <label class="safety-check-item">
+                <input type="checkbox" class="safety-check-input" data-safety-index="2" />
+                <span>1차시 웹앱을 자동 녹화할 때 <strong>가명·예시 데이터</strong>만 표시되도록 확인하겠습니다.</span>
+              </label>
+              <label class="safety-check-item">
+                <input type="checkbox" class="safety-check-input" data-safety-index="3" />
+                <span>완성 영상을 공유하기 전 <strong>불필요한 알림창이나 개인정보가 찍히지 않았는지</strong> 최종 점검하겠습니다.</span>
+              </label>
+            </div>
+
+            <p class="safety-inline-tip">
+              <strong>현장 꿀팁:</strong> 안티그래비티가 브라우저를 열어 자동 녹화하면 선생님의 개인 북마크·메신저 알림이 전혀 찍히지 않아 훨씬 안전합니다!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STEP 3: 구글 비즈 기본 기능 체험 (첫 30초 수업 영상)
+         ================================================================ -->
+    <section class="step-card" id="step-3" data-step="3">
+      <div class="step-header">
+        <div class="step-title-group">
+          <span class="step-badge">STEP 3 · 기본 기능 체험</span>
+          <h2>구글 비즈 기본 기능 익히기 — 첫 30초 수업 인트로</h2>
+        </div>
+        <label class="check-toggle">
+          <input type="checkbox" class="step-checkbox" data-step-check="3" />
+          <span>완료했어요</span>
+        </label>
+      </div>
+
+      <p class="step-desc">
+        먼저 구글 비즈의 핵심 메뉴에 익숙해지기 위해, <strong>한 줄 요청(또는 템플릿)</strong>으로 30초짜리 가벼운 수업 오프닝 영상을 만들어 봅니다.
+      </p>
+
+      <!-- 복사 가능한 구글 비즈 AI 초안 프롬프트 -->
+      <div class="prompt-card">
+        <div class="prompt-card-head">
+          <span class="prompt-pill">구글 비즈 ‘동영상 기획하기(Help me create)’ 입력 프롬프트</span>
+          <button type="button" class="btn btn-copy" data-copy-target="prompt-step3-intro">프롬프트 복사</button>
+        </div>
+        <p class="prompt-body" id="prompt-step3-intro">중학생을 위한 ‘인공지능과 함께하는 슬기로운 수업 약속’을 소개하는 30초 분량의 밝고 친근한 수업 오프닝 영상을 만들어 줘.
+1) 흥미로운 도입 질문, 2) 오늘 수업의 핵심 목표 2가지, 3) 응원 마무리 문구 순서로 3개 장면으로 구성해 줘.</p>
+      </div>
+
+      <ol class="instruction-list">
+        <li><strong><a href="https://vids.new" target="_blank" rel="noopener noreferrer">vids.new</a></strong>에 접속해 <strong>동영상 기획하기(Plan your video story / Help me create)</strong>를 클릭하고 위 프롬프트를 붙여넣어 초안을 생성합니다. <em>(개인 계정이라 메뉴가 보이지 않으면 <strong>템플릿(Templates) → 교육(Education)</strong> 중 마음에 드는 템플릿을 선택하세요.)</em></li>
+        <li>아래쪽 <strong>타임라인(장면 목록)</strong>에서 장면 카드를 클릭해 텍스트를 내 교과명·수업 제목으로 직접 고쳐 봅니다.</li>
+        <li>오른쪽 도구 모음에서 <strong>스톡(Stock)</strong>을 눌러 어울리는 배경 영상이나 아이콘을 1개 바꿔 보고, <strong>오디오(Audio)</strong>에서 차분한 배경음악을 추가합니다.</li>
+        <li>오른쪽 위 <strong>미리보기(▶)</strong>를 눌러 장면 전환과 음악이 자연스럽게 재생되는지 확인합니다.</li>
+      </ol>
+
+      <div class="callout callout-tip">
+        <strong>초보자를 위한 화면 핵심 4구역</strong>
+        <p>
+          <strong>① 가운데 캔버스</strong>(현재 장면 꾸미기) · <strong>② 아래쪽 타임라인</strong>(장면 순서·길이 조절) ·
+          <strong>③ 오른쪽 도구 모음</strong>(텍스트·이미지·스톡·대본·녹음) · <strong>④ 상단 공유/내보내기</strong>.
+          구글 슬라이드와 거의 같아 5분이면 금방 익숙해집니다!
+        </p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STEP 4: 샘플 슬라이드 · PDF로 교육용 영상 제작
+         ================================================================ -->
+    <section class="step-card" id="step-4" data-step="4">
+      <div class="step-header">
+        <div class="step-title-group">
+          <span class="step-badge">STEP 4 · 문서 → 영상 변환</span>
+          <h2>샘플 슬라이드 · PDF를 교육용 영상으로 만들기</h2>
+        </div>
+        <label class="check-toggle">
+          <input type="checkbox" class="step-checkbox" data-step-check="4" />
+          <span>완료했어요</span>
+        </label>
+      </div>
+
+      <p class="step-desc">
+        선생님이 이미 만들어 둔 수업 슬라이드나 PDF 학습지를 <strong>구글 비즈</strong>에 불러오면,
+        각 페이지의 핵심 내용을 바탕으로 <strong>교육용 설명 영상</strong>을 순식간에 만들 수 있습니다.
+      </p>
+
+      <!-- 연습용 샘플 PDF 다운로드 카드 -->
+      <div class="sample-download-card">
+        <div class="sample-download-info">
+          <span class="sample-file-badge">연습용 샘플 PDF · 5슬라이드 (16:9)</span>
+          <h3>인공지능과 함께하는 슬기로운 디지털 교실</h3>
+          <p>구글 비즈가 텍스트를 바로 인식할 수 있도록 제작된 한글 교육용 샘플 PDF입니다. 본인 수업 자료(구글 슬라이드·PDF)가 있다면 그 파일을 사용하셔도 좋습니다.</p>
+        </div>
+        <div class="sample-download-actions">
+          <a href="samples/sample-class-slides.pdf" download="샘플_슬기로운_디지털_교실.pdf" class="btn btn-gradient">샘플 PDF 다운로드</a>
+          <a href="samples/sample-class-slides.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">미리보기</a>
+        </div>
+      </div>
+
+      <ol class="instruction-list">
+        <li>위 <strong>샘플 PDF 다운로드</strong> 버튼을 눌러 파일을 저장한 뒤, <strong>구글 드라이브</strong>(<code>drive.google.com</code>)에 드래그해서 올려 둡니다. <em>(본인 구글 슬라이드가 있다면 드라이브에 이미 있으므로 바로 다음 단계로 넘어가세요!)</em></li>
+        <li>구글 비즈 새 프로젝트(<code>vids.new</code>)를 열고, <strong>구글 슬라이드 가져오기(Import slides)</strong> 또는 <strong>동영상 기획하기 입력창에서 <code>@</code> 기호</strong>를 입력해 방금 올린 PDF/슬라이드 파일을 첨부합니다.</li>
+        <li>아래 프롬프트를 함께 입력해 5장짜리 수업 자료를 교육용 영상 스토리보드로 변환합니다.</li>
+      </ol>
+
+      <div class="prompt-card">
+        <div class="prompt-card-head">
+          <span class="prompt-pill">첨부한 샘플 PDF · 슬라이드용 영상 변환 프롬프트</span>
+          <button type="button" class="btn btn-copy" data-copy-target="prompt-step4-pdf">프롬프트 복사</button>
+        </div>
+        <p class="prompt-body" id="prompt-step4-pdf">첨부한 수업 자료의 5개 흐름(표지 → 인공지능 교실 활용 → 디지털 안전 약속 3가지 → 좋은 질문 습관 → 마무리)을 살려 1분 30초 분량의 교육용 설명 영상을 만들어 줘.
+각 장면마다 학생이 한눈에 이해할 수 있는 짧은 핵심 자막과 다정한 설명 대본을 작성해 줘.</p>
+      </div>
+
+      <ol class="instruction-list" start="4">
+        <li>생성된 각 장면을 눌러 글씨가 겹치거나 어색한 부분만 가볍게 정리합니다.</li>
+        <li>장면과 장면 사이의 <strong>전환(Transition)</strong> 아이콘을 눌러 <code>디졸브(Dissolve)</code>처럼 차분한 화면 전환 효과를 적용해 보세요.</li>
+      </ol>
+    </section>
+
+    <!-- ================================================================
+         STEP 5: 안티그래비티로 1차시 웹앱 자동 시연 녹화
+         ================================================================ -->
+    <section class="step-card" id="step-5" data-step="5">
+      <div class="step-header">
+        <div class="step-title-group">
+          <span class="step-badge">STEP 5 · 안티그래비티 자동 녹화</span>
+          <h2>안티그래비티로 1차시 웹앱 시연 화면 자동 녹화하기</h2>
+        </div>
+        <label class="check-toggle">
+          <input type="checkbox" class="step-checkbox" data-step-check="5" />
+          <span>완료했어요</span>
+        </label>
+      </div>
+
+      <p class="step-desc">
+        이제 1차시에서 만든 선생님의 웹앱(<code id="step5SiteUrl">https://teacher-kim.github.io/my-class-web/</code>) 사용법을 소개하는 영상을 만듭니다.
+        <strong>사람이 직접 마우스를 누르며 떨리는 손으로 화면 녹화를 할 필요가 없습니다!</strong>
+        안티그래비티에게 자연어로 요청하면 웹앱을 자동으로 시연하며 깔끔한 <strong>MP4 영상 파일</strong>과 <strong>60초 설명 대본</strong>을 만들어 줍니다.
+      </p>
+
+      <div class="callout callout-info">
+        <strong>1차시 웹앱 주소가 예시로 보인다면?</strong>
+        <p>
+          오른쪽 위 <strong>설정(⚙️)</strong>에서 1차시 때 만든 <strong>깃허브 아이디</strong>와 <strong>저장소 이름</strong>을 입력하면 아래 프롬프트에 선생님 주소가 자동으로 채워집니다.
+          <button type="button" class="btn-inline-link" id="step5OpenSettingsBtn">설정 열기 →</button>
+        </p>
+      </div>
+
+      <!-- 1) 안티그래비티 자동 시연 녹화 + 대본 생성 원클릭 프롬프트 -->
+      <div class="prompt-card">
+        <div class="prompt-card-head">
+          <span class="prompt-pill">안티그래비티에 보낼 ‘웹앱 자동 시연 녹화 + 대본’ 프롬프트</span>
+          <button type="button" class="btn btn-copy" data-copy-target="prompt-step5-record">프롬프트 복사</button>
+        </div>
+        <p class="prompt-body" id="prompt-step5-record"></p>
+      </div>
+
+      <ol class="instruction-list">
+        <li><strong>안티그래비티</strong>를 열고 위 프롬프트를 채팅창에 붙여넣어 전송합니다. <em>(특정 버튼이나 기능을 꼭 보여 주고 싶다면 프롬프트의 <code>[보여 주고 싶은 핵심 기능]</code> 부분만 내 웹앱에 맞게 고쳐 주세요!)</em></li>
+        <li>안티그래비티가 브라우저를 자동으로 열어 버튼을 누르고 화면을 녹화하는 과정을 지켜봅니다. 중간에 실행 허용 팝업이 뜨면 <strong>허용(Allow)</strong>을 눌러 주세요.</li>
+        <li>작업이 끝나면 프로젝트 폴더 안에 생성된 <strong><code>demo-webapp.mp4</code></strong> 파일을 더블클릭해 재생해 봅니다.</li>
+        <li>안티그래비티가 함께 작성해 준 <strong>60초 설명 대본</strong>을 메모장에 복사해 두거나 채팅창에 띄워 둡니다. (바로 다음 STEP 6에서 사용합니다!)</li>
+      </ol>
+
+      <div class="callout callout-tip">
+        <strong>자동 녹화가 마음에 안 들면 말 한마디로 재촬영!</strong>
+        <p>
+          “클릭 속도가 조금 빨라. 버튼 누르기 전에 3초씩 멈춰서 다시 녹화해 줘” 또는 “다크 모드 전환 버튼도 눌러서 보여 줘”처럼
+          안티그래비티에게 수정만 요청하면 몇 번이든 깔끔하게 다시 찍어 줍니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STEP 6: 자동 녹화 영상을 구글 비즈에서 편집 · 더빙하기
+         ================================================================ -->
+    <section class="step-card" id="step-6" data-step="6">
+      <div class="step-header">
+        <div class="step-title-group">
+          <span class="step-badge">STEP 6 · 영상 편집 &amp; 더빙</span>
+          <h2>자동 녹화 영상을 구글 비즈에 불러와 나레이션 · 자막 입히기</h2>
+        </div>
+        <label class="check-toggle">
+          <input type="checkbox" class="step-checkbox" data-step-check="6" />
+          <span>완료했어요</span>
+        </label>
+      </div>
+
+      <p class="step-desc">
+        안티그래비티가 만들어 준 <strong><code>demo-webapp.mp4</code></strong> 시연 영상을 구글 비즈에 올리고,
+        STEP 5의 60초 설명 대본으로 <strong>목소리(보이스오버)</strong>와 <strong>핵심 안내 자막</strong>을 입혀 완성도를 높입니다.
+      </p>
+
+      <ol class="instruction-list">
+        <li>안티그래비티가 저장한 <strong><code>demo-webapp.mp4</code></strong> 파일을 <strong>구글 드라이브</strong>에 업로드합니다.</li>
+        <li>구글 비즈에서 새 프로젝트(<code>vids.new</code>)를 열고, <strong>삽입(Insert) → 드라이브(Drive)</strong>(또는 <strong>업로드</strong>)를 눌러 <code>demo-webapp.mp4</code>를 타임라인 장면에 배치합니다.</li>
+        <li>영상 맨 앞에 <strong>제목 장면(Title scene)</strong>을 1장 추가해 웹앱 이름과 한 줄 소개(예: <em>“우리 반 수업 도우미 웹앱 1분 사용법”</em>)를 적습니다.</li>
+        <li>오른쪽 도구 모음의 <strong>대본(Scripts)</strong>에 STEP 5에서 받은 60초 대본을 붙여넣고, 아래 두 가지 중 편한 방식으로 목소리를 입힙니다.
+          <ul class="sub-bullet-list">
+            <li><strong>방법 A · 보이스오버 생성(AI 음성)</strong>: 대본 아래 <strong>보이스오버 생성(Generate voiceover)</strong> 버튼을 눌러 깔끔한 인공지능 음성을 자동 삽입합니다.</li>
+            <li><strong>방법 B · 텔레프롬프터로 내 목소리 녹음</strong>: <strong>녹화(Record) → 보이스오버 녹음</strong>을 누르면 화면 위에 대본이 천천히 올라가며, 선생님 목소리로 다정하게 더빙할 수 있습니다.</li>
+          </ul>
+        </li>
+        <li>타임라인에서 녹화 영상의 앞뒤 빈 구간은 <strong>양쪽 끝 핸들을 드래그해 자르기(트림)</strong>하고, 중요한 버튼을 누르는 순간에는 화면 아래에 짧은 <strong>안내 자막 텍스트</strong>를 얹어 줍니다.</li>
+      </ol>
+    </section>
+
+    <!-- ================================================================
+         STEP 7: 마무리 편집, MP4 저장 & 수업 공유
+         ================================================================ -->
+    <section class="step-card" id="step-7" data-step="7">
+      <div class="step-header">
+        <div class="step-title-group">
+          <span class="step-badge">STEP 7 · 완성 &amp; 공유</span>
+          <h2>마무리 편집, MP4 저장 &amp; 수업 공유하기</h2>
+        </div>
+        <label class="check-toggle">
+          <input type="checkbox" class="step-checkbox" data-step-check="7" />
+          <span>완료했어요</span>
+        </label>
+      </div>
+
+      <p class="step-desc">
+        이제 마지막으로 소리와 화면 균형을 점검하고, 수업에서 바로 틀거나 학생·동료 교사에게 전달할 수 있도록 <strong>MP4 파일로 저장</strong>하고 <strong>링크로 공유</strong>합니다.
+      </p>
+
+      <ol class="instruction-list">
+        <li><strong>배경음악 볼륨 맞추기</strong>: 타임라인의 배경음악 트랙을 클릭해 볼륨을 <strong>15~25% 수준</strong>으로 낮춰, 설명 목소리가 또렷하게 들리는지 전체 재생(▶)으로 확인합니다.</li>
+        <li><strong>엔딩 장면 추가</strong>: 마지막에 1차시 웹앱 주소(<code id="step7SiteUrl">https://teacher-kim.github.io/my-class-web/</code>)를 적어 두면 영상을 본 학생이나 선생님이 바로 접속할 수 있습니다.</li>
+        <li><strong>MP4 영상 파일로 저장</strong>: 왼쪽 위 <strong>파일(File) → MP4로 내보내기(Export to MP4)</strong>를 클릭해 내 컴퓨터에 영상 파일로 저장합니다.</li>
+        <li><strong>구글 드라이브 · 클래스룸 공유</strong>: 오른쪽 위 파란색 <strong>공유(Share)</strong> 버튼 → 일반 액세스를 <strong>링크가 있는 모든 사용자(뷰어)</strong> 또는 <strong>학교 도메인 내 사용자</strong>로 설정한 뒤 링크를 복사해 클래스룸·수업 안내에 게시합니다.</li>
+      </ol>
+
+      <div class="celebration-box hidden" id="celebrationBox" role="status" aria-live="polite">
+        <h3>축하합니다! 2차시 연수를 모두 완주하셨습니다!</h3>
+        <p>이제 선생님은 기존 수업 자료(슬라이드·PDF)는 물론, 안티그래비티로 만든 나만의 웹앱 설명 영상까지 인공지능과 함께 손쉽게 제작하고 공유할 수 있습니다.</p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         FAQ: 2차시 자주 묻는 질문 & 현장 긴급 대처
+         ================================================================ -->
+    <section class="step-card" id="faq" data-step="faq">
+      <div class="step-header">
+        <div class="step-title-group">
+          <span class="step-badge">FAQ · 도우미</span>
+          <h2>자주 묻는 질문 &amp; 현장 긴급 대처 가이드</h2>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>구글 드라이브나 vids.new에 들어갔는데 구글 비즈가 안 열려요!</summary>
+          <p>
+            ① 브라우저 오른쪽 위 프로필 아이콘을 눌러 <strong>개인 계정과 학교 계정 중 올바른 계정</strong>인지 확인해 주세요.<br />
+            ② 학교/교육청 구글 워크스페이스에서 관리자가 아직 <strong>Google Vids</strong> 앱을 켜지 않은 경우일 수 있습니다. 이럴 때는 잠시 <strong>개인 구글 계정(<code>@gmail.com</code>)</strong>으로 로그인해 기본 편집·템플릿 기능을 먼저 실습하실 수 있습니다.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>안티그래비티가 영상을 .webm 파일로 저장했거나 구글 비즈에 안 올라가요.</summary>
+          <p>
+            브라우저 자동 녹화는 기본 형식이 <code>.webm</code>인 경우가 많습니다.
+            안티그래비티 채팅창에 <strong>“방금 만든 녹화 영상을 구글 비즈에 바로 올릴 수 있도록 H.264 코덱의 MP4 파일(demo-webapp.mp4)로 변환해 줘”</strong>라고 한 마디만 요청하면 바로 변환해 줍니다.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>자동 시연 녹화 속도가 너무 빠르거나 원하는 버튼이 안 눌렸어요.</summary>
+          <p>
+            안티그래비티에게 시연할 순서를 구체적으로 알려주면 훨씬 정확하게 촬영합니다.<br />
+            예: <em>“① 첫 화면 3초 유지 → ② ‘시작하기’ 버튼 클릭 후 2초 대기 → ③ 예시 입력창에 ‘모둠 활동’ 입력 후 3초 대기 순서로 천천히 다시 녹화해 줘.”</em>
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>구글 비즈 AI 보이스오버에서 한국어 음성이 보이지 않아요.</summary>
+          <p>
+            계정 언어 설정이나 출시 시점에 따라 한국어 AI 음성이 제한될 수 있습니다.
+            이 경우 STEP 6의 <strong>방법 B(텔레프롬프터 보며 내 목소리 직접 녹음)</strong>를 쓰시면 오히려 학생들에게 훨씬 친근하고 자연스러운 수업 영상이 완성됩니다!
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>MP4로 내보내기가 오래 걸리거나 화면이 멈춘 것처럼 보여요.</summary>
+          <p>
+            영상 길이나 학교 와이파이 속도에 따라 1~3분 정도 걸릴 수 있습니다. 브라우저 탭을 닫지 말고 잠시 기다려 주세요.
+            계속 멈춰 있다면 새로고침(<code>Ctrl + Shift + R</code> (Windows) 또는 <code>Cmd + Shift + R</code> (macOS)) 후 다시 <strong>파일 → MP4로 내보내기</strong>를 눌러 보세요. 작업 내용은 구글 드라이브에 자동 저장되어 있으니 안전합니다.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- 단계별 보기 전용 하단 이동 바 -->
+    <nav class="step-pager" id="stepPager" aria-label="단계 이동">
+      <button type="button" class="btn btn-ghost btn-pager" id="prevStepBtn">← 이전 단계</button>
+      <span class="pager-indicator" id="stepPagerIndicator">STEP 1 / 7</span>
+      <button type="button" class="btn btn-gradient btn-pager" id="nextStepBtn">완료하고 다음 단계로 →</button>
+    </nav>
+  </main>
+
+  <!-- 복사 완료 알림 토스트 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- 페이지 하단 푸터 -->
   <footer class="site-footer">
     <p>© 2026 Ma-Juhyeong · 지사중학교 | 인공지능 에이전트로 가는 가장 쉬운 비상구</p>
   </footer>
 
-  <!-- 공통 테마(라이트/다크 모드) 동기화 스크립트 -->
-  <script>
-    (function initSession2Theme() {
-      const KEY = "vibe-guide-theme";
-      const btn = document.getElementById("portalThemeToggle");
-      const icon = document.getElementById("portalThemeIcon");
-
-      // 선택된 테마를 문서에 적용하고 브라우저 저장소(localStorage)에 기록합니다.
-      function apply(theme) {
-        const safe = theme === "dark" ? "dark" : "light";
-        document.documentElement.setAttribute("data-theme", safe);
-        if (icon) icon.textContent = safe === "dark" ? "☀️" : "🌙";
-        try { localStorage.setItem(KEY, JSON.stringify(safe)); } catch (e) {}
-      }
-
-      // 이전에 저장해 둔 테마가 있으면 불러옵니다.
-      let saved = "light";
-      try {
-        const raw = localStorage.getItem(KEY);
-        if (raw) saved = JSON.parse(raw);
-      } catch (e) {}
-      apply(saved);
-
-      // 버튼 클릭 시 라이트 ↔ 다크 모드를 전환합니다.
-      if (btn) {
-        btn.addEventListener("click", () => {
-          const cur = document.documentElement.getAttribute("data-theme");
-          apply(cur === "dark" ? "light" : "dark");
-        });
-      }
-    })();
-  </script>
+  <!-- 2차시 전용 상호작용 스크립트 -->
+  <script src="session2.js?v=20261224-1"></script>
 </body>
 </html>

@@ -3863,3 +3863,152 @@ html[data-theme="dark"] .step-card .zone-card-green h3 {
     animation: none;
   }
 }
+
+/* ==========================================================================
+   2차시(구글 비즈) 전용 보조 컴포넌트: 계정 비교 카드 & 샘플 PDF 다운로드 카드
+   ========================================================================== */
+.account-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.account-card {
+  padding: var(--space-box-pad);
+  border-radius: var(--radius-inner);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.account-card-primary {
+  background: var(--gemini-soft-bg);
+  border-color: rgba(94, 114, 235, 0.28);
+}
+
+.account-badge {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-badge);
+  font-weight: 700;
+  background: var(--gemini-gradient);
+  color: #ffffff;
+}
+
+.account-badge-muted {
+  background: var(--surface);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.account-card h4 {
+  margin: 0;
+  font-size: var(--text-card-title);
+  font-weight: 700;
+  color: var(--text);
+  line-height: var(--lh-heading);
+}
+
+.account-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--text-body-sm);
+  color: var(--text-muted);
+  line-height: var(--lh-sub);
+}
+
+.account-list strong {
+  color: var(--text);
+}
+
+.sample-download-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: var(--space-box-pad);
+  border-radius: var(--radius-inner);
+  background: var(--gemini-soft-bg);
+  border: 1px solid rgba(94, 114, 235, 0.28);
+}
+
+.sample-download-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sample-file-badge {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-badge);
+  font-weight: 700;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.sample-download-info h3 {
+  margin: 2px 0 0;
+  font-size: var(--text-card-title);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.sample-download-info p {
+  margin: 0;
+  font-size: var(--text-body-sm);
+  color: var(--text-muted);
+  line-height: var(--lh-sub);
+}
+
+.sample-download-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sub-bullet-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--text-body-sm);
+  color: var(--text-muted);
+  line-height: var(--lh-sub);
+}
+
+.sub-bullet-list strong {
+  color: var(--text);
+}
+
+@media (max-width: 780px) {
+  .account-compare-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sample-download-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sample-download-actions {
+    width: 100%;
+  }
+
+  .sample-download-actions .btn {
+    flex: 1;
+    justify-content: center;
+  }
+}

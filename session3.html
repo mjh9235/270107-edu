@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <!-- 반응형 화면: PC·태블릿·모바일 어디서나 깔끔하게 표시합니다. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3차시 · 제미나이와 함께하는 워크스페이스 | 인공지능 에이전트로 가는 가장 쉬운 비상구</title>
+  <title>3차시 · 구글 워크스페이스 속 제미나이 | 인공지능 에이전트로 가는 가장 쉬운 비상구</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261220" />
   <link rel="apple-touch-icon" href="favicon.svg?v=20261220" />
 
@@ -16,14 +16,70 @@
     href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Google+Sans+Code:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261224-27" />
+  <link rel="stylesheet" href="styles.css?v=20261224-30" />
 </head>
 <body>
   <!-- 화면 전체를 유영하는 비정형 3D 물방울 배경 -->
   <div class="siri-bg-canvas" aria-hidden="true">
     <div class="siri-orb orb-single"></div>
   </div>
-  <!-- 상단 미니멀 글래스 헤더 (홈 화면과 동일한 좌측 브랜드 위치 유지) -->
+
+  <!-- 통합 설정 드로어 (1·2차시와 동일한 규격·인터페이스) -->
+  <div class="drawer-backdrop hidden" id="settingsBackdrop" aria-hidden="true"></div>
+  <aside class="settings-drawer hidden" id="settingsDrawer" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="drawer-header">
+      <div>
+        <h2 id="settingsTitle">설정</h2>
+        <p class="drawer-sub">내 교과·학년을 입력하면 STEP 3~5의 모든 실전 프롬프트에 자동 반영됩니다.</p>
+      </div>
+      <button type="button" class="icon-btn" id="closeSettingsBtn" aria-label="설정 닫기">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- 1) 보기 방식 선택 -->
+      <div class="drawer-section">
+        <span class="drawer-label">보기 방식</span>
+        <div class="segmented segmented-full" role="group" aria-label="보기 방식 선택">
+          <button type="button" class="seg-btn active" data-view-switch="step">단계별 보기</button>
+          <button type="button" class="seg-btn" data-view-switch="all">전체 보기</button>
+        </div>
+      </div>
+
+      <!-- 2) 내 수업·업무 맞춤 설정 -->
+      <div class="drawer-section">
+        <span class="drawer-label">내 수업 · 업무 맞춤 설정</span>
+        <p class="security-note">🔒 내 브라우저에만 임시 저장됩니다. 학생 실명·비밀번호 등 개인정보는 절대 입력하지 마세요.</p>
+
+        <div class="drawer-fields">
+          <label class="field">
+            <span>담당 교과 / 학년</span>
+            <input type="text" id="inputSubject" placeholder="예: 중2 과학" autocomplete="off" />
+          </label>
+          <label class="field">
+            <span>주요 업무 역할</span>
+            <input type="text" id="inputRole" placeholder="예: 담임교사 · 정보업무" autocomplete="off" />
+          </label>
+        </div>
+
+        <div class="preview-bar">
+          <span class="preview-label">적용되는 맞춤 기준</span>
+          <code class="preview-url" id="previewProfile">중2 과학 · 담임교사</code>
+        </div>
+      </div>
+
+      <!-- 3) 테마 & 초기화 (1·2차시와 동일한 하단 액션 배치) -->
+      <div class="drawer-section drawer-footer-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="themeToggle">
+          <span id="themeIcon">🌙</span> <span id="themeLabel">다크 모드로 전환</span>
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm" id="resetProgressBtn">
+          3차시 진행률 초기화
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 상단 미니멀 글래스 헤더 (1·2차시와 동일한 규격·높이 65px) -->
   <header class="site-header">
     <div class="header-inner">
       <a href="index.html" class="brand brand-link" title="전체 차시 홈으로 이동">
@@ -32,67 +88,570 @@
       </a>
 
       <div class="header-controls">
-        <!-- 전체 차시 목록으로 돌아가는 버튼 -->
-        <a href="index.html" class="btn-back-home" title="전체 차시 목록으로 이동">← 전체 차시</a>
+        <!-- 1·2차시와 동일한 진행률 표시 바 -->
+        <div class="progress-summary" aria-live="polite">
+          <div class="progress-text">
+            <span>진행률</span>
+            <strong id="progressPercent">0%</strong>
+            <span class="progress-count">(<span id="completedCount">0</span>/<span id="totalCount">5</span>)</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
 
-        <!-- 라이트/다크 모드 전환 버튼 -->
-        <button type="button" class="icon-btn" id="portalThemeToggle" aria-label="화면 테마 전환" title="라이트/다크 모드 전환">
-          <span id="portalThemeIcon">🌙</span>
-        </button>
+        <span class="header-divider" aria-hidden="true"></span>
+
+        <div class="header-action-group">
+          <a href="index.html" class="btn-back-home" title="전체 차시 목록으로 이동">← 전체 차시</a>
+
+          <button type="button" class="btn btn-settings" id="openSettingsBtn" aria-haspopup="dialog" aria-controls="settingsDrawer">
+            <span aria-hidden="true">⚙️</span>
+            <span>설정</span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- 3차시 메인 히어로 타이틀 및 부제목 (다른 차시 페이지와 동일한 여백·위치 유지) -->
+  <!-- 히어로 헤더 -->
   <section class="store-hero">
     <div class="hero-headline-wrap">
       <h1 class="hero-display">
-        <span class="gradient-text">제미나이와 함께하는 워크스페이스,</span>
+        <span class="gradient-text">수업과 업무가 빨라지는 제미나이 사이드바,</span>
         <span class="muted-display">완전 초보 선생님을 위한 바이브코딩 첫걸음</span>
       </h1>
-      <p class="hero-subtitle">자료를 제작중입니다.</p>
+      <p class="hero-subtitle">
+        창을 여러 번 오갈 필요 없이 <strong>구글 프레젠테이션 · 스프레드시트 · 드라이브</strong> 오른쪽의
+        <strong>제미나이 사이드바(✦)</strong>를 열어 수업 자료 제작과 반복 업무를 한자리에서 빠르게 끝내 봅니다.
+      </p>
     </div>
+
+    <!-- 단계별 이동 점 인디케이터 (STEP 1 ~ STEP 5 + FAQ) -->
+    <nav class="step-dots-bar" id="stepNav" aria-label="단계별 이동">
+      <span class="current-step-caption" id="currentStepCaption">STEP 1 · 제미나이 사이드바 3분 이해 &amp; 열기</span>
+      <div class="step-dots" role="list">
+        <button type="button" class="step-nav-item step-dot active" data-nav-step="1" title="STEP 1 · 제미나이 사이드바 3분 이해" aria-label="STEP 1 제미나이 사이드바 3분 이해"></button>
+        <button type="button" class="step-nav-item step-dot" data-nav-step="2" title="STEP 2 · 학생 개인정보 보호 수칙" aria-label="STEP 2 학생 개인정보 보호 수칙"></button>
+        <button type="button" class="step-nav-item step-dot" data-nav-step="3" title="STEP 3 · 구글 프레젠테이션 활용" aria-label="STEP 3 구글 프레젠테이션 활용"></button>
+        <button type="button" class="step-nav-item step-dot" data-nav-step="4" title="STEP 4 · 구글 스프레드시트 활용" aria-label="STEP 4 구글 스프레드시트 활용"></button>
+        <button type="button" class="step-nav-item step-dot" data-nav-step="5" title="STEP 5 · 구글 드라이브 활용" aria-label="STEP 5 구글 드라이브 활용"></button>
+        <button type="button" class="step-nav-item step-dot" data-nav-step="faq" title="FAQ · 자주 묻는 질문 & 긴급 대처" aria-label="FAQ 자주 묻는 질문"></button>
+      </div>
+    </nav>
   </section>
 
-  <!-- 3차시 본문 영역 (추후 연수 자료가 들어갈 공간) -->
-  <main class="page-container"></main>
+  <!-- 메인 콘텐츠 영역 -->
+  <main class="page-container">
+    <!-- ================================================================
+         STEP 1: 제미나이 사이드바 3분 이해 & 열기
+         ================================================================ -->
+    <section class="step-card" id="step-1" data-step="1">
+      <div class="step-header">
+        <div class="step-title-group">
+          <span class="step-badge">STEP 1 · 개념 이해</span>
+          <h2>제미나이 사이드바 3분 이해 &amp; 열기</h2>
+        </div>
+        <label class="check-toggle">
+          <input type="checkbox" class="step-checkbox" data-step-check="1" />
+          <span>이해했어요</span>
+        </label>
+      </div>
+
+      <p class="step-desc">
+        일반 제미나이 채팅창과 달리, <strong>구글 워크스페이스 속 제미나이 사이드바</strong>는
+        지금 열어 둔 문서·슬라이드·표의 내용을 이미 읽은 상태에서 바로 도와주는 <strong>내 책상 옆 인공지능 조교</strong>입니다.
+      </p>
+
+      <!-- 1) 일반 채팅창 vs 사이드바 3가지 핵심 차이 -->
+      <ul class="metaphor-list" aria-label="제미나이 사이드바 3가지 강점">
+        <li class="metaphor-row">
+          <span class="metaphor-badge-icon" aria-hidden="true">1</span>
+          <div class="metaphor-row-body">
+            <span class="metaphor-row-title">복사·붙여넣기 없이 현재 파일 바로 이해</span>
+            <p class="metaphor-row-desc">보고 있는 문서나 발표 자료를 매번 복사해 다른 창에 붙일 필요 없이, 오른쪽 패널에서 바로 질문하고 요약할 수 있습니다.</p>
+          </div>
+        </li>
+        <li class="metaphor-row">
+          <span class="metaphor-badge-icon" aria-hidden="true">2</span>
+          <div class="metaphor-row-body">
+            <span class="metaphor-row-title">클릭 한 번으로 문서·슬라이드·표에 즉시 삽입</span>
+            <p class="metaphor-row-desc">사이드바가 제안한 활동지 문항, 발표자 노트, 함수 수식을 한 번에 본문에 넣거나 교체할 수 있습니다.</p>
+          </div>
+        </li>
+        <li class="metaphor-row">
+          <span class="metaphor-badge-icon" aria-hidden="true">3</span>
+          <div class="metaphor-row-body">
+            <span class="metaphor-row-title"><code>@</code> 기호로 내 구글 드라이브 자료 함께 연결</span>
+            <p class="metaphor-row-desc">질문창에 <code>@</code>를 입력하면 드라이브에 있는 다른 문서·PDF·슬라이드까지 불러와 한 번에 비교하고 정리할 수 있습니다.</p>
+          </div>
+        </li>
+      </ul>
+
+      <!-- 2) 오늘 3차시 3단계 흐름 타임라인 -->
+      <h3 class="sub-heading">오늘 3차시에서 익힐 3단계 흐름</h3>
+      <div class="flow-stepper" aria-label="3차시 3단계 흐름">
+        <div class="flow-step-item">
+          <span class="flow-step-num" aria-hidden="true">1</span>
+          <div>
+            <h4>사이드바 열기 · 안전 수칙</h4>
+            <p>오른쪽 ✦ 아이콘 실행과<br />개인정보 보호 원칙 확인</p>
+          </div>
+        </div>
+        <div class="flow-step-item">
+          <span class="flow-step-num" aria-hidden="true">2</span>
+          <div>
+            <h4>수업 자료 빠르게 제작</h4>
+            <p>구글 프레젠테이션으로<br />슬라이드 요약 · 대본 완성</p>
+          </div>
+        </div>
+        <div class="flow-step-item">
+          <span class="flow-step-num" aria-hidden="true">3</span>
+          <div>
+            <h4>표 · 파일 한 번에 정리</h4>
+            <p>스프레드시트 수식 · 드라이브<br />다중 파일 요약 자동화</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3) 클릭형 핵심 용어 사전 -->
+      <h3 class="sub-heading">제미나이 사이드바 핵심 용어 사전 <span style="font-size: 13px; font-weight: 600; color: var(--text-muted);">(눌러서 확인)</span></h3>
+      <div class="glossary-interactive">
+        <div class="glossary-chips" role="tablist" aria-label="제미나이 사이드바 용어 선택">
+          <button type="button" class="glossary-chip active" data-term="sidebar" role="tab" aria-selected="true">사이드바</button>
+          <button type="button" class="glossary-chip" data-term="mention" role="tab" aria-selected="false">@멘션</button>
+          <button type="button" class="glossary-chip" data-term="context" role="tab" aria-selected="false">컨텍스트</button>
+          <button type="button" class="glossary-chip" data-term="summary" role="tab" aria-selected="false">요약</button>
+          <button type="button" class="glossary-chip" data-term="prompt" role="tab" aria-selected="false">프롬프트</button>
+          <button type="button" class="glossary-chip" data-term="hallucination" role="tab" aria-selected="false">환각 현상</button>
+        </div>
+
+        <div class="glossary-detail-box" id="glossaryDetailBox" role="tabpanel" aria-live="polite">
+          <div class="glossary-detail-head">
+            <span class="glossary-detail-term" id="glossaryTermTitle">사이드바</span>
+            <span class="glossary-detail-en" id="glossaryTermEn">Side panel</span>
+          </div>
+          <p class="glossary-detail-desc" id="glossaryTermDesc">구글 문서·프레젠테이션·스프레드시트·드라이브 오른쪽 상단의 반짝이(✦) 아이콘을 누르면 열리는 인공지능 대화창입니다.</p>
+        </div>
+      </div>
+
+      <!-- 4) 계정별 표시 안내 -->
+      <h3 class="sub-heading">시작 전 확인: 내 계정에 따른 사이드바 사용 환경</h3>
+      <div class="account-compare-grid">
+        <div class="account-card account-card-primary">
+          <span class="account-badge">권장 · 교육용 구글 워크스페이스</span>
+          <h4>학교 · 교육청 구글 워크스페이스 계정</h4>
+          <ul class="account-list">
+            <li>구글 문서·프레젠테이션·스프레드시트·드라이브 오른쪽 상단에 <strong>✦ 제미나이 아이콘(Ask Gemini)</strong> 표시</li>
+            <li><code>@</code> 파일 연결, 내용 요약, 삽입·바꾸기 기능을 업무 흐름 안에서 바로 사용</li>
+            <li>교육용 계정의 데이터 보호 정책에 따라 안전하게 활용 가능</li>
+          </ul>
+        </div>
+        <div class="account-card">
+          <span class="account-badge account-badge-muted">참고 · 일반 개인 계정 (@gmail.com)</span>
+          <h4>개인 계정으로 참여하거나 아이콘이 없는 경우</h4>
+          <ul class="account-list">
+            <li>요금제에 따라 오른쪽 ✦ 사이드바 버튼이 보이지 않을 수 있습니다.</li>
+            <li>
+              <strong><button type="button" class="inline-modal-trigger" id="openLabsModalBtn">구글 워크스페이스 실험실</button></strong>에서 실험 기능을 신청·설치하면 개인 계정에서도 사이드바를 사용할 수 있습니다.
+            </li>
+            <li>바로 설치가 어려운 경우 무료 <strong>제미나이 웹사이트</strong>(<code>gemini.google.com</code>)를 새 탭으로 열어 동일하게 실습할 수 있습니다.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STEP 2: 수업·업무 활용 전 학생 개인정보 보호 수칙
+         ================================================================ -->
+    <section class="step-card step-card-privacy" id="step-2" data-step="2">
+      <div class="step-header">
+        <div class="step-title-group">
+          <span class="step-badge step-badge-danger">STEP 2 · 필수 안전 수칙</span>
+          <h2>인공지능에게 맡기기 전, 학생 개인정보와 비공개 문서를 꼭 확인하세요!</h2>
+        </div>
+        <label class="check-toggle">
+          <input type="checkbox" class="step-checkbox" data-step-check="2" />
+          <span>안전 수칙 숙지 완료</span>
+        </label>
+      </div>
+
+      <div class="privacy-hero-alert" role="alert">
+        <strong>🚨 <code>@</code> 파일 연결은 매우 편리하지만, 참조할 파일은 선생님이 직접 골라야 합니다.</strong>
+        <p style="margin: 0;">
+          학생 실명·성적·상담 기록·비공개 공문이 들어 있는 문서는 사이드바 질문이나 <code>@</code> 참조 대상에서 <strong>반드시 제외</strong>하세요.
+        </p>
+      </div>
+
+      <!-- STEP 2 미니멀 2탭 구조 (1·2차시와 동일) -->
+      <div class="tab-group">
+        <div class="tabs" role="tablist" aria-label="개인정보 보호 수칙 탭">
+          <button type="button" class="tab-btn active" data-tab-target="tab-s3-zones" role="tab" aria-selected="true">
+            🚫 금지 · ✅ 안전
+          </button>
+          <button type="button" class="tab-btn" data-tab-target="tab-s3-pledge" role="tab" aria-selected="false">
+            실습 전 안전 서약 <span class="tab-mini-badge" id="safetyTabBadge">0/4</span>
+          </button>
+        </div>
+
+        <!-- 탭 1: 금지 vs 안전 -->
+        <div class="tab-panel active" id="tab-s3-zones" role="tabpanel">
+          <div class="zone-grid">
+            <div class="zone-card zone-card-red">
+              <h3>🚫 질문 · <code>@</code> 참조 금지 자료</h3>
+              <ul class="zone-clean-list">
+                <li>
+                  <strong>학생 신상 · 연락처</strong>
+                  <span>실명 · 학번 · 반/번호 · 주소 · 학부모 연락처</span>
+                </li>
+                <li>
+                  <strong>평가 · 상담 민감 기록</strong>
+                  <span>성적 원본 · 생활기록부 · 상담 일지 · 진단 내용</span>
+                </li>
+                <li>
+                  <strong>비공개 학교 내부 문서</strong>
+                  <span>인사 · 징계 · 비공개 회의록 · 보안 공문</span>
+                </li>
+                <li>
+                  <strong>무검증 답변 그대로 사용</strong>
+                  <span>인공지능이 만든 수치·수식·규정을 확인 없이 확정</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="zone-card zone-card-green">
+              <h3>✅ 안전하게 활용하는 자료</h3>
+              <ul class="zone-clean-list">
+                <li>
+                  <strong>공개 교과 · 수업 자료</strong>
+                  <span>학습 목표 · 개념 정리 · 탐구 활동지 · 발표 슬라이드</span>
+                </li>
+                <li>
+                  <strong>가명 · 번호 예시 데이터</strong>
+                  <span>“학생 A” · “1~25번” 등 익명화된 시트 데이터</span>
+                </li>
+                <li>
+                  <strong>일반 업무 양식 · 계획</strong>
+                  <span>행사 체크리스트 · 공개 연수 안내 · 수업 흐름 초안</span>
+                </li>
+                <li>
+                  <strong>최종 교사 검토 완료본</strong>
+                  <span>수식·사실 여부·맞춤법을 선생님이 직접 확인한 자료</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 탭 2: 실습 전 안전 서약 체크리스트 -->
+        <div class="tab-panel" id="tab-s3-pledge" role="tabpanel">
+          <div class="safety-checklist-box">
+            <div class="safety-checklist-head">
+              <h3>실습 전 수업 · 업무 안전 서약</h3>
+              <span class="safety-badge-status" id="safetyBadgeStatus">0 / 4 확인됨</span>
+            </div>
+
+            <div class="safety-checklist">
+              <label class="safety-check-item">
+                <input type="checkbox" class="safety-check-input" data-safety-index="0" />
+                <span><strong>학생 실명·학번·성적·상담 내용</strong>을 사이드바 질문이나 붙여넣기에 포함하지 않겠습니다.</span>
+              </label>
+              <label class="safety-check-item">
+                <input type="checkbox" class="safety-check-input" data-safety-index="1" />
+                <span><code>@</code> 멘션으로 파일을 불러올 때 <strong>비공개 공문이나 개인정보 문서</strong>가 아닌지 꼭 확인하겠습니다.</span>
+              </label>
+              <label class="safety-check-item">
+                <input type="checkbox" class="safety-check-input" data-safety-index="2" />
+                <span>구글 스프레드시트 수식과 통계 요약은 <strong>샘플 데이터로 직접 결과값을 교차 확인</strong>하겠습니다.</span>
+              </label>
+              <label class="safety-check-item">
+                <input type="checkbox" class="safety-check-input" data-safety-index="3" />
+                <span>생성된 수업·업무 초안은 배포 전 <strong>교과 성취기준과 학교 실정에 맞게 직접 검수</strong>하겠습니다.</span>
+              </label>
+            </div>
+
+            <p class="safety-inline-tip">
+              <strong>실전 꿀팁:</strong> 설정창에 내 교과·학년을 적어 두면 아래 STEP 3~5의 프롬프트에 매번 입력할 필요 없이 자동으로 채워집니다!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STEP 3: 구글 프레젠테이션 · 수업 슬라이드 요약 & 발표자 노트
+         ================================================================ -->
+    <section class="step-card" id="step-3" data-step="3">
+      <div class="step-header">
+        <div class="step-title-group">
+          <span class="step-badge">STEP 3 · 구글 프레젠테이션</span>
+          <h2>구글 프레젠테이션에서 슬라이드 요약 &amp; 발표자 노트 자동 작성</h2>
+        </div>
+        <label class="check-toggle">
+          <input type="checkbox" class="step-checkbox" data-step-check="3" />
+          <span>완료했어요</span>
+        </label>
+      </div>
+
+      <p class="step-desc">
+        발표 자료가 길거나 수업 설명 멘트를 정리해야 할 때, 구글 프레젠테이션 오른쪽 사이드바를 열면
+        <strong>전체 내용 요약 · 새 슬라이드 구성 · 발표자 노트(대본)</strong>를 한 번에 도와줍니다.
+      </p>
+
+      <div class="callout callout-info">
+        <strong>내 교과 · 학년이 예시(<code>중2 과학</code>)로 보인다면?</strong>
+        <p>
+          아래 버튼을 눌러 선생님의 담당 교과·학년과 업무 역할을 입력하면 STEP 3~5의 모든 프롬프트에 자동 반영됩니다.
+        </p>
+        <div style="margin-top: 12px;">
+          <button type="button" class="btn btn-settings" id="step3OpenSettingsBtn">
+            <span>내 교과 · 역할 입력하기</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-card-head">
+          <span class="prompt-pill">구글 프레젠테이션 사이드바 프롬프트 · 발표자 노트 &amp; 도입 슬라이드</span>
+          <button type="button" class="btn btn-copy" data-copy-target="prompt-step3-slides">프롬프트 복사</button>
+        </div>
+        <p class="prompt-body" id="prompt-step3-slides"></p>
+      </div>
+
+      <ol class="instruction-list">
+        <li>구글 프레젠테이션(<strong><a href="https://slides.new" target="_blank" rel="noopener noreferrer" class="text-link">slides.new</a></strong> 또는 기존 수업 슬라이드)을 열고 오른쪽 상단 <strong>✦ 제미나이</strong>를 클릭합니다.</li>
+        <li>현재 프레젠테이션의 <strong>핵심 3줄 요약</strong>을 먼저 요청해 보거나, 위 프롬프트로 <strong>도입 질문 슬라이드·발표자 노트</strong>를 만들어 봅니다.</li>
+        <li>마음에 드는 설명 문장을 각 슬라이드 아래 <strong>발표자 노트(Speaker notes)</strong> 영역에 붙여넣어 두세요.</li>
+      </ol>
+
+      <div class="callout callout-tip">
+        <strong>2차시(구글 비즈)와 200% 연계되는 실전 꿀팁!</strong>
+        <p>
+          이렇게 구글 프레젠테이션에 <strong>발표자 노트</strong>를 미리 채워 두면, 2차시에서 배운 <strong>파일(File) → 슬라이드를 동영상으로(Slides to video)</strong> 기능을 쓸 때
+          해당 노트가 <strong>교육용 영상의 대본</strong>으로 바로 넘어와 작업 시간이 절반 이상 줄어듭니다!
+        </p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STEP 4: 구글 스프레드시트 · 구글 설문 응답 피드백 & 학생 발송
+         ================================================================ -->
+    <section class="step-card" id="step-4" data-step="4">
+      <div class="step-header">
+        <div class="step-title-group">
+          <span class="step-badge">STEP 4 · 구글 스프레드시트</span>
+          <h2>구글 설문 응답 피드백 자동 생성 &amp; 학생에게 돌려주기</h2>
+        </div>
+        <label class="check-toggle">
+          <input type="checkbox" class="step-checkbox" data-step-check="4" />
+          <span>완료했어요</span>
+        </label>
+      </div>
+
+      <p class="step-desc">
+        구글 설문으로 받은 수십 명의 서술형 응답을 하나씩 읽고 쓰느라 지치셨나요?
+        시트 안에서 <strong><code>=AI()</code> 함수 또는 제미나이 사이드바</strong>로 개별 피드백을 생성한 뒤,
+        <strong>Apps Script</strong>를 연결해 학생에게 깔끔하게 돌려줄 수 있습니다.
+      </p>
+
+      <ol class="instruction-list">
+        <li><strong>설문 응답 시트 연결</strong>: 구글 설문지 <strong>응답</strong> 탭 → <strong>Sheets로 연결</strong>을 눌러 응답이 쌓이는 구글 스프레드시트를 엽니다. <em>(실습에서는 실명·학번 대신 <strong>번호·가명</strong>과 본인 테스트 이메일만 사용하세요!)</em></li>
+        <li><strong>응답별 피드백 자동 생성 (택 1)</strong>: 아래 <code>=AI()</code> 수식을 빈 열(예: <code>D2</code>)에 넣어 아래로 채우거나, 오른쪽 <strong>✦ 제미나이 사이드바</strong>에 표 생성 프롬프트를 입력해 피드백 열을 만듭니다.</li>
+      </ol>
+
+      <div class="prompt-card">
+        <div class="prompt-card-head">
+          <span class="prompt-pill">방법 A · 시트 셀(D2)에 바로 넣는 =AI() 피드백 수식</span>
+          <button type="button" class="btn btn-copy" data-copy-target="prompt-step4-aiformula">수식 복사</button>
+        </div>
+        <p class="prompt-body" id="prompt-step4-aiformula"></p>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-card-head">
+          <span class="prompt-pill">방법 B · 제미나이 사이드바용 피드백 생성 프롬프트</span>
+          <button type="button" class="btn btn-copy" data-copy-target="prompt-step4-sheets">프롬프트 복사</button>
+        </div>
+        <p class="prompt-body" id="prompt-step4-sheets"></p>
+      </div>
+
+      <ol class="instruction-list" start="3">
+        <li><strong>학생 발송 자동화</strong>: 시트 상단 <strong>확장 프로그램 → Apps Script</strong>를 열고 오른쪽 <strong>✦ 제미나이 아이콘</strong>을 클릭해 아래 프롬프트로 발송 메뉴를 추가합니다.</li>
+        <li>저장 후 시트를 새로고침하면 상단에 <strong>피드백 발송</strong> 메뉴가 생깁니다. 피드백 내용을 눈으로 한 번 검수한 뒤 클릭 한 번으로 발송하세요!</li>
+      </ol>
+
+      <div class="prompt-card">
+        <div class="prompt-card-head">
+          <span class="prompt-pill">Apps Script 제미나이 사이드바용 · 피드백 일괄 발송 요청</span>
+          <button type="button" class="btn btn-copy" data-copy-target="prompt-step4-appsscript">프롬프트 복사</button>
+        </div>
+        <p class="prompt-body" id="prompt-step4-appsscript"></p>
+      </div>
+
+      <div class="callout callout-tip">
+        <strong>현장 적용 전 꼭 확인하세요!</strong>
+        <p>
+          ① <code>=AI()</code> 함수는 지원되는 구글 워크스페이스/구글 인공지능 요금제에서 사용할 수 있으며, 한 번에 처리할 수 있는 셀 수 제한이 있습니다.<br />
+          ② 학생에게 메일을 보내기 전에는 <strong>반드시 선생님이 피드백 열을 한 번 눈으로 검수</strong>해 환각 현상이나 어색한 표현을 바로잡아 주세요.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STEP 5: 구글 드라이브 · 폴더 검색 & 여러 자료 한 번에 정리
+         ================================================================ -->
+    <section class="step-card" id="step-5" data-step="5">
+      <div class="step-header">
+        <div class="step-title-group">
+          <span class="step-badge">STEP 5 · 구글 드라이브</span>
+          <h2>구글 드라이브에서 여러 수업·업무 파일 한 번에 비교·요약하기</h2>
+        </div>
+        <label class="check-toggle">
+          <input type="checkbox" class="step-checkbox" data-step-check="5" />
+          <span>완료했어요</span>
+        </label>
+      </div>
+
+      <p class="step-desc">
+        파일을 일일이 열어볼 필요 없이 <strong>구글 드라이브</strong> 사이드바에서
+        <strong><code>@</code> 멘션으로 여러 파일(문서·PDF·슬라이드)을 한꺼번에 불러와</strong> 핵심만 쏙 뽑아 정리합니다.
+      </p>
+
+      <div class="prompt-card">
+        <div class="prompt-card-head">
+          <span class="prompt-pill">구글 드라이브 사이드바 프롬프트 · 다중 파일 요약 &amp; 할 일 정리</span>
+          <button type="button" class="btn btn-copy" data-copy-target="prompt-step5-drive">프롬프트 복사</button>
+        </div>
+        <p class="prompt-body" id="prompt-step5-drive"></p>
+      </div>
+
+      <ol class="instruction-list">
+        <li><strong><a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="text-link">구글 드라이브</a></strong>를 열고 오른쪽 상단 <strong>✦ 제미나이</strong> 아이콘을 클릭합니다.</li>
+        <li>입력창에 <strong><code>@</code></strong>를 입력해 정리하고 싶은 수업 자료나 공개 연수 파일 2~3개를 선택합니다. <em>(2차시 샘플 PDF를 드라이브에 올려 두셨다면 바로 선택해 테스트해 보세요!)</em></li>
+        <li>위 프롬프트를 이어서 입력하면 여러 문서를 넘나들며 <strong>공통 핵심 내용 · 차이점 · 실행 체크리스트</strong>를 한눈에 정리해 줍니다.</li>
+      </ol>
+
+      <div class="callout callout-tip">
+        <strong>1 · 2 · 3차시를 하나로 잇는 선생님의 실전 루틴</strong>
+        <p>
+          <strong>3차시(제미나이 사이드바)</strong>로 슬라이드 발표자 노트·데이터 표·자료 요약을 빠르게 준비하고 →
+          <strong>2차시(구글 비즈)</strong>로 교육용 설명 영상을 만들고 →
+          <strong>1차시(안티그래비티 · 깃허브)</strong>로 우리 반 전용 웹페이지에 담아 링크 하나로 공유하면 수업 준비가 훨씬 가벼워집니다!
+        </p>
+      </div>
+
+      <div class="celebration-box hidden" id="celebrationBox" role="status" aria-live="polite">
+        <h3>축하합니다! 1·2·3차시 전 과정을 완주하셨습니다!</h3>
+        <p>이제 선생님은 구글 워크스페이스 안에서 창을 옮기지 않고도 제미나이 사이드바와 함께 수업 자료와 반복 업무를 안전하고 빠르게 완성할 수 있습니다.</p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         FAQ: 3차시 자주 묻는 질문 & 긴급 대처 가이드
+         ================================================================ -->
+    <section class="step-card" id="faq" data-step="faq">
+      <div class="step-header">
+        <div class="step-title-group">
+          <span class="step-badge">FAQ · 도우미</span>
+          <h2>자주 묻는 질문 &amp; 긴급 대처 가이드</h2>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>오른쪽 상단에 ✦ 제미나이(Ask Gemini) 아이콘이 안 보여요!</summary>
+          <p>
+            ① 브라우저 오른쪽 위 프로필 아이콘을 눌러 <strong>교육용 구글 워크스페이스 계정</strong>으로 로그인되어 있는지 먼저 확인하세요.<br />
+            ② 학교/교육청 관리자가 해당 계정의 제미나이 기능을 활성화하지 않은 경우일 수 있습니다. 이 경우 무료 <strong>제미나이 웹사이트</strong>(<code>gemini.google.com</code>)를 옆 탭에 열어 오늘의 프롬프트를 그대로 복사해 실습하실 수 있습니다.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>답변이 영어로 나오거나 말투가 어색해요.</summary>
+          <p>
+            프롬프트 맨 끝에 <strong>“한국어로, 중학생(또는 교사) 눈높이에 맞게 다정하고 간결한 말투로 작성해 줘”</strong>처럼
+            <strong>언어 · 대상 · 말투</strong>를 한 줄만 덧붙여 다시 요청하면 훨씬 자연스러운 결과가 나옵니다.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>구글 스프레드시트 수식을 넣었더니 #VALUE!, #REF! 같은 오류가 떠요.</summary>
+          <p>
+            당황하지 마시고 사이드바에 <strong>“방금 준 수식을 넣었더니 #VALUE! 오류가 났어. 내 표의 첫 줄은 제목이고 데이터는 2행부터 시작해. 원인을 설명하고 수정된 수식만 다시 알려 줘”</strong>라고 그대로 물어보세요!
+            행 번호와 실제 열 이름(예: A열, B열)을 정확히 알려주면 바로 고쳐 줍니다.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>@ 멘션 목록에 학생 정보가 포함된 비공개 파일이 같이 떠요.</summary>
+          <p>
+            검색창에 파일 이름이 자동 완성으로 뜨더라도, 선택하지 않으면 제미나이가 해당 파일을 읽지 않습니다.
+            안전한 실습을 위해 <strong>공개 수업 자료 전용 폴더</strong>를 따로 만들어 두고, 그 안의 파일 이름만 <code>@</code>로 선택하는 습관을 추천합니다.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>사이드바가 만든 수업 내용이나 통계가 정말 맞는지 어떻게 확인하나요?</summary>
+          <p>
+            인공지능은 간혹 그럴듯하게 틀린 정보를 만드는 <strong>환각 현상</strong>이 있을 수 있습니다.
+            교과 개념·교육과정 성취기준은 교과서나 공식 자료로, 시트 수식·통계는 샘플 숫자 몇 개를 손으로 계산해 <strong>선생님이 마지막으로 한 번 더 교차 확인</strong>하시면 가장 안전합니다.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- 단계별 보기 전용 하단 이동 바 -->
+    <nav class="step-pager" id="stepPager" aria-label="단계 이동">
+      <button type="button" class="btn btn-ghost btn-pager" id="prevStepBtn">← 이전 단계</button>
+      <span class="pager-indicator" id="stepPagerIndicator">STEP 1 / 5</span>
+      <button type="button" class="btn btn-gradient btn-pager" id="nextStepBtn">완료하고 다음 단계로 →</button>
+    </nav>
+  </main>
+
+  <!-- 개인 계정 제미나이 사이드바 설치 안내 모달 팝업 -->
+  <div class="guide-modal-backdrop hidden" id="labsModalBackdrop" aria-hidden="true"></div>
+  <div class="guide-modal hidden" id="labsModal" role="dialog" aria-modal="true" aria-labelledby="labsModalTitle">
+    <div class="guide-modal-header">
+      <div>
+        <span class="account-badge account-badge-muted">개인 계정(@gmail.com) 안내</span>
+        <h2 id="labsModalTitle">구글 워크스페이스 실험실에서 사이드바 켜기</h2>
+      </div>
+      <button type="button" class="icon-btn" id="closeLabsModalBtn" aria-label="안내 창 닫기">✕</button>
+    </div>
+
+    <div class="guide-modal-body">
+      <p class="guide-modal-desc">
+        일반 개인 계정에서 오른쪽 상단 <strong>✦ 제미나이 사이드바</strong>가 보이지 않을 때,
+        구글 공식 실험실(<strong>workspace.google.com/experiments</strong>)에서 기능을 활성화할 수 있습니다.
+      </p>
+
+      <ol class="instruction-list guide-modal-steps">
+        <li>아래 <strong>실험실 사이트 열기</strong> 버튼을 눌러 <code>https://workspace.google.com/experiments/</code>에 접속합니다.</li>
+        <li>사용할 <strong>개인 구글 계정(<code>@gmail.com</code>)</strong>으로 로그인한 뒤, 안내에 따라 <strong>제미나이 실험 기능(Sign up / 설치)</strong>을 활성화합니다.</li>
+        <li><strong>구글 문서 · 프레젠테이션 · 스프레드시트</strong> 탭을 새로고침한 뒤 오른쪽 상단 <strong>✦ 아이콘</strong>이 나타나는지 확인합니다.</li>
+      </ol>
+
+      <div class="callout callout-tip guide-modal-tip">
+        <strong>참고 사항</strong>
+        <p>계정·국가·출시 시점에 따라 활성화까지 시간이 걸리거나 일부 기능이 제한될 수 있습니다. 즉시 실습이 필요하다면 무료 <strong>제미나이 웹사이트</strong>(<code>gemini.google.com</code>)를 새 탭으로 열어 오늘의 프롬프트를 그대로 복사해 사용하세요.</p>
+      </div>
+    </div>
+
+    <div class="guide-modal-footer">
+      <button type="button" class="btn btn-ghost" id="labsModalCancelBtn">닫기</button>
+      <a href="https://workspace.google.com/experiments/" target="_blank" rel="noopener noreferrer" class="btn btn-gradient">실험실 사이트 열기 →</a>
+    </div>
+  </div>
+
+  <!-- 복사 완료 알림 토스트 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- 페이지 하단 푸터 -->
   <footer class="site-footer">
     <p>© 2026 Ma-Juhyeong · 지사중학교 | 인공지능 에이전트로 가는 가장 쉬운 비상구</p>
   </footer>
 
-  <!-- 공통 테마(라이트/다크 모드) 동기화 스크립트 -->
-  <script>
-    (function initSession3Theme() {
-      const KEY = "vibe-guide-theme";
-      const btn = document.getElementById("portalThemeToggle");
-      const icon = document.getElementById("portalThemeIcon");
-
-      // 선택된 테마를 문서에 적용하고 브라우저 저장소(localStorage)에 기록합니다.
-      function apply(theme) {
-        const safe = theme === "dark" ? "dark" : "light";
-        document.documentElement.setAttribute("data-theme", safe);
-        if (icon) icon.textContent = safe === "dark" ? "☀️" : "🌙";
-        try { localStorage.setItem(KEY, JSON.stringify(safe)); } catch (e) {}
-      }
-
-      // 이전에 저장해 둔 테마가 있으면 불러옵니다.
-      let saved = "light";
-      try {
-        const raw = localStorage.getItem(KEY);
-        if (raw) saved = JSON.parse(raw);
-      } catch (e) {}
-      apply(saved);
-
-      // 버튼 클릭 시 라이트 ↔ 다크 모드를 전환합니다.
-      if (btn) {
-        btn.addEventListener("click", () => {
-          const cur = document.documentElement.getAttribute("data-theme");
-          apply(cur === "dark" ? "light" : "dark");
-        });
-      }
-    })();
-  </script>
+  <!-- 3차시 전용 상호작용 스크립트 -->
+  <script src="session3.js?v=20261224-4"></script>
 </body>
 </html>

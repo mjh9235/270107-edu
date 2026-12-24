@@ -3396,6 +3396,13 @@ html[data-theme="dark"] .step-card-privacy .zone-card-green h3 {
   border-radius: var(--radius-inner);
 }
 
+/* 소제목(.sub-heading) 바로 아래에 오는 블록들은 12px 간격으로 통일 */
+.step-card .sub-heading + .flow-stepper,
+.step-card .sub-heading + .glossary-interactive,
+.step-card .sub-heading + .account-compare-grid {
+  margin-top: 12px;
+}
+
 .step-card .tab-panel > :first-child {
   margin-top: 0;
 }
@@ -4135,4 +4142,128 @@ html[data-theme="dark"] .step-card .zone-card-green h3 {
     flex: 1;
     justify-content: center;
   }
+}
+
+/* ==========================================================================
+   3차시(제미나이 사이드바) 인라인 모달 트리거 & 안내 모달 팝업
+   ========================================================================== */
+.inline-modal-trigger {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--primary);
+  font-family: var(--font-sans);
+  font-size: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.inline-modal-trigger:hover {
+  opacity: 0.78;
+}
+
+.guide-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(15, 23, 42, 0.48);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.guide-modal.hidden,
+.guide-modal-backdrop.hidden {
+  display: none;
+}
+
+.guide-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 95;
+  width: min(calc(100% - 32px), 560px);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: 26px;
+  border-radius: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.guide-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.guide-modal-header h2 {
+  margin: 10px 0 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.guide-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.guide-modal-desc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.guide-modal-desc strong {
+  color: var(--text);
+}
+
+.guide-modal-steps {
+  margin: 0;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.guide-modal-tip {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+
+.guide-modal-tip p {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.guide-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+.guide-modal-footer .btn {
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
 }

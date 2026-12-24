@@ -3205,18 +3205,14 @@ html[data-theme="dark"] .step-card-privacy .zone-card-green h3 {
 }
 
 .tab-btn.active .tab-mini-badge {
-  background: rgba(255, 255, 255, 0.24);
-  color: #ffffff;
+  background: var(--primary-soft);
+  color: var(--primary);
 }
 
-.tab-mini-badge.is-complete {
+.tab-mini-badge.is-complete,
+.tab-btn.active .tab-mini-badge.is-complete {
   background: var(--success-bg);
   color: var(--success-text);
-}
-
-.tab-btn.active .tab-mini-badge.is-complete {
-  background: rgba(255, 255, 255, 0.28);
-  color: #ffffff;
 }
 
 /* 안전 서약 체크리스트 및 하단 1줄 현장 팁 */

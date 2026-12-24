@@ -3927,6 +3927,9 @@ html[data-theme="dark"] .step-card .zone-card-green h3 {
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
+  /* 배경 물방울을 독립 GPU 합성 레이어로 격리해 스크롤 시 재그리기 부하를 차단합니다. */
+  contain: strict;
+  transform: translateZ(0);
 }
 
 /* 본문 히어로·카드·푸터를 항상 물방울 배경 위(z-index: 1)로 명시 분리해 가림 버그를 원천 차단합니다. */
@@ -3950,6 +3953,7 @@ html[data-theme="dark"] .step-card .zone-card-green h3 {
   box-shadow: var(--droplet-shadow);
   border-radius: 68% 32% 72% 28% / 38% 66% 34% 62%;
   will-change: transform, border-radius;
+  backface-visibility: hidden;
   transition: background 0.6s ease, box-shadow 0.6s ease, border-color 0.6s ease;
   animation: siriSingleDroplet 32s cubic-bezier(0.42, 0, 0.58, 1) infinite alternate;
 }
@@ -3977,7 +3981,7 @@ html[data-theme="dark"] .step-card .zone-card-green h3 {
   }
 }
 
-/* 물방울 배경이 카드 뒤로 은은하게 투과되도록 메인 카드에 프로스트 글래스 적용 */
+/* 물방울 배경이 카드 뒤로 은은하게 투과되도록 메인 카드에 경량 GPU 프로스트 글래스 적용 */
 .step-card,
 .session-card,
 .step-dots-bar,
@@ -3985,8 +3989,13 @@ html[data-theme="dark"] .step-card .zone-card-green h3 {
 .board-hero-card,
 .placeholder-card {
   background: var(--surface-card-glass);
-  backdrop-filter: blur(20px) saturate(170%);
-  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  transform: translateZ(0);
+}
+
+.site-header {
+  transform: translateZ(0);
 }
 
 /* 움직임 줄이기(접근성) 설정 시 배경 애니메이션 정지 */

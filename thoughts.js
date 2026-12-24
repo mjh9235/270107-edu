@@ -96,11 +96,11 @@ function updateConnectionBadge(mode) {
 
   if (mode === "live") {
     boardEl.connectionBadge.className = "connection-pill is-live";
-    boardEl.connectionBadge.textContent = "🟢 실시간 연결됨 (Firebase Firestore)";
+    boardEl.connectionBadge.textContent = "🟢 실시간 연결됨 (파이어베이스)";
     if (boardEl.clearDemoBtn) boardEl.clearDemoBtn.style.display = "none";
   } else {
     boardEl.connectionBadge.className = "connection-pill is-demo";
-    boardEl.connectionBadge.textContent = "🧪 로컬 체험 모드 (Firebase 연결 전)";
+    boardEl.connectionBadge.textContent = "🧪 로컬 체험 모드 (파이어베이스 연결 전)";
     if (boardEl.clearDemoBtn) boardEl.clearDemoBtn.style.display = "inline-flex";
   }
 }

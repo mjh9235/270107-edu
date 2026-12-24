@@ -188,13 +188,23 @@ function updatePersonalizedContent() {
   if (el.step7SiteUrl) el.step7SiteUrl.textContent = pagesUrl;
 
   if (el.promptStep5Record) {
-    el.promptStep5Record.textContent =
-      `내 1차시 수업 웹앱(${pagesUrl})의 사용 방법을 소개하는 시연 영상을 자동으로 녹화해 줘.\n` +
-      `1) 브라우저를 16:9(1280x720) 크기로 열어 웹앱에 접속하고, 첫 화면을 3초간 보여 준 뒤\n` +
-      `2) 핵심 기능([보여 주고 싶은 버튼·입력·결과 화면])을 천천히 순서대로 클릭·시연해 줘. (각 동작 사이에 2~3초 여유 두기)\n` +
-      `3) 학생 실명·학번 등 개인정보는 절대 넣지 말고 가명이나 예시 데이터만 사용해 줘.\n` +
-      `4) 녹화가 끝나면 구글 비즈에 바로 올릴 수 있도록 H.264 MP4 파일(demo-webapp.mp4)로 프로젝트 폴더에 저장해 줘.\n` +
-      `5) 마지막으로 이 시연 흐름에 딱 맞는 다정한 말투의 60초 설명 대본(구글 비즈 텔레프롬프터용)도 함께 작성해 줘.`;
+    // 보안상 안전하게 DOM 노드로 조립해, 설정에서 입력한 주소만 인라인 코드(<code>) 형태로 강조합니다.
+    el.promptStep5Record.textContent = "";
+    const urlCode = document.createElement("code");
+    urlCode.textContent = pagesUrl;
+
+    el.promptStep5Record.appendChild(document.createTextNode("내 1차시 수업 웹앱("));
+    el.promptStep5Record.appendChild(urlCode);
+    el.promptStep5Record.appendChild(
+      document.createTextNode(
+        `)의 사용 방법을 소개하는 시연 영상을 자동으로 녹화해 줘.\n` +
+        `1) 브라우저를 16:9(1280x720) 크기로 열어 웹앱에 접속하고, 첫 화면을 3초간 보여 준 뒤\n` +
+        `2) 핵심 기능([보여 주고 싶은 버튼·입력·결과 화면])을 천천히 순서대로 클릭·시연해 줘. (각 동작 사이에 2~3초 여유 두기)\n` +
+        `3) 학생 실명·학번 등 개인정보는 절대 넣지 말고 가명이나 예시 데이터만 사용해 줘.\n` +
+        `4) 녹화가 끝나면 구글 비즈에 바로 올릴 수 있도록 H.264 MP4 파일(demo-webapp.mp4)로 프로젝트 폴더에 저장해 줘.\n` +
+        `5) 마지막으로 이 시연 흐름에 딱 맞는 다정한 말투의 60초 설명 대본(구글 비즈 텔레프롬프터용)도 함께 작성해 줘.`
+      )
+    );
   }
 }
 

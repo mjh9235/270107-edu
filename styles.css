@@ -3445,6 +3445,17 @@ html[data-theme="dark"] .step-card-privacy .zone-card-green h3 {
   line-height: var(--lh-body);
 }
 
+/* 프롬프트 박스 안에 자동 치환된 사용자 주소 등 인라인 코드도 1차시 본문과 동일한 알약 형태로 표시 */
+.step-card .prompt-body code {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  color: var(--text);
+}
+
 .step-card .think-answer,
 .step-card .faq-item {
   padding: 18px 20px;

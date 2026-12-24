@@ -116,16 +116,29 @@ body {
   line-height: 1.65;
   letter-spacing: -0.015em;
   word-break: keep-all;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* 모든 웹페이지의 제목·본문·목록·버튼 등에서 한글이 어절 단위로 줄바꿈되도록 통일합니다. */
+h1,
+h2,
+h3,
+h4,
+p,
+li,
+label,
+summary,
+a,
 button,
 input,
 select,
 textarea {
   font-family: var(--font-sans);
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 code,
@@ -801,7 +814,8 @@ pre {
   line-height: 1.65;
   overflow-x: auto;
   white-space: pre-wrap;
-  word-break: break-word;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 .scrollable-code {

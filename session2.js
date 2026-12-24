@@ -463,11 +463,12 @@ function init() {
   });
   updateSafetyChecklistUI();
 
-  // 시작 단계 복원 (?start=1 파라미터 지원)
+  // 시작 단계 복원 (?start=1 파라미터가 있으면 최우선으로 적용하고 저장값도 갱신)
   const params = new URLSearchParams(window.location.search);
   const startParam = params.get("start");
   if (startParam && STEP_ORDER.includes(startParam)) {
     state.currentStep = startParam;
+    writeStorage(STORAGE_KEYS.currentStep, startParam);
   } else {
     const savedStep = readStorage(STORAGE_KEYS.currentStep, "1");
     state.currentStep = STEP_ORDER.includes(savedStep) ? savedStep : "1";

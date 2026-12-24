@@ -1,27 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
-    <!-- 1안 시그니처 그라데이션 배경 (블루 → 인디고 → 바이올렛 → 로즈) -->
+    <!-- 시그니처 그라데이션 배경 (블루 → 인디고 → 바이올렛 → 로즈) -->
     <linearGradient id="exitBg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#4285f4"/>
       <stop offset="38%" stop-color="#5e72eb"/>
       <stop offset="72%" stop-color="#9b72cb"/>
       <stop offset="100%" stop-color="#d96570"/>
     </linearGradient>
-    <!-- 배경과 선명하게 구분되는 에메랄드 비상구 포털 문 -->
-    <linearGradient id="exitDoor" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#34d399"/>
-      <stop offset="100%" stop-color="#059669"/>
+    <!-- 문 안쪽 시그니처 그라데이션 별빛(✦) -->
+    <linearGradient id="exitStar" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4285f4"/>
+      <stop offset="55%" stop-color="#7c5ce6"/>
+      <stop offset="100%" stop-color="#d96570"/>
     </linearGradient>
   </defs>
-  <!-- 3안 둥근 사각 앱 아이콘 배지 -->
+  <!-- 둥근 사각 앱 아이콘 배지 -->
   <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#exitBg)"/>
-  <!-- 에메랄드 비상구 포털 문 + 은은한 밝은 테두리 -->
-  <rect x="35" y="13" width="17" height="38" rx="4.5" fill="url(#exitDoor)" stroke="rgba(255,255,255,0.65)" stroke-width="1.5"/>
-  <!-- 비상구 문 안쪽 AI 별빛(✦) -->
-  <path d="M44.5 22.5l1.2 2.7 2.7 1.2-2.7 1.2-1.2 2.7-1.2-2.7-2.7-1.2 2.7-1.2z" fill="#ffffff"/>
-  <!-- 비상구로 뛰어드는 사람 픽토그램 -->
-  <circle cx="26.5" cy="19.5" r="4.1" fill="#ffffff"/>
-  <path d="M14 28.8l6.8-3.2 5.2 2.2 5.6-2" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M26 26.8l-2 8.2 7.4 4.3 2.6 7.7" fill="none" stroke="#ffffff" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M24 35l-6 4.8-4.2 5.2" fill="none" stroke="#ffffff" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 입체 열린 순백 비상구 문 -->
+  <path d="M36 14.5 C36 13.1 37.2 12.1 38.6 12.4 L51.4 15.2 C52.4 15.4 53 16.3 53 17.3 L53 46.7 C53 47.7 52.4 48.6 51.4 48.8 L38.6 51.6 C37.2 51.9 36 50.9 36 49.5 Z" fill="#ffffff"/>
+  <!-- 문 안쪽 곡선 제미나이 ✦ 별빛 -->
+  <path d="M44.6 24 C45.2 28.4 46.6 29.8 50.6 30.4 C46.6 31 45.2 32.4 44.6 36.8 C44 32.4 42.6 31 38.6 30.4 C42.6 29.8 44 28.4 44.6 24 Z" fill="url(#exitStar)"/>
+  <!-- 정제된 비상구 러너 픽토그램 -->
+  <circle cx="25.5" cy="18.2" r="4.1" fill="#ffffff"/>
+  <path d="M12.5 29.8 L18.2 25.2 C19.1 24.5 20.3 24.3 21.4 24.7 L26.2 26.5 L31.2 24.6" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M24.2 26.6 L21.4 35.6 L27.6 39.8 L29.6 47.2" fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M21.4 35.6 L16.2 40.6 L12.2 45.8" fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

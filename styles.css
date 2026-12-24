@@ -415,6 +415,28 @@ pre {
   box-shadow: 0 2px 10px rgba(94, 114, 235, 0.36);
 }
 
+/* 맨 오른쪽 FAQ 도트: 일반 STEP 도트와 구분되도록 흰색으로 강조 */
+.step-dot[data-nav-step="faq"]:not(.active) {
+  background: #ffffff;
+  border: 1.5px solid var(--text-muted);
+}
+
+.step-dot[data-nav-step="faq"]:not(.active):hover {
+  background: #ffffff;
+  border-color: var(--text);
+}
+
+[data-theme="dark"] .step-dot[data-nav-step="faq"]:not(.active) {
+  background: #ffffff;
+  border-color: #ffffff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.28);
+}
+
+[data-theme="dark"] .step-dot[data-nav-step="faq"]:not(.active):hover {
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.24);
+}
+
 /* 5. 메인 컨테이너 (홈·차시별 화면 동일 규격) */
 .page-container {
   width: min(100%, var(--page-max));

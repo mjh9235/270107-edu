@@ -1978,6 +1978,7 @@ a.btn {
 }
 
 .think-memo-textarea {
+  display: block;
   width: 100%;
   min-height: 76px;
   padding: 12px 14px;

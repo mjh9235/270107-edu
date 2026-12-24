@@ -332,8 +332,8 @@ pre {
 
 /* 8개 버튼 대신 깔끔한 한 줄 점 진행 인디케이터 */
 .step-dots-bar {
-  margin-top: 22px;
-  padding: 12px 18px;
+  margin-top: 24px;
+  padding: 16px 24px;
   border-radius: var(--radius-pill);
   background: var(--surface);
   border: 1px solid var(--border);
@@ -341,25 +341,27 @@ pre {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 18px;
   flex-wrap: wrap;
 }
 
 .current-step-caption {
-  font-size: 13px;
+  font-size: clamp(16px, 2vw, 18.5px);
   font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
   color: var(--text);
 }
 
 .step-dots {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .step-dot {
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
   padding: 0;
   border: none;
   border-radius: var(--radius-pill);
@@ -378,9 +380,9 @@ pre {
 }
 
 .step-dot.active {
-  width: 28px;
+  width: 34px;
   background: var(--gemini-gradient);
-  box-shadow: 0 2px 10px rgba(94, 114, 235, 0.35);
+  box-shadow: 0 2px 12px rgba(94, 114, 235, 0.38);
 }
 
 /* 5. 메인 컨테이너 (홈·차시별 화면 동일 규격) */

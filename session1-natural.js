@@ -679,7 +679,66 @@ function downloadGeminiFile() {
   showToast("GEMINI.md 파일이 다운로드되었습니다! 📁");
 }
 
-// 24. 탭 전환 (STEP 4 예시 A / 예시 B)
+// 24. 탭 전환 (STEP 4 예시 A / 예시 B) & STEP 1 클릭형 용어 알약(Chip)
+const GLOSSARY_TERMS = {
+  repo: {
+    title: "저장소",
+    en: "Repository",
+    desc: "내 프로젝트 파일들을 모아두는 깃허브 속 ‘전용 폴더’입니다. 수업 과목별 폴더를 만드는 것과 똑같아요."
+  },
+  commit: {
+    title: "커밋",
+    en: "Commit",
+    desc: "지금까지 작업한 내용에 “여기까지 완료!” 하고 저장 도장을 찍는 것입니다. 나중에 실수해도 이 도장 시점으로 돌아올 수 있어요."
+  },
+  push: {
+    title: "푸시",
+    en: "Push",
+    desc: "내 컴퓨터에 도장 찍어둔 파일을 깃허브 인터넷 보관함으로 밀어 올리는(업로드하는) 작업입니다."
+  },
+  deploy: {
+    title: "배포",
+    en: "Deploy",
+    desc: "깃허브에 올려둔 코드를 실제 학생과 동료 선생님이 접속할 수 있는 인터넷 웹사이트 주소로 공개하는 과정입니다."
+  },
+  vibe: {
+    title: "바이브코딩",
+    en: "Vibe Coding",
+    desc: "어려운 프로그래밍 문법을 직접 외워 치지 않고, AI와 자연어로 대화하며 원하는 앱과 웹페이지를 만드는 방식입니다."
+  },
+  public: {
+    title: "Public (공개 저장소)",
+    en: "Public Repository",
+    desc: "무료 웹사이트 배포(GitHub Pages)가 가능한 대신 전 세계 누구나 파일을 볼 수 있는 설정입니다. 그래서 학생 개인정보는 절대 올리면 안 됩니다!"
+  }
+};
+
+function initGlossaryChips() {
+  const chips = document.querySelectorAll(".glossary-chip[data-term]");
+  const titleEl = document.getElementById("glossaryTermTitle");
+  const enEl = document.getElementById("glossaryTermEn");
+  const descEl = document.getElementById("glossaryTermDesc");
+  if (!chips.length || !titleEl || !enEl || !descEl) return;
+
+  chips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const key = chip.getAttribute("data-term");
+      const info = GLOSSARY_TERMS[key];
+      if (!info) return;
+
+      chips.forEach((c) => {
+        const active = c === chip;
+        c.classList.toggle("active", active);
+        c.setAttribute("aria-selected", String(active));
+      });
+
+      titleEl.textContent = info.title;
+      enEl.textContent = info.en;
+      descEl.textContent = info.desc;
+    });
+  });
+}
+
 function initTabs() {
   document.querySelectorAll(".tab-group").forEach((group) => {
     const buttons = group.querySelectorAll(".tab-btn");
@@ -744,6 +803,7 @@ function init() {
 
   applyViewMode(readStorage(STORAGE_KEYS.viewMode, "step"));
   initThinkSection();
+  initGlossaryChips();
   initTabs();
 
   // 이벤트 연결: 설정 드로어

@@ -2842,3 +2842,227 @@ textarea::placeholder {
   font-size: clamp(17px, 2vw, 18.5px);
   line-height: 1.48;
 }
+
+/* ==========================================================================
+   23. STEP 1 미니멀 UI 개편 (구분선 리스트 · 연결형 타임라인 · 클릭형 용어 알약)
+   ========================================================================== */
+
+/* 1) 깃허브 3가지 역할: 무거운 박스 대신 여백과 얇은 구분선으로 정리한 미니멀 리스트 */
+.metaphor-list {
+  list-style: none;
+  margin: 12px 0 28px;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.metaphor-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.metaphor-badge-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.metaphor-row-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.metaphor-row-title {
+  font-size: var(--text-card-title);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.metaphor-row-desc {
+  margin: 0;
+  font-size: var(--text-body-sm);
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* 2) 자동 배포 3단계 흐름: 하나의 연결된 가로 타임라인 스텝퍼 */
+.flow-stepper {
+  margin: 14px 0 28px;
+  padding: 24px 20px;
+  border-radius: 20px;
+  background: var(--gemini-soft-bg);
+  border: 1px solid rgba(94, 114, 235, 0.2);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  position: relative;
+}
+
+.flow-step-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 0 8px;
+}
+
+/* 단계 사이를 이어주는 연결선 (마지막 단계 제외) */
+.flow-step-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: calc(50% + 26px);
+  width: calc(100% - 36px);
+  height: 2px;
+  background: linear-gradient(90deg, rgba(66, 133, 244, 0.45), rgba(155, 114, 203, 0.45));
+  pointer-events: none;
+}
+
+.flow-step-num {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid rgba(94, 114, 235, 0.35);
+  color: var(--primary);
+  font-size: 16px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 4px 12px rgba(66, 133, 244, 0.12);
+}
+
+.flow-step-item.is-final .flow-step-num {
+  background: var(--gemini-gradient);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(94, 114, 235, 0.35);
+}
+
+.flow-step-item h4 {
+  margin: 2px 0 0;
+  font-size: var(--text-card-title);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.flow-step-item p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* 3) 초보 용어 사전: 클릭형 알약(Chip) + 단일 설명 패널 */
+.glossary-interactive {
+  margin-top: 12px;
+}
+
+.glossary-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.glossary-chip {
+  padding: 8px 15px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.glossary-chip:hover {
+  transform: translateY(-1px);
+  color: var(--text);
+  border-color: var(--gemini-indigo);
+}
+
+.glossary-chip.active {
+  background: var(--gemini-gradient);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 3px 12px rgba(94, 114, 235, 0.28);
+}
+
+.glossary-detail-box {
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: fadeSlideIn 0.2s ease;
+}
+
+.glossary-detail-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.glossary-detail-term {
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.glossary-detail-en {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.glossary-detail-desc {
+  margin: 0;
+  font-size: var(--text-body);
+  color: var(--text);
+  line-height: 1.65;
+}
+
+@media (max-width: 720px) {
+  .flow-stepper {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 20px 18px;
+  }
+
+  .flow-step-item {
+    flex-direction: row;
+    text-align: left;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 0;
+  }
+
+  .flow-step-item:not(:last-child)::after {
+    display: none;
+  }
+
+  .flow-step-num {
+    flex-shrink: 0;
+  }
+}

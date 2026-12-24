@@ -16,7 +16,7 @@
     href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Google+Sans+Code:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261224-23" />
+  <link rel="stylesheet" href="styles.css?v=20261224-24" />
 </head>
 <body>
   <!-- 화면 전체를 유영하는 비정형 3D 물방울 배경 -->
@@ -90,24 +90,28 @@
       </a>
 
       <div class="header-controls">
-        <!-- 2차시 진행률 표시 -->
-        <div class="header-progress" title="2차시 연수 진행률">
-          <span class="header-progress-text" id="progressText">0 / 7 완료</span>
-          <div class="header-progress-track">
-            <div class="header-progress-fill" id="progressFill"></div>
+        <!-- 1차시와 동일한 진행률 표시 바 -->
+        <div class="progress-summary" aria-live="polite">
+          <div class="progress-text">
+            <span>진행률</span>
+            <strong id="progressPercent">0%</strong>
+            <span class="progress-count">(<span id="completedCount">0</span>/<span id="totalCount">7</span>)</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+            <div class="progress-fill" id="progressFill"></div>
           </div>
         </div>
 
         <span class="header-divider" aria-hidden="true"></span>
 
-        <!-- 전체 차시 목록으로 돌아가기 -->
-        <a href="index.html" class="btn-back-home" title="전체 차시 목록으로 이동">← 전체 차시</a>
+        <div class="header-action-group">
+          <a href="index.html" class="btn-back-home" title="전체 차시 목록으로 이동">← 전체 차시</a>
 
-        <!-- 통합 설정 버튼 -->
-        <button type="button" class="btn-settings" id="openSettingsBtn" aria-label="연수 설정 열기">
-          <span aria-hidden="true">⚙️</span>
-          <span>설정</span>
-        </button>
+          <button type="button" class="btn btn-settings" id="openSettingsBtn" aria-haspopup="dialog" aria-controls="settingsDrawer">
+            <span aria-hidden="true">⚙️</span>
+            <span>설정</span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -258,7 +262,7 @@
       </div>
 
       <ol class="instruction-list">
-        <li>크롬 브라우저 새 탭을 열고 주소창에 <strong><a href="https://vids.new" target="_blank" rel="noopener noreferrer">vids.new</a></strong>를 입력하거나, <strong>구글 드라이브 → 새로 만들기 → Google Vids</strong>를 클릭해 화면이 열리는지 확인합니다.</li>
+        <li>크롬 브라우저 새 탭을 열고 주소창에 <strong><a href="https://vids.new" target="_blank" rel="noopener noreferrer" class="text-link">vids.new</a></strong>를 입력하거나, <strong>구글 드라이브 → 새로 만들기 → Google Vids</strong>를 클릭해 화면이 열리는지 확인합니다.</li>
         <li>학교 계정이 여러 개 로그인되어 있다면 오른쪽 위 프로필 아이콘을 눌러 <strong>교육용 구글 워크스페이스 계정</strong>이 선택되었는지 확인하세요.</li>
       </ol>
     </section>
@@ -410,7 +414,7 @@
       </div>
 
       <ol class="instruction-list">
-        <li><strong><a href="https://vids.new" target="_blank" rel="noopener noreferrer">vids.new</a></strong>에 접속해 <strong>동영상 기획하기(Plan your video story / Help me create)</strong>를 클릭하고 위 프롬프트를 붙여넣어 초안을 생성합니다. <em>(개인 계정이라 메뉴가 보이지 않으면 <strong>템플릿(Templates) → 교육(Education)</strong> 중 마음에 드는 템플릿을 선택하세요.)</em></li>
+        <li><strong><a href="https://vids.new" target="_blank" rel="noopener noreferrer" class="text-link">vids.new</a></strong>에 접속해 <strong>동영상 기획하기(Plan your video story / Help me create)</strong>를 클릭하고 위 프롬프트를 붙여넣어 초안을 생성합니다. <em>(개인 계정이라 메뉴가 보이지 않으면 <strong>템플릿(Templates) → 교육(Education)</strong> 중 마음에 드는 템플릿을 선택하세요.)</em></li>
         <li>아래쪽 <strong>타임라인(장면 목록)</strong>에서 장면 카드를 클릭해 텍스트를 내 교과명·수업 제목으로 직접 고쳐 봅니다.</li>
         <li>오른쪽 도구 모음에서 <strong>스톡(Stock)</strong>을 눌러 어울리는 배경 영상이나 아이콘을 1개 바꿔 보고, <strong>오디오(Audio)</strong>에서 차분한 배경음악을 추가합니다.</li>
         <li>오른쪽 위 <strong>미리보기(▶)</strong>를 눌러 장면 전환과 음악이 자연스럽게 재생되는지 확인합니다.</li>
@@ -671,6 +675,6 @@
   </footer>
 
   <!-- 2차시 전용 상호작용 스크립트 -->
-  <script src="session2.js?v=20261224-1"></script>
+  <script src="session2.js?v=20261224-2"></script>
 </body>
 </html>

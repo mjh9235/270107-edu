@@ -92,7 +92,10 @@ const el = {
   promptStep5Record: document.getElementById("prompt-step5-record"),
 
   currentStepCaption: document.getElementById("currentStepCaption"),
-  progressText: document.getElementById("progressText"),
+  progressPercent: document.getElementById("progressPercent"),
+  completedCount: document.getElementById("completedCount"),
+  totalCount: document.getElementById("totalCount"),
+  progressBar: document.getElementById("progressBar"),
   progressFill: document.getElementById("progressFill"),
   stepPager: document.getElementById("stepPager"),
   prevStepBtn: document.getElementById("prevStepBtn"),
@@ -293,7 +296,10 @@ function updateProgressUI() {
 
   const total = PROGRESS_STEPS.length;
   const percent = Math.round((doneCount / total) * 100);
-  if (el.progressText) el.progressText.textContent = `${doneCount} / ${total} 완료`;
+  if (el.progressPercent) el.progressPercent.textContent = `${percent}%`;
+  if (el.completedCount) el.completedCount.textContent = String(doneCount);
+  if (el.totalCount) el.totalCount.textContent = String(total);
+  if (el.progressBar) el.progressBar.setAttribute("aria-valuenow", String(percent));
   if (el.progressFill) el.progressFill.style.width = `${percent}%`;
 
   if (el.celebrationBox) {

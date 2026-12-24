@@ -3396,6 +3396,13 @@ html[data-theme="dark"] .step-card-privacy .zone-card-green h3 {
   border-radius: var(--radius-inner);
 }
 
+/* 소제목(.sub-heading) 바로 아래에 오는 블록들은 12px 간격으로 통일 */
+.step-card .sub-heading + .flow-stepper,
+.step-card .sub-heading + .glossary-interactive,
+.step-card .sub-heading + .account-compare-grid {
+  margin-top: 12px;
+}
+
 .step-card .tab-panel > :first-child {
   margin-top: 0;
 }
@@ -4251,4 +4258,12 @@ html[data-theme="dark"] .step-card .zone-card-green h3 {
   gap: 8px;
   padding-top: 6px;
   border-top: 1px solid var(--border);
+}
+
+.guide-modal-footer .btn {
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
 }

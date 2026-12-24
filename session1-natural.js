@@ -29,7 +29,7 @@ const STEP_CAPTIONS = {
   "0": "STEP 0 · 생각 열기 (왜 깃허브? 왜 안티그래비티?)",
   "1": "STEP 1 · 깃허브 3분 이해 & 전체 흐름",
   "2": "STEP 2 · [필수] 학생 자료·개인정보 절대 보호 가이드",
-  "3": "STEP 3 · 폴더 준비 & 자연어로 AI 규칙 만들기",
+  "3": "STEP 3 · 폴더 준비 & 자연어로 인공지능 규칙 만들기",
   "4": "STEP 4 · 자연어 한 줄로 첫 수업 웹페이지 만들기",
   "5": "STEP 5 · 깃허브 빈 저장소 & 깃허브 데스크톱 로그인",
   "6": "STEP 6 · 자연어로 보안 점검 & 자동 배포 연결",
@@ -48,14 +48,14 @@ const DEFAULT_PROFILE = {
 // 4. OS별 참고 안내 사전 (접이식 참고 명령어 및 강력 새로고침 단축키에만 사용)
 const OS_REF = {
   windows: {
-    installLabel: "Windows PowerShell · Git 설치 (참고용)",
+    installLabel: "Windows PowerShell · 깃 설치 (참고용)",
     installCmd: "winget install --id Git.Git -e --source winget",
     configLabel: "Windows PowerShell · 작성자 정보 등록 (참고용)",
     refreshKey: "Ctrl + F5",
     faqRefreshHtml: "<code>Ctrl + Shift + R</code> 또는 <code>Ctrl + F5</code>"
   },
   macos: {
-    installLabel: "macOS 터미널 · Git 설치 (참고용)",
+    installLabel: "macOS 터미널 · 깃 설치 (참고용)",
     installCmd: "xcode-select --install",
     configLabel: "macOS 터미널 · 작성자 정보 등록 (참고용)",
     refreshKey: "Cmd + Shift + R",
@@ -342,7 +342,7 @@ function updatePersonalizedContent() {
       `1. 먼저 프로젝트 전체에 학생 이름·학번·사진·연락처 같은 개인정보나 비밀번호·API 키가 없는지 보안 검사를 해줘.\n` +
       `2. 민감한 파일이 실수로 올라가지 않도록 .gitignore 파일을 만들어 줘.\n` +
       `3. 앞으로 내가 수정해서 올릴 때마다 깃허브 페이지로 자동 배포되도록 .github/workflows/deploy.yml 파일을 만들어 줘.\n` +
-      `4. 이 폴더를 Git으로 초기화하고 원격 저장소(${repoGitUrl})와 연결한 뒤, 첫 한글 커밋을 완료해 줘.`;
+      `4. 이 폴더를 깃으로 초기화하고 원격 저장소(${repoGitUrl})와 연결한 뒤, 첫 한글 커밋을 완료해 줘.`;
   }
 
   // 접이식 참고 명령어 업데이트
@@ -711,7 +711,7 @@ const GLOSSARY_TERMS = {
   vibe: {
     title: "바이브코딩",
     en: "Vibe Coding",
-    desc: "어려운 프로그래밍 문법을 직접 외워 치지 않고, AI와 자연어로 대화하며 원하는 앱과 웹페이지를 만드는 방식입니다."
+    desc: "어려운 프로그래밍 문법을 직접 외워 치지 않고, 인공지능과 자연어로 대화하며 원하는 앱과 웹페이지를 만드는 방식입니다."
   },
   public: {
     title: "Public (공개 저장소)",

@@ -861,23 +861,23 @@ function init() {
 
   el.downloadGeminiBtn?.addEventListener("click", downloadGeminiFile);
 
-  // 이벤트 연결: 체크·메모 초기화
+  // 이벤트 연결: 1차시 진행률 초기화 (작성한 생각 메모와 제출 상태는 유지)
   el.resetProgressBtn?.addEventListener("click", () => {
+    if (!window.confirm("1차시 체크리스트와 안전 서약 진행률을 초기화할까요? (작성한 생각 메모와 내 정보는 유지됩니다)")) {
+      return;
+    }
     document.querySelectorAll(".step-checkbox").forEach((b) => { b.checked = false; });
     document.querySelectorAll(".safety-check-input").forEach((b) => { b.checked = false; });
-    if (el.memoGithub) el.memoGithub.value = "";
-    if (el.memoAntigravity) el.memoAntigravity.value = "";
-    const countGithub = document.getElementById("charCountGithub");
-    const countAgy = document.getElementById("charCountAntigravity");
-    if (countGithub) countGithub.textContent = "0 / 500";
-    if (countAgy) countAgy.textContent = "0 / 500";
-    writeStorage(STORAGE_KEYS.memos, { github: "", antigravity: "" });
-    writeStorage(STORAGE_KEYS.submitted, { github: false, antigravity: false });
-    setQuestionUnlocked("github", false);
-    setQuestionUnlocked("antigravity", false);
+    try {
+      localStorage.removeItem(STORAGE_KEYS.checks);
+      localStorage.removeItem(STORAGE_KEYS.safetyChecks);
+      localStorage.removeItem(STORAGE_KEYS.currentStep);
+    } catch (e) {}
     updateProgressUI();
     updateSafetyChecklistUI();
-    showToast("체크 상태와 메모 잠금 상태가 초기화되었습니다.");
+    goToStep("0", true);
+    closeSettingsDrawer();
+    showToast("1차시 진행률을 초기화했습니다. (작성한 메모는 유지됩니다)");
   });
 }
 

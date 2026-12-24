@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 완전 익명 연수 생각 메모 컬렉션 (thought_memos)
+    // - read: '생각 모아보기' 대시보드에서 모두가 실시간으로 열람 가능
+    // - create: 허용된 질문 ID('github' 또는 'antigravity'), 1~500자 문자열, 필수 필드만 허용
+    // - update, delete: 브라우저에서 임의 수정·삭제 차단 (강사는 Firebase 콘솔에서 관리)
+    match /thought_memos/{memoId} {
+      allow read: if true;
+
+      allow create: if request.resource.data.keys().hasOnly(['questionId', 'text', 'createdAt'])
+        && request.resource.data.questionId in ['github', 'antigravity']
+        && request.resource.data.text is string
+        && request.resource.data.text.size() >= 1
+        && request.resource.data.text.size() <= 500
+        && request.resource.data.createdAt == request.time;
+
+      allow update, delete: if false;
+    }
+
+    // 위에서 명시하지 않은 다른 모든 경로는 기본적으로 차단합니다 (보안 원칙).
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -17,6 +17,8 @@ const STORAGE_KEYS = {
   checks: "vibe-natural-step-checks",
   safetyChecks: "vibe-natural-safety-checks",
   memos: "vibe-natural-think-memos",
+  submitted: "vibe-natural-submitted-questions",
+  demoThoughts: "vibe-natural-demo-thoughts",
   profile: "vibe-natural-profile"
 };
 
@@ -491,44 +493,153 @@ function updateSafetyChecklistUI() {
   writeStorage(STORAGE_KEYS.safetyChecks, saved);
 }
 
-// 21. STEP 0 생각 나누기 질문 카드 토글 & 개인 메모 자동 저장
-function initThinkSection() {
-  // 질문별 핵심 생각 열기/닫기 버튼
-  document.querySelectorAll("[data-think-toggle]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const targetId = btn.getAttribute("data-think-toggle");
-      const panel = document.getElementById(targetId);
-      if (!panel) return;
+// 21. STEP 0 생각 메모 제출 → 질문별 핵심 생각 잠금 해제 (Firebase Firestore + 로컬 체험 모드 자동 지원)
+let firestoreDb = null;
 
-      const willOpen = panel.classList.contains("hidden");
-      panel.classList.toggle("hidden", !willOpen);
-      btn.setAttribute("aria-expanded", String(willOpen));
-      btn.textContent = willOpen ? "🔼 핵심 생각 접기" : "💡 핵심 생각 열어보기";
-    });
-  });
-
-  // 저장된 개인 메모 불러오기
-  const savedMemos = readStorage(STORAGE_KEYS.memos, { github: "", antigravity: "" });
-  if (el.memoGithub) el.memoGithub.value = savedMemos.github || "";
-  if (el.memoAntigravity) el.memoAntigravity.value = savedMemos.antigravity || "";
-
-  let memoTimer = null;
-  function handleMemoInput(statusEl) {
-    writeStorage(STORAGE_KEYS.memos, {
-      github: el.memoGithub?.value || "",
-      antigravity: el.memoAntigravity?.value || ""
-    });
-    if (statusEl) {
-      statusEl.classList.add("visible");
-      clearTimeout(memoTimer);
-      memoTimer = setTimeout(() => {
-        statusEl.classList.remove("visible");
-      }, 1800);
+function getFirestoreDb() {
+  if (firestoreDb) return firestoreDb;
+  if (
+    typeof window.isFirebaseConfigured === "function" &&
+    window.isFirebaseConfigured() &&
+    typeof firebase !== "undefined" &&
+    typeof firebase.firestore === "function"
+  ) {
+    if (!firebase.apps.length) {
+      firebase.initializeApp(window.FIREBASE_CONFIG);
     }
+    firestoreDb = firebase.firestore();
+    return firestoreDb;
+  }
+  return null;
+}
+
+// 제출된 질문의 '핵심 생각' 잠금을 해제하고 배지·버튼 상태를 갱신합니다.
+function setQuestionUnlocked(questionId, unlocked) {
+  const isGithub = questionId === "github";
+  const lockBox = document.getElementById(isGithub ? "lockGithub" : "lockAntigravity");
+  const answerBox = document.getElementById(isGithub ? "thinkAnswerGithub" : "thinkAnswerAntigravity");
+  const badge = document.getElementById(isGithub ? "submittedBadgeGithub" : "submittedBadgeAntigravity");
+  const btn = document.getElementById(isGithub ? "submitGithubBtn" : "submitAntigravityBtn");
+
+  if (lockBox) lockBox.classList.toggle("hidden", unlocked);
+  if (answerBox) answerBox.classList.toggle("hidden", !unlocked);
+  if (badge) badge.classList.toggle("hidden", !unlocked);
+  if (btn) btn.textContent = unlocked ? "추가 생각 제출하기" : "제출하고 핵심 생각 보기";
+}
+
+// 메모를 Firebase Firestore(설정 시) 또는 로컬 브라우저(체험 모드)에 완전 익명으로 저장합니다.
+async function saveAnonymousThought(questionId, text) {
+  const db = getFirestoreDb();
+  if (db) {
+    await db.collection("thought_memos").add({
+      questionId,
+      text,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    return "live";
   }
 
-  el.memoGithub?.addEventListener("input", () => handleMemoInput(el.memoStatusGithub));
-  el.memoAntigravity?.addEventListener("input", () => handleMemoInput(el.memoStatusAntigravity));
+  // Firebase 설정 전: 현재 브라우저(localStorage)에만 안전하게 저장하여 즉시 테스트 가능
+  const list = readStorage(STORAGE_KEYS.demoThoughts, []);
+  const safeList = Array.isArray(list) ? list : [];
+  safeList.unshift({
+    id: `local-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    questionId,
+    text,
+    createdAtMs: Date.now()
+  });
+  writeStorage(STORAGE_KEYS.demoThoughts, safeList.slice(0, 200));
+  return "demo";
+}
+
+function initThinkSection() {
+  const savedMemos = readStorage(STORAGE_KEYS.memos, { github: "", antigravity: "" });
+  const savedSubmitted = readStorage(STORAGE_KEYS.submitted, { github: false, antigravity: false });
+
+  const configs = [
+    {
+      id: "github",
+      textarea: document.getElementById("memoGithub"),
+      countEl: document.getElementById("charCountGithub"),
+      errorEl: document.getElementById("errorGithub"),
+      submitBtn: document.getElementById("submitGithubBtn")
+    },
+    {
+      id: "antigravity",
+      textarea: document.getElementById("memoAntigravity"),
+      countEl: document.getElementById("charCountAntigravity"),
+      errorEl: document.getElementById("errorAntigravity"),
+      submitBtn: document.getElementById("submitAntigravityBtn")
+    }
+  ];
+
+  configs.forEach(({ id, textarea, countEl, errorEl, submitBtn }) => {
+    if (!textarea) return;
+
+    // 이전 입력 초안과 제출(잠금 해제) 상태 복원
+    textarea.value = savedMemos[id] || "";
+    const updateCount = () => {
+      if (countEl) countEl.textContent = `${textarea.value.length} / 500`;
+    };
+    updateCount();
+    setQuestionUnlocked(id, Boolean(savedSubmitted[id]));
+
+    textarea.addEventListener("input", () => {
+      updateCount();
+      if (errorEl) errorEl.classList.add("hidden");
+      const cur = readStorage(STORAGE_KEYS.memos, { github: "", antigravity: "" });
+      cur[id] = textarea.value;
+      writeStorage(STORAGE_KEYS.memos, cur);
+    });
+
+    submitBtn?.addEventListener("click", async () => {
+      const text = textarea.value.trim();
+      if (!text) {
+        if (errorEl) {
+          errorEl.textContent = "간단한 한 줄이라도 나의 생각을 먼저 입력해 주세요!";
+          errorEl.classList.remove("hidden");
+        }
+        textarea.focus();
+        return;
+      }
+
+      if (text.length > 500) {
+        if (errorEl) {
+          errorEl.textContent = "메모는 최대 500자까지 작성할 수 있습니다.";
+          errorEl.classList.remove("hidden");
+        }
+        return;
+      }
+
+      if (errorEl) errorEl.classList.add("hidden");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "제출 중...";
+
+      try {
+        const mode = await saveAnonymousThought(id, text);
+        const curSubmitted = readStorage(STORAGE_KEYS.submitted, { github: false, antigravity: false });
+        curSubmitted[id] = true;
+        writeStorage(STORAGE_KEYS.submitted, curSubmitted);
+
+        setQuestionUnlocked(id, true);
+
+        if (mode === "live") {
+          showToast("제출 완료! 핵심 생각이 열렸습니다. 생각 모아보기에도 공유되었어요 ✨");
+        } else {
+          showToast("제출 완료! 핵심 생각이 열렸습니다. (로컬 체험 모드) ✨");
+        }
+      } catch (err) {
+        if (errorEl) {
+          errorEl.textContent = "제출 중 잠시 문제가 발생했습니다. 인터넷 연결을 확인한 뒤 다시 눌러 주세요.";
+          errorEl.classList.remove("hidden");
+        }
+        const curSubmitted = readStorage(STORAGE_KEYS.submitted, { github: false, antigravity: false });
+        setQuestionUnlocked(id, Boolean(curSubmitted[id]));
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  });
 }
 
 // 22. 클립보드 복사 기능 (프롬프트 & 코드 공통)
@@ -712,10 +823,17 @@ function init() {
     document.querySelectorAll(".safety-check-input").forEach((b) => { b.checked = false; });
     if (el.memoGithub) el.memoGithub.value = "";
     if (el.memoAntigravity) el.memoAntigravity.value = "";
+    const countGithub = document.getElementById("charCountGithub");
+    const countAgy = document.getElementById("charCountAntigravity");
+    if (countGithub) countGithub.textContent = "0 / 500";
+    if (countAgy) countAgy.textContent = "0 / 500";
     writeStorage(STORAGE_KEYS.memos, { github: "", antigravity: "" });
+    writeStorage(STORAGE_KEYS.submitted, { github: false, antigravity: false });
+    setQuestionUnlocked("github", false);
+    setQuestionUnlocked("antigravity", false);
     updateProgressUI();
     updateSafetyChecklistUI();
-    showToast("체크 상태와 메모가 초기화되었습니다.");
+    showToast("체크 상태와 메모 잠금 상태가 초기화되었습니다.");
   });
 }
 

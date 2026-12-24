@@ -7,12 +7,29 @@
 
 /* 1. 라이트 모드 색상 및 그라데이션 토큰 */
 :root {
-  --bg: #f5f5f7;
+  --bg: #eef0f4;
   --surface: #ffffff;
+  --surface-card-glass: rgba(255, 255, 255, 0.8);
   --surface-alt: #f5f5f7;
-  --surface-glass: rgba(245, 245, 247, 0.78);
+  --surface-glass: rgba(238, 240, 244, 0.78);
   --border: rgba(0, 0, 0, 0.08);
   --border-strong: rgba(0, 0, 0, 0.14);
+
+  /* 배경 유영 비정형 3D 실버 물방울 토큰 (라이트 모드) */
+  --silver-droplet-bg: radial-gradient(
+    circle at 32% 28%,
+    #ffffff 0%,
+    #f1f3f5 18%,
+    #d6dae0 44%,
+    #aeb4be 72%,
+    #c9ced6 90%,
+    #e8ebef 100%
+  );
+  --droplet-border: 1px solid rgba(255, 255, 255, 0.82);
+  --droplet-shadow:
+    inset 26px 28px 56px rgba(255, 255, 255, 0.92),
+    inset -28px -32px 62px rgba(88, 94, 106, 0.34),
+    0 32px 76px rgba(72, 78, 90, 0.14);
 
   /* 애플 스토어 특유의 고대비 타이포그래피 잉크 */
   --text: #1d1d1f;
@@ -75,12 +92,29 @@
 
 /* 다크 모드 토큰 (Apple Dark + Gemini 네온 글로우) */
 html[data-theme="dark"] {
-  --bg: #000000;
+  --bg: #07080d;
   --surface: #141417;
+  --surface-card-glass: rgba(20, 22, 28, 0.76);
   --surface-alt: #1c1c21;
-  --surface-glass: rgba(12, 12, 15, 0.78);
+  --surface-glass: rgba(10, 11, 16, 0.78);
   --border: rgba(255, 255, 255, 0.1);
   --border-strong: rgba(255, 255, 255, 0.18);
+
+  /* 배경 유영 비정형 3D 크롬 물방울 토큰 (다크 모드) */
+  --silver-droplet-bg: radial-gradient(
+    circle at 32% 28%,
+    rgba(236, 239, 244, 0.52) 0%,
+    rgba(168, 174, 184, 0.38) 22%,
+    rgba(104, 110, 122, 0.34) 50%,
+    rgba(44, 48, 56, 0.48) 78%,
+    rgba(128, 134, 146, 0.32) 94%,
+    rgba(182, 188, 198, 0.26) 100%
+  );
+  --droplet-border: 1px solid rgba(255, 255, 255, 0.2);
+  --droplet-shadow:
+    inset 24px 26px 52px rgba(242, 245, 250, 0.28),
+    inset -28px -32px 60px rgba(4, 6, 12, 0.78),
+    0 36px 84px rgba(0, 0, 0, 0.62);
 
   --text: #f5f5f7;
   --text-muted: #a1a1a6;
@@ -3756,5 +3790,76 @@ html[data-theme="dark"] .step-card .zone-card-green h3 {
 
   .btn-submit-memo {
     width: 100%;
+  }
+}
+
+/* ==========================================================================
+   전 페이지 공통: 화면 전체를 유영하는 비정형 3D 물방울 배경 + 글래스 카드 연동
+   (레퍼런스: class-organization Liquid Glass 배경 오브)
+   ========================================================================== */
+.siri-bg-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.siri-orb.orb-single {
+  position: absolute;
+  width: clamp(720px, 88vw, 1280px);
+  height: clamp(640px, 82vh, 1060px);
+  top: 50%;
+  left: 50%;
+  margin-left: calc(clamp(720px, 88vw, 1280px) * -0.5);
+  margin-top: calc(clamp(640px, 82vh, 1060px) * -0.5);
+  background: var(--silver-droplet-bg);
+  border: var(--droplet-border);
+  box-shadow: var(--droplet-shadow);
+  border-radius: 68% 32% 72% 28% / 38% 66% 34% 62%;
+  will-change: transform, border-radius;
+  transition: background 0.6s ease, box-shadow 0.6s ease, border-color 0.6s ease;
+  animation: siriSingleDroplet 32s cubic-bezier(0.42, 0, 0.58, 1) infinite alternate;
+}
+
+@keyframes siriSingleDroplet {
+  0% {
+    transform: translate3d(-4vw, -3vh, 0) scale(1.02, 0.94) rotate(-8deg);
+    border-radius: 68% 32% 72% 28% / 38% 66% 34% 62%;
+  }
+  25% {
+    transform: translate3d(5vw, -5vh, 0) scale(0.96, 1.06) rotate(12deg);
+    border-radius: 36% 64% 42% 58% / 64% 34% 66% 36%;
+  }
+  50% {
+    transform: translate3d(6vw, 4vh, 0) scale(1.08, 0.92) rotate(24deg);
+    border-radius: 74% 26% 38% 62% / 44% 70% 30% 56%;
+  }
+  75% {
+    transform: translate3d(-3vw, 6vh, 0) scale(0.95, 1.05) rotate(6deg);
+    border-radius: 40% 60% 70% 30% / 62% 38% 58% 42%;
+  }
+  100% {
+    transform: translate3d(-6vw, -2vh, 0) scale(1.04, 0.96) rotate(-16deg);
+    border-radius: 62% 38% 46% 54% / 34% 64% 36% 66%;
+  }
+}
+
+/* 물방울 배경이 카드 뒤로 은은하게 투과되도록 메인 카드에 프로스트 글래스 적용 */
+.step-card,
+.session-card,
+.step-dots-bar,
+.thought-note-card,
+.board-hero-card,
+.placeholder-card {
+  background: var(--surface-card-glass);
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+}
+
+/* 움직임 줄이기(접근성) 설정 시 배경 애니메이션 정지 */
+@media (prefers-reduced-motion: reduce) {
+  .siri-orb {
+    animation: none;
   }
 }

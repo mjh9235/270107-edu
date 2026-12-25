@@ -3782,50 +3782,59 @@ html[data-theme="dark"] .step-card .zone-card-green h3 {
 
 /* 태블릿 / 브라우저 175~200% 확대 / 모바일 구간 (<= 780px) */
 @media (max-width: 780px) {
-  /* 헤더가 2줄로 유동 배치되어 어떤 버튼도 잘리거나 겹치지 않습니다. */
+  /* 화면이 작아져도 헤더는 2줄로 줄바꿈되지 않고 65px 1줄을 깔끔하게 유지합니다. */
   .site-header {
-    height: auto;
-    min-height: 65px;
+    height: 65px;
   }
 
   .header-inner {
-    height: auto;
-    min-height: 64px;
-    padding: 10px var(--page-pad-x);
-    flex-wrap: wrap;
-    row-gap: 10px;
+    height: 64px;
+    padding: 0 var(--page-pad-x);
+    flex-wrap: nowrap;
+    gap: 10px;
   }
 
   .brand {
-    flex: 1 1 100%;
-    height: auto;
-    min-height: 30px;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 36px;
+  }
+
+  .brand-name {
+    font-size: clamp(13px, 3.2vw, 15px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .header-controls {
-    flex: 1 1 100%;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    gap: 6px;
   }
 
+  .progress-summary,
   .header-divider {
     display: none;
   }
 
-  .progress-summary {
-    flex: 1 1 120px;
-    max-width: 190px;
-  }
-
   .header-action-group {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 6px;
   }
 
-  /* 2줄 헤더 높이에 맞춰 본문 상단 여백 자동 확보 */
+  .site-header .btn-thoughts-link,
+  .site-header .btn-back-home,
+  .site-header .btn-settings {
+    height: 32px;
+    padding: 0 10px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  /* 1줄 고정 헤더(65px)에 맞춰 본문 상단 여백 유지 */
   body {
-    padding-top: 106px;
+    padding-top: 65px;
   }
 
   .store-hero {
@@ -3858,11 +3867,11 @@ html[data-theme="dark"] .step-card .zone-card-green h3 {
 /* 초소형 모바일 / 브라우저 200%+ 확대 구간 (<= 480px) */
 @media (max-width: 480px) {
   body {
-    padding-top: 118px;
+    padding-top: 65px;
   }
 
   .brand-name {
-    font-size: 14px;
+    font-size: 13.5px;
   }
 
   .step-card {
